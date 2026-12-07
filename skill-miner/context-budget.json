@@ -19,6 +19,11 @@
     "eager": 5600,
     "on_demand": 2400
   },
+  "ai-film-production": {
+    "always_on": 600,
+    "eager": 12500,
+    "on_demand": 10500
+  },
   "anti-slop-review": {
     "always_on": 360,
     "eager": 4850,

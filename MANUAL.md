@@ -140,6 +140,7 @@ dung lượng đĩa — và trên Codex nó còn là bài toán bị cắt cụt
 | `admin-crud-standards` | Admin / list / CRUD / upload screens |
 | `demo-data-craft` | Demo and seed data |
 | `docs-sync` | Bringing docs back in line with what shipped |
+| `ai-film-production` | Làm phim AI, trailer, movie pitch với Google Flow (Veo) + ElevenLabs (`eleven_v4` voice cast, SFX, Music) + FFmpeg master |
 
 ### Yours — infrastructure
 | Skill | Fires when |
