@@ -4,10 +4,10 @@ source: github:vercel-labs/web-interface-guidelines@434b7f91364665f2f733b310ec54
 tracking_source: github:vercel-labs/web-interface-guidelines@main:README.md
 version: 1.0.0
 fingerprint: sha256:eda7dfa9998215267c7f920475d1773ea4129cb08ed088276ca598dd45d20aa5
-secondary_source: github:GoogleChrome/modern-web-guidance-src@bac92a10f8014c4750fea7be1391eba2ce374158:guides/modern-web-guidance/SKILL.md
+secondary_source: github:GoogleChrome/modern-web-guidance-src@36686e2139c0ca4778e7a2837ab6b0cfe606cc2c:guides/modern-web-guidance/SKILL.md
 secondary_tracking_source: github:GoogleChrome/modern-web-guidance-src@main:guides/modern-web-guidance/SKILL.md
-secondary_fingerprint: sha256:9c4cc19931777ad44297265a7ebd84be136749814672a573c09f2a44e51bab01
-reviewed: 2026-11-18
+secondary_fingerprint: sha256:e47c452dc73cef0dd8db3afcf1caa7547b3c1a85a51743620a59a006d487c4ef
+reviewed: 2026-12-07
 ---
 
 # Provenance
@@ -39,6 +39,7 @@ preference; does it hold across frameworks; does a project rule already cover or
 can a search, a test or a probe check it.
 
 On 2026-11-18 the Chrome index added JavaScript to its retrieval example. The local baseline continues to use the pinned guidance.
+On 2026-12-07 the Chrome index (`36686e21`) added `list --categories` and replaced its Step 4 itemized disclosure block with a one-line attribution rule; no new Widely Available baseline rules required changes to `SKILL.md`.
 
 ## Where the numbers come from
 

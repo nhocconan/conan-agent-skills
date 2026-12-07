@@ -133,6 +133,7 @@ dung lượng đĩa — và trên Codex nó còn là bài toán bị cắt cụt
 ### Yours — building things
 | Skill | Fires when |
 | --- | --- |
+| `brainstorming` | Start dự án / feature mới, "phản biện" plan, research idea: forcing questions, lenses, research có nguồn + evidence against, 2–3 approach, rồi ra spec pack (brief, PRD, architecture, ADR, roadmap, AGENTS.md seed) |
 | `interactive-course-builder` | HTML courses |
 | `mobile-app-playbook` | Mobile app/game, build through store |
 | `appstore-review-guard` | Before any store submission |
@@ -141,6 +142,7 @@ dung lượng đĩa — và trên Codex nó còn là bài toán bị cắt cụt
 | `demo-data-craft` | Demo and seed data |
 | `docs-sync` | Bringing docs back in line with what shipped |
 | `ai-film-production` | Làm phim AI, trailer, movie pitch với Google Flow (Veo) + ElevenLabs (`eleven_v4` voice cast, SFX, Music) + FFmpeg master |
+| `product-demo-video` | Quay/dựng video demo sản phẩm, walkthrough, hackathon/launch video (FFmpeg hoặc Remotion) khớp từng beat theo voiceover + QC từng frame |
 
 ### Yours — infrastructure
 | Skill | Fires when |
@@ -160,13 +162,13 @@ dung lượng đĩa — và trên Codex nó còn là bài toán bị cắt cụt
 16 tên third-party cũ đã gỡ khỏi `loadout.txt` (lý do ghi ở cuối file đó). Máy mới:
 copy lại theo `SOURCE.txt`, rồi `refsync.py loadout --apply`.
 
-**Design stack** (2026-11-03): mọi thay đổi UI người dùng nhìn thấy đi qua một cửa là
+**Design stack** (2026-12-07): mọi thay đổi UI người dùng nhìn thấy đi qua một cửa là
 `frontend-design` (conan): grounding vào DESIGN.md và token → plan → build → screenshot
-1440/390 light+dark → một reader khác chấm theo rubric của `design-qa` → sửa → báo cáo
-before/after. `impeccable` (upstream, trong `keep.txt`) được gọi theo tên lệnh từ vòng đó
-(`critique`, `polish`, `layout`, `typeset`, `clarify`, `adapt`, `harden`, `document`);
+1440/390 light+dark → một reader khác chấm theo rubric + DOM probe của `design-qa` → sửa → báo cáo
+before/after. `impeccable` (upstream 4.13.x, trong `keep.txt`) được gọi theo tên lệnh từ vòng đó
+(`critique`, `polish`, `layout`, `typeset`, `clarify`, `adapt`, `harden`, `live`, `generate`, `document`);
 hook detector của nó chỉ quét source. Taste gate T1-T9 (taste-skill 2.5.1, vendored trong
-`frontend-design/upstream/`) chỉ chạy khi thiết kế mới/redesign, review UI, hoặc khi được yêu cầu. Plugin `frontend-design` của
+`frontend-design/upstream/`) chỉ chạy khi thiết kế mới/redesign, review UI, hoặc khi được yêu cầu. Với dự án greenfield chưa có `DESIGN.md`, có thể tra palette/font/style một lần qua `nextlevelbuilder/ui-ux-pro-max-skill` rồi khoá vào `DESIGN.md` (không bật song song với `frontend-design`). Plugin `frontend-design` của
 Anthropic chỉ cho gu trang marketing. Bản `~/.shared-ai-skills/frontend-design` đã gỡ từ 2026-09-05.
 
 ---
@@ -214,15 +216,19 @@ On a production box, pin the headless set: `harness.py apply --target all --prof
 Other commands:
 
 ```bash
-refsync.py status            # what drifted + load-out diff; changes nothing
-refsync.py loadout           # dry-run the auto-selected load-out diff
-refsync.py loadout --apply   # apply the auto-selected load-out; explicit profiles stay strict
+refsync.py status                  # what drifted + load-out diff; changes nothing
+refsync.py status --all-upstreams  # + check vendored SOURCE.txt (taste-skill) & npx (impeccable)
+refsync.py status --drift-only     # CI-safe (used weekly by .github/workflows/upstream-drift.yml)
+refsync.py loadout                 # dry-run the auto-selected load-out diff
+refsync.py loadout --apply         # apply the auto-selected load-out; explicit profiles stay strict
 refsync.py loadout --target codex --profile codex-dev --apply  # explicit workstation profile
-refsync.py rescue            # list skills that exist ONLY on this machine
-refsync.py rescue --out ~/Backups   # tarball them (skips node_modules etc.)
+refsync.py rescue                  # list skills that exist ONLY on this machine
+refsync.py rescue --out ~/Backups  # tarball them (skips node_modules etc.)
 
 python3 skill-miner/validate_skills.py ~/.claude/skills          # or ~/.agents/skills, ~/.gemini/config/skills
 ```
+
+**Chống lạc hậu định kỳ:** `.github/workflows/upstream-drift.yml` chạy read-only mỗi sáng Thứ Hai (09:00 ICT) qua `refsync.py status --drift-only` — fail và gửi thông báo ngay khi `gstack`, Chrome/Vercel baseline, `taste-skill` hoặc `impeccable` có bản mới (không auto-merge prompt từ upstream chưa review). Khi nhận cảnh báo, chạy `refsync.py upgrade` trên máy để review diff và nâng pin.
 
 ---
 

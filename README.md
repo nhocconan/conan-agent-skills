@@ -22,7 +22,7 @@ and harness mechanics, with their verification dates, live in
 See [the audit](SKILL-AUDIT.md) for findings and validation limits, including the
 2026-11-07 Codex/agy portability review.
 
-Workstation profiles for Codex and agy include all 35 repository skills plus the
+Workstation profiles for Codex and agy include all 38 repository skills plus the
 optional React skill. `verify` works in each harness; automatic pre-commit invocation
 depends on the harness. Profile definitions do not prove live discovery or equal
 task performance. Claude session backup remains a Claude-data workflow regardless

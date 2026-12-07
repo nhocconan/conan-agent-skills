@@ -22,7 +22,8 @@ exemption: chrome tweaks (a toggle, an icon, a menu) are where unreviewed defect
 | The loop, evidence, and the gate below | this skill |
 | The taste bar: plain copy, one system, no captions under visuals, equal edges, icon-only controls, metadata is not content | [sections/taste-gate.md](sections/taste-gate.md) (taste-skill, vendored in `upstream/taste-skill/`) - on demand: a new design or redesign, a UI or design review, or when the operator asks for it |
 | Counted critique of rendered screens, defect fixing | `design-qa` (its `sections/rubric.md`, `scripts/layout-probe.js`) |
-| UX plan for a new surface; heuristic critique; polish, layout, typeset, clarify, adapt, harden passes; DESIGN.md from code | `impeccable` commands `shape`, `critique`, `polish`, `layout`, `typeset`, `clarify`, `adapt`, `harden`, `document` |
+| UX plan for a new surface; heuristic critique; polish, layout, typeset, clarify, adapt, harden passes; live visual variants; DESIGN.md from code | `impeccable` commands `shape`, `critique`, `polish`, `layout`, `typeset`, `clarify`, `adapt`, `harden`, `live`, `generate`, `document` |
+| Greenfield design-system seed (no `DESIGN.md` / brand tokens yet) | On-demand palette, font-pairing and style lookup (`nextlevelbuilder/ui-ux-pro-max-skill`, CLI/CSV only; never activate globally alongside this skill). Persist chosen tokens into `DESIGN.md`, then this skill owns all edits |
 | Mechanical tells (gradient text, glow, contrast, side-tab, cramped padding) | impeccable's detector: the edit hook scans source; `impeccable detect <url>` scans the rendered DOM. Neither judges composition: a lone boxed flag, tiny spread-out icons or a bare-list panel pass it |
 | WCAG, speed, admin baseline, charts | `a11y-audit`, `web-perf-audit`, `admin-crud-standards`, `dataviz` / project chart package |
 

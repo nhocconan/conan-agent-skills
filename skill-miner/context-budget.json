@@ -20,9 +20,9 @@
     "on_demand": 2400
   },
   "ai-film-production": {
-    "always_on": 600,
+    "always_on": 300,
     "eager": 12500,
-    "on_demand": 10500
+    "on_demand": 11200
   },
   "anti-slop-review": {
     "always_on": 360,
@@ -43,6 +43,11 @@
     "always_on": 500,
     "eager": 4700,
     "on_demand": 0
+  },
+  "brainstorming": {
+    "always_on": 600,
+    "eager": 6700,
+    "on_demand": 19500
   },
   "browsing-web": {
     "always_on": 370,
@@ -66,8 +71,8 @@
   },
   "design-qa": {
     "always_on": 600,
-    "eager": 4250,
-    "on_demand": 15500
+    "eager": 3800,
+    "on_demand": 16600
   },
   "dev-env-lifecycle": {
     "always_on": 600,
@@ -86,13 +91,13 @@
   },
   "frontend-design": {
     "always_on": 600,
-    "eager": 5400,
+    "eager": 6000,
     "on_demand": 140400
   },
   "interactive-course-builder": {
     "always_on": 600,
-    "eager": 8100,
-    "on_demand": 59600
+    "eager": 8000,
+    "on_demand": 59300
   },
   "investigating-bugs": {
     "always_on": 500,
@@ -109,9 +114,14 @@
     "eager": 6000,
     "on_demand": 40500
   },
+  "product-demo-video": {
+    "always_on": 450,
+    "eager": 7650,
+    "on_demand": 0
+  },
   "ref-skills": {
     "always_on": 400,
-    "eager": 7150,
+    "eager": 7350,
     "on_demand": 8200
   },
   "reference-parity": {
@@ -135,7 +145,7 @@
     "on_demand": 10200
   },
   "senior-operator": {
-    "always_on": 600,
+    "always_on": 500,
     "eager": 3700,
     "on_demand": 22500
   },
@@ -172,7 +182,7 @@
   "web-platform-baseline": {
     "always_on": 500,
     "eager": 5100,
-    "on_demand": 6800
+    "on_demand": 7300
   },
   "web-qa": {
     "always_on": 500,

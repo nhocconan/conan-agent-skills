@@ -1,6 +1,11 @@
 ---
 name: product-demo-video
-description: Direct and edit a product/feature demo video so the visuals prove what the narration says, beat by beat. Use whenever building, rebuilding, or reviewing a demo, walkthrough, feature-introduction, or hackathon submission video from screen captures, slides, clips and a voiceover.
+description: >-
+  Use when building, rebuilding, or reviewing a product/feature demo, walkthrough,
+  launch video, or hackathon submission video from screen captures, slides, Remotion
+  scenes, or voiceover ("làm video demo", "quay demo sản phẩm", "product demo video").
+  Locks visuals beat-by-beat to narration with beat maps, camera grammar, highlights,
+  Remotion/FFmpeg recipes, and midpoint-frame QC.
 ---
 
 # Product Demo Video — direction & editing rules
@@ -101,6 +106,21 @@ narration float over unrelated footage.
   fixing and re-shooting.
 - Feature list read over a logo slide when the product UI could show each
   feature at its beat.
+
+## Motion-graphics path (Remotion)
+
+Use **FFmpeg** (below) when assembling static captures or screen recordings with crops,
+boxes and burned captions. Switch to **Remotion** (`remotion-dev/remotion`) when the demo
+needs smooth animated UI callouts, zoomed cursor/spotlight choreography, kinetic numbers,
+animated code/data scenes, or branded title/end cards at 60fps:
+
+- Install official agent rules per project (`npx remotion skills add`, from
+  `remotion-dev/skills`) rather than globally so React video rules do not pollute non-video
+  sessions.
+- The lockstep law and beat table still govern every `<Sequence>`: lock VO first, map each
+  beat's measured start/end seconds to exact frame numbers (`Math.round(sec * fps)`), render
+  midpoint proof stills (`npx remotion still`) for the QC protocol above before final MP4
+  export.
 
 ## ffmpeg recipes (static-capture based demos)
 

@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import configparser
 import hashlib
+import json
 import os
 import re
 import shlex
@@ -42,7 +43,7 @@ import tempfile
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 HOME = Path.home()
 REPO = Path(__file__).resolve().parent.parent
@@ -195,19 +196,80 @@ def depended_sections(body: str) -> list[str]:
     return re.findall(r'^\s*[-*]\s*"?([^"\n]+?)"?\s*(?:—|-{2}|$)', m.group(1), re.M)
 
 
+def vendored_sources() -> list[tuple[str, str, str]]:
+    """Return (label, pinned_version, owner/repo) for */upstream/*/SOURCE.txt files."""
+    out: list[tuple[str, str, str]] = []
+    for src_file in sorted(REPO.glob("*/upstream/*/SOURCE.txt")):
+        lines = src_file.read_text(encoding="utf-8", errors="replace").splitlines()
+        if not lines:
+            continue
+        ver_m = re.search(r"(\d+\.\d+\.\d+(?:[-+][\w.-]+)?)", lines[0])
+        repo_m = re.search(
+            r"^source:\s*https://github\.com/([^/\s]+/[^/\s]+)",
+            "\n".join(lines),
+            re.M,
+        )
+        if ver_m and repo_m:
+            label = f"{src_file.parents[2].name}/{src_file.parent.name}"
+            out.append((label, ver_m.group(1), repo_m.group(1).removesuffix(".git")))
+    return out
+
+
+def latest_github_release(repo: str) -> str | None:
+    headers = {"User-Agent": "conan-agent-skills-refsync", "Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        req = Request(f"https://api.github.com/repos/{repo}/releases/latest", headers=headers)
+        with urlopen(req, timeout=20) as r:
+            tag = json.loads(r.read().decode("utf-8", errors="replace")).get("tag_name", "")
+        return tag.lstrip("v") or None
+    except Exception:
+        return None
+
+
+def latest_npm_version(package: str) -> str | None:
+    try:
+        req = Request(
+            f"https://registry.npmjs.org/{package}/latest",
+            headers={"User-Agent": "conan-agent-skills-refsync"},
+        )
+        with urlopen(req, timeout=20) as r:
+            return json.loads(r.read().decode("utf-8", errors="replace")).get("version") or None
+    except Exception:
+        return None
+
+
+def installed_keep_version(name: str) -> str | None:
+    for path in TARGET_DIRS.values():
+        skill = path / name / "SKILL.md"
+        if skill.is_file():
+            fm, _ = parse_frontmatter(skill.read_text(encoding="utf-8", errors="replace"))
+            if fm.get("version"):
+                return fm["version"].strip().strip('"\'')
+    return None
+
+
 # ------------------------------------------------------------------ status
 
 def cmd_status(args) -> int:
     skills = ref_skills()
     if not skills:
         print("no ref skills yet (no */REF.md in the repo)")
+    drift_only = getattr(args, "drift_only", False)
+    check_extras = getattr(args, "all_upstreams", False) or drift_only
     requested_profile = args.profile or default_profile(args.target)
-    profiles = selected_profiles(args.target, requested_profile)
-    active_refs = {
-        name
-        for profile in profiles.values()
-        for name in read_loadout(profile)
-    }
+    if drift_only:
+        active_refs = {d.name for d, _, _ in skills}
+        profiles: dict[str, str] = {}
+    else:
+        profiles = selected_profiles(args.target, requested_profile)
+        active_refs = {
+            name
+            for profile in profiles.values()
+            for name in read_loadout(profile)
+        }
     drift = 0
     for d, fm, body in skills:
         if d.name not in active_refs:
@@ -237,6 +299,38 @@ def cmd_status(args) -> int:
         missing = [s for s in depended_sections(body) if s.lower() not in cur.lower()]
         for s in missing:
             print(f"      ! depended-on section vanished upstream: {s!r}")
+
+    if check_extras:
+        for label, pinned_ver, repo in vendored_sources():
+            latest = latest_github_release(repo)
+            if latest is None:
+                print(f"  {label:26} vend   UNREACHABLE  github:{repo}")
+                drift += 1
+            elif latest != pinned_ver:
+                print(f"  {label:26} vend   UPSTREAM CHANGED {pinned_ver} -> {latest} (github:{repo})")
+                drift += 1
+            else:
+                print(f"  {label:26} vend   up to date ({pinned_ver})")
+
+        for spec in read_upstreams().values():
+            if spec.kind != "npx":
+                continue
+            latest = latest_npm_version(spec.name)
+            installed = installed_keep_version(spec.name)
+            if latest is None:
+                print(f"  {spec.name:26} npx    UNREACHABLE  npm:{spec.name}")
+                drift += 1
+            elif installed is None:
+                print(f"  {spec.name:26} npx    latest {latest} (not installed on this host)")
+            elif installed != latest:
+                print(f"  {spec.name:26} npx    UPSTREAM CHANGED {installed} -> {latest}")
+                drift += 1
+            else:
+                print(f"  {spec.name:26} npx    up to date ({installed})")
+
+    if drift_only:
+        return 1 if drift else 0
+
     print()
     loadout_rc = cmd_loadout(argparse.Namespace(
         apply=False, migrate=False, quiet=False,
@@ -1226,6 +1320,10 @@ def main() -> int:
     st = sub.add_parser("status")
     st.add_argument("--target", choices=["claude", "codex", "agy", "both", "all"], default="claude")
     st.add_argument("--profile", help="load-out profile or auto (defaults to auto on one target)")
+    st.add_argument("--all-upstreams", action="store_true",
+                    help="also check vendored SOURCE.txt releases and npx upstream npm versions")
+    st.add_argument("--drift-only", action="store_true",
+                    help="check every REF.md, vendored SOURCE.txt, and npx upstream; skip local load-out diff (for CI)")
 
     up = sub.add_parser("upgrade")
     up.add_argument("names", nargs="*")

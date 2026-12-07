@@ -1,11 +1,11 @@
 ---
 mode: wrap
 upstream: gstack
-source: github:garrytan/gstack@44170d67916dc80a008803f7b3f7cbf7dbe32ea7:design-review/SKILL.md
+source: github:garrytan/gstack@6c9ffa552768cf8963dda3253400e7a617bd1455:design-review/SKILL.md
 tracking_source: github:garrytan/gstack@main:design-review/SKILL.md
 version: 2.0.1
-fingerprint: sha256:b6ba476037877721474f0f09d48c9b6b1a5c36b6ba01df6d93cc6044cfb90372
-reviewed: 2026-11-18
+fingerprint: sha256:ec4a9dfa9bff8d3ccbd8b6b307e3aa8a5038aecaac5f932468f9c3c7f187002b
+reviewed: 2026-12-07
 ---
 
 # Provenance
@@ -75,3 +75,9 @@ outranked the eyeball judgment.
 
 The source commit pins the cache; `tracking_source` checks moving-branch freshness.
 Reviewed source diffs. Local runtime, evidence, authority and gates override helpers.
+
+## Accepted source review — 2026-12-07
+
+Repinned to `6c9ffa55` after diffing against `44170d67` (+96/-271 lines). Both
+depended-on sections remain intact; upstream carved craft/motion review into
+`sections/`. Local counted rubric, probes and overrides unchanged.

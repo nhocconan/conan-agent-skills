@@ -1,11 +1,11 @@
 ---
 mode: wrap
 upstream: gstack
-source: github:garrytan/gstack@44170d67916dc80a008803f7b3f7cbf7dbe32ea7:browse/SKILL.md
+source: github:garrytan/gstack@6c9ffa552768cf8963dda3253400e7a617bd1455:browse/SKILL.md
 tracking_source: github:garrytan/gstack@main:browse/SKILL.md
 version: 2.0.1
-fingerprint: sha256:4bc1093f1fab299bfc059f60dee8812e2442dad2d70784f03820c9f39c55305d
-reviewed: 2026-11-18
+fingerprint: sha256:c172d5f60202ffdcc25525cd21484fe14c472a41cc547d41cc063b726e7a248f
+reviewed: 2026-12-07
 ---
 
 # Provenance
@@ -56,3 +56,9 @@ Pinned source and markdown cache use the commit in `source`; this is a frozen
 compatibility baseline; `tracking_source` separately checks the moving branch.
 Reviewed entrypoint/section changes against the previous cache; local runtime,
 evidence, authority and repository gates take precedence over upstream helpers.
+
+## Accepted source review — 2026-12-07
+
+Repinned to `6c9ffa55` after diffing against `44170d67` (+53/-147 lines). All six
+depended-on sections remain intact; startup boilerplate trimmed upstream. Local
+rules and headless Playwright fallback unchanged.

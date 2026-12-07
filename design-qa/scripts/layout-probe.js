@@ -18,12 +18,17 @@
 //   wall      a run of prose with no heading, figure, list or table to break it
 //   links     prose where links outnumber the sentences around them (a link farm)
 //   panel     an open menu/dialog/popover listing many items with no grouping
+//   heading-wrap  h1-h3 wrapping to 4+ lines
+//   broken-media  loaded img with 0px natural width, or aspect-ratio distortion under object-fit:fill
+//   collision     visible controls, headings or toasts overlapping a non-ancestor sibling (>25% smaller box)
 function layoutProbe({
   wallWords = 160,
   linkPer100Words = 6,
   panelItems = 9,
   minGlyphRatio = 0.4,
   gapSpread = 2,
+  maxHeadingLines = 3,
+  maxAspectSkew = 1.35,
 } = {}) {
   const findings = [];
   const exempt = (el) => !!el.closest('[data-probe-ok]');
@@ -33,7 +38,7 @@ function layoutProbe({
     return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity !== 0;
   };
   const label = (el) =>
-    (el.getAttribute('aria-label') || el.textContent || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 28);
+    (el.getAttribute('aria-label') || el.getAttribute('alt') || el.textContent || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 28);
   const CONTROL = 'button, a[href], [role="button"], [role="tab"], [role="menuitem"], input:not([type="hidden"]), select';
   const tally = (values) => values.reduce((m, v) => ((m[v] = (m[v] || 0) + 1), m), {});
   const look = (el) => {
@@ -172,5 +177,57 @@ function layoutProbe({
     if (items.length >= panelItems && groups === 0)
       findings.push(`panel: "${label(p)}" lists ${items.length} items with no group heading or separator in markup (check the shot: visual-only groups are also invisible to screen readers)`);
   }
+
+  // ── Headings wrapping to 4+ lines ───────────────────────────────────────
+  for (const h of main.querySelectorAll('h1, h2, h3')) {
+    if (!visible(h) || exempt(h)) continue;
+    const s = getComputedStyle(h);
+    const lh = parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.2;
+    const padV = parseFloat(s.paddingTop) + parseFloat(s.paddingBottom);
+    const lines = Math.round((h.getBoundingClientRect().height - padV) / lh);
+    if (lines > maxHeadingLines)
+      findings.push(`heading-wrap: "${label(h)}" wraps to ${lines} lines (>${maxHeadingLines})`);
+  }
+
+  // ── Broken or distorted images ──────────────────────────────────────────
+  for (const img of document.querySelectorAll('img')) {
+    if (!visible(img) || exempt(img)) continue;
+    const r = img.getBoundingClientRect();
+    if (img.complete && img.naturalWidth === 0) {
+      findings.push(`broken-media: img "${label(img)}" failed to load (naturalWidth=0)`);
+    } else if (img.naturalWidth > 0 && img.naturalHeight > 0 && r.width >= 24 && r.height >= 24) {
+      const fit = getComputedStyle(img).objectFit;
+      if (!fit || fit === 'fill') {
+        const nat = img.naturalWidth / img.naturalHeight;
+        const ren = r.width / r.height;
+        const skew = Math.max(nat / ren, ren / nat);
+        if (skew > maxAspectSkew)
+          findings.push(`broken-media: img "${label(img)}" stretched ${skew.toFixed(2)}x (natural ${img.naturalWidth}x${img.naturalHeight} in ${Math.round(r.width)}x${Math.round(r.height)})`);
+      }
+    }
+  }
+
+  // ── Collisions: overlapping controls, headings or floating toasts ───────
+  const targets = [...document.querySelectorAll(`${CONTROL}, h1, h2, h3, [role="alert"], [role="status"], [data-sonner-toast]`)]
+    .filter((el) => visible(el) && !exempt(el))
+    .map((el) => ({ el, r: el.getBoundingClientRect() }))
+    .filter(({ r }) => r.width >= 8 && r.height >= 8);
+  let collisions = 0;
+  for (let i = 0; i < targets.length && collisions < 5; i++) {
+    for (let j = i + 1; j < targets.length && collisions < 5; j++) {
+      const a = targets[i], b = targets[j];
+      if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
+      const ix = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+      const iy = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+      if (ix <= 1 || iy <= 1) continue;
+      const overlap = ix * iy;
+      const minArea = Math.min(a.r.width * a.r.height, b.r.width * b.r.height);
+      if (overlap / minArea > 0.25) {
+        collisions++;
+        findings.push(`collision: "${label(a.el)}" overlaps "${label(b.el)}" (${Math.round((overlap / minArea) * 100)}%)`);
+      }
+    }
+  }
+
   return { findings, metrics };
 }

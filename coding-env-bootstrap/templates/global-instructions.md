@@ -32,6 +32,7 @@ When a task matches, read that skill's `SKILL.md` (in the conan skills checkout 
 harness did not list it) before acting:
 
 - Delegated, unattended or "run it yourself" work → `agent-orchestration`.
+- New project or non-trivial feature, critique or research of an idea or plan → `brainstorming`.
 - Starting or stopping servers, workers, browsers or test runners; host load → `dev-env-lifecycle`.
 - Broken, failing or flaky → `investigating-bugs`; the same bug again → `bug-class-audits`.
 - Any visible UI change → `frontend-design` (critique through `design-qa`).

@@ -1,14 +1,14 @@
 ---
 mode: wrap
 upstream: gstack
-source: github:garrytan/gstack@44170d67916dc80a008803f7b3f7cbf7dbe32ea7:qa-only/SKILL.md
+source: github:garrytan/gstack@6c9ffa552768cf8963dda3253400e7a617bd1455:qa-only/SKILL.md
 tracking_source: github:garrytan/gstack@main:qa-only/SKILL.md
 version: 1.0.1
-fingerprint: sha256:fa293b10f023bd40573068a017910ad06cc8cb65e2f964f7319e5eef1441f56d
-reviewed: 2026-11-18
-secondary_source: github:garrytan/gstack@44170d67916dc80a008803f7b3f7cbf7dbe32ea7:qa/SKILL.md
+fingerprint: sha256:ac4949654c3a0b178d7bae0d1c8dc11860a56ab18eed682773ba623d695fe8b0
+reviewed: 2026-12-07
+secondary_source: github:garrytan/gstack@6c9ffa552768cf8963dda3253400e7a617bd1455:qa/SKILL.md
 secondary_tracking_source: github:garrytan/gstack@main:qa/SKILL.md
-secondary_fingerprint: sha256:bfb3ea4ac941c1fc7f3f86089befde79f3ec4bcd509927d654d0b9a5e6bc1833
+secondary_fingerprint: sha256:22864f33346c315c977a4cbaed7c46b0031f3227e28dbb02f5d355413f95a39b
 ---
 
 # Provenance
@@ -75,3 +75,9 @@ Pinned source and markdown cache use the commit in `source`; this is a frozen
 compatibility baseline; `tracking_source` separately checks the moving branch.
 Reviewed entrypoint/section changes against the previous cache; local runtime,
 evidence, authority and repository gates take precedence over upstream helpers.
+
+## Accepted source review — 2026-12-07
+
+Repinned `qa-only` (+18/-82) and `qa` (+61/-423) to `6c9ffa55`. All depended-on
+sections remain intact; upstream carved worst-case and fix-loop details into
+`sections/`. Local report-only default, evidence rules and LEAN-SUITE override hold.

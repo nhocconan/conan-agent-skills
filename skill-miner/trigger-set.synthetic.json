@@ -1,5 +1,5 @@
 {
- "note": "Synthetic and negative cases only. Positives cover every repository skill. Fourteen negatives include near misses; n04 explicitly permits only external React guidance as an auxiliary, while raw loads remain reported. Scope adjudicated against skill contracts and global rules before final acceptance; loading does not prove task performance.",
+ "note": "Synthetic and negative cases only. Positives cover every repository skill. Fifteen negatives include near misses; n04 explicitly permits only external React guidance as an auxiliary, while raw loads remain reported. Scope adjudicated against skill contracts and global rules before final acceptance; loading does not prove task performance.",
  "cases": [
   {
    "id": "s01",
@@ -436,6 +436,61 @@
    "prompt": "Explain the difference between margin and padding in the CSS box model.",
    "expect": [],
    "near_miss": true
+  },
+  {
+   "id": "s43",
+   "src": "synthetic",
+   "prompt": "I want to start a new project: a booking app for small yoga studios. Before we write any code, help me think it through and produce the docs we will build from.",
+   "expect": [
+    "brainstorming"
+   ]
+  },
+  {
+   "id": "s44",
+   "src": "synthetic",
+   "prompt": "Phản biện giúp cái plan này: thêm tính năng loyalty points cho shop online, tao muốn biết có đáng làm không và rủi ro gì.",
+   "expect": [
+    "brainstorming"
+   ]
+  },
+  {
+   "id": "s45",
+   "src": "synthetic",
+   "prompt": "Research the idea of an offline-first field inspection tool: who already does this, what do users complain about, and what is the strongest case against building it?",
+   "expect": [
+    "brainstorming"
+   ]
+  },
+  {
+   "id": "s46",
+   "src": "synthetic",
+   "prompt": "Start dự án mới: app mobile học từ vựng cho trẻ em, brainstorm và viết PRD + architecture giúp tao.",
+   "expect": [
+    "brainstorming",
+    "mobile-app-playbook"
+   ]
+  },
+  {
+   "id": "n15",
+   "src": "synthetic",
+   "prompt": "Explain what a product requirements document usually contains.",
+   "expect": []
+  },
+  {
+   "id": "s47",
+   "src": "synthetic",
+   "prompt": "Làm phim AI có thoại nhân vật và sửa khớp miệng (lay back the locked voice) cho cảnh 1.",
+   "expect": [
+    "ai-film-production"
+   ]
+  },
+  {
+   "id": "s48",
+   "src": "synthetic",
+   "prompt": "Build a 90-second product demo video for our launch with voiceover, screen captures, and animated Remotion callouts.",
+   "expect": [
+    "product-demo-video"
+   ]
   }
  ]
 }

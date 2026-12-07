@@ -21,8 +21,9 @@ step 5 of `frontend-design`'s loop and the whole job when someone complains abou
    (menu, panel, dialog) involved. Recipe: `frontend-design` `sections/screenshots.md`.
 2. **Probe.** Run [scripts/layout-probe.js](scripts/layout-probe.js) on each shot's page. It
    counts mixed control heights and icon sizes per bar, uneven gaps, small glyphs, lone styled
-   controls, type and icon scale sprawl, overflow and cut text, prose walls, link farms and
-   ungrouped panels. Each finding is a lead; confirm it on the screenshot.
+   controls, type and icon scale sprawl, overflow and cut text, heading wraps, broken/stretched
+   images, element collisions, prose walls, link farms and ungrouped panels. Each finding is a
+   lead; confirm it on the screenshot.
 3. **Score** the 12-criterion rubric and the product-UI tells in
    [sections/rubric.md](sections/rubric.md). Measure neighbours before judging a new element.
    On a requested UI review, also score [taste rows T1-T9](../frontend-design/sections/taste-gate.md).

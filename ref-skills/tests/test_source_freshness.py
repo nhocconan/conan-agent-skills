@@ -76,3 +76,48 @@ class SourceFreshnessTests(unittest.TestCase):
                 remote.write_text("reviewed version")
                 self.assertEqual(refsync.cmd_status(args), 0)
                 self.assertEqual(cached.read_text(), "reviewed version")
+
+    def test_drift_only_checks_all_refs_vendored_releases_and_skips_loadout(self):
+        with TemporaryDirectory() as td:
+            root = Path(td)
+            pinned = root / "pinned.md"
+            pinned.write_text("reviewed")
+            fm = {"mode": "wrap", "source": f"local:{pinned}",
+                  "fingerprint": refsync.sha256("reviewed")}
+            loadout_mock = mock.MagicMock(return_value=1)
+            with mock.patch.object(refsync, "ref_skills", return_value=[(root / "browser-wrap", fm, "")]), \
+                 mock.patch.object(refsync, "vendored_sources", return_value=[("frontend-design/taste-skill", "2.5.1", "Leonxlnx/taste-skill")]), \
+                 mock.patch.object(refsync, "read_upstreams", return_value={"impeccable": refsync.Upstream(name="impeccable", kind="npx")}), \
+                 mock.patch.object(refsync, "latest_github_release", return_value="2.6.0"), \
+                 mock.patch.object(refsync, "latest_npm_version", return_value="4.13.2"), \
+                 mock.patch.object(refsync, "installed_keep_version", return_value="4.13.2"), \
+                 mock.patch.object(refsync, "cmd_loadout", loadout_mock), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                args = argparse.Namespace(target="claude", profile=None, drift_only=True, all_upstreams=False)
+                # Newer vendored release fails drift-only even when REF.md matches.
+                self.assertEqual(refsync.cmd_status(args), 1)
+                self.assertFalse(loadout_mock.called)
+
+            with mock.patch.object(refsync, "ref_skills", return_value=[(root / "browser-wrap", fm, "")]), \
+                 mock.patch.object(refsync, "vendored_sources", return_value=[("frontend-design/taste-skill", "2.5.1", "Leonxlnx/taste-skill")]), \
+                 mock.patch.object(refsync, "read_upstreams", return_value={"impeccable": refsync.Upstream(name="impeccable", kind="npx")}), \
+                 mock.patch.object(refsync, "latest_github_release", return_value="2.5.1"), \
+                 mock.patch.object(refsync, "latest_npm_version", return_value="4.13.2"), \
+                 mock.patch.object(refsync, "installed_keep_version", return_value="4.8.0"), \
+                 mock.patch.object(refsync, "cmd_loadout", loadout_mock), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                args = argparse.Namespace(target="claude", profile=None, drift_only=True, all_upstreams=False)
+                # Older local npx version is caught as drift.
+                self.assertEqual(refsync.cmd_status(args), 1)
+
+            with mock.patch.object(refsync, "ref_skills", return_value=[(root / "browser-wrap", fm, "")]), \
+                 mock.patch.object(refsync, "vendored_sources", return_value=[("frontend-design/taste-skill", "2.5.1", "Leonxlnx/taste-skill")]), \
+                 mock.patch.object(refsync, "read_upstreams", return_value={"impeccable": refsync.Upstream(name="impeccable", kind="npx")}), \
+                 mock.patch.object(refsync, "latest_github_release", return_value="2.5.1"), \
+                 mock.patch.object(refsync, "latest_npm_version", return_value="4.13.2"), \
+                 mock.patch.object(refsync, "installed_keep_version", return_value=None), \
+                 mock.patch.object(refsync, "cmd_loadout", loadout_mock), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                args = argparse.Namespace(target="claude", profile=None, drift_only=True, all_upstreams=False)
+                # Headless CI (npx not installed locally) stays green when all pinned versions match.
+                self.assertEqual(refsync.cmd_status(args), 0)

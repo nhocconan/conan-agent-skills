@@ -54,6 +54,8 @@ Other entry points:
 
 ```bash
 python3 refsync.py status                    # drift + load-out diff, changes nothing
+python3 refsync.py status --all-upstreams    # + vendored SOURCE.txt releases & npx versions
+python3 refsync.py status --drift-only       # CI-safe: all upstreams, skip local load-out
 python3 refsync.py ensure                    # fetch wrap markdown + keep-upstreams
 python3 refsync.py upgrade shipping-changes  # one skill
 python3 refsync.py upgrade <name> --accept   # record the new fingerprint after review

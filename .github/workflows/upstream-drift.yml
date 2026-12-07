@@ -1,0 +1,40 @@
+name: Weekly upstream drift check
+
+on:
+  schedule:
+    # Mondays 02:00 UTC (09:00 ICT). Disable workflow in Actions tab to pause.
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check all REF.md, vendored SOURCE.txt, and npx upstreams
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          OUT=$(python3 ref-skills/refsync.py status --drift-only 2>&1)
+          RC=$?
+          printf '%s\n' "$OUT"
+          {
+            echo "## Upstream drift check"
+            echo ""
+            echo '```text'
+            printf '%s\n' "$OUT"
+            echo '```'
+            if [ "$RC" -ne 0 ]; then
+              echo ""
+              echo "Drift detected. Review candidate diffs locally before repinning:"
+              echo "- Pinned wraps: see \`ref-skills/sections/adding-a-ref-skill.md#updating-a-pinned-wrap\`"
+              echo "- Local sync + npx updates: \`python3 ref-skills/refsync.py upgrade\`"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$RC"

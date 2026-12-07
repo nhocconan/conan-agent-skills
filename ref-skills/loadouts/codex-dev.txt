@@ -14,10 +14,12 @@ a11y-audit
 admin-crud-standards
 agent-orchestration
 agent-session-backup
+ai-film-production
 autonomous-loops
 anti-slop-review
 appstore-review-guard
 backtest-integrity
+brainstorming
 bug-class-audits
 coding-env-bootstrap
 demo-data-craft
@@ -26,6 +28,7 @@ docs-sync
 effective-development
 interactive-course-builder
 metric-integrity
+product-demo-video
 reference-parity
 remote-host-access
 resilient-data-harvest

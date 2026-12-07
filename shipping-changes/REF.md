@@ -1,16 +1,16 @@
 ---
 mode: wrap
 upstream: gstack
-source: github:garrytan/gstack@44170d67916dc80a008803f7b3f7cbf7dbe32ea7:ship/SKILL.md
+source: github:garrytan/gstack@6c9ffa552768cf8963dda3253400e7a617bd1455:ship/SKILL.md
 tracking_source: github:garrytan/gstack@main:ship/SKILL.md
 version: 1.0.1
-fingerprint: sha256:a91073b4dda543940b0a1a213d2d3826e9d5cb38c43e856eadb5463be26d1b5f
-reviewed: 2026-11-18
+fingerprint: sha256:3cfbaef4e9a5292442cf0e6aa9a19e10dbdd120ac9d12c341c929b6d299525fc
+reviewed: 2026-12-07
 ---
 
 # Provenance
 
-Wraps gstack's `ship` (976 lines at the pinned source).
+Wraps gstack's `ship` (135 lines at the pinned source; bodies carved into `sections/`).
 Upstream markdown is fetched into `.vendor/gstack/` by `refsync.py ensure` (gitignored,
 files only, never a gstack install); the skill reads it by path, so its bulk loads only
 when the skill actually fires.
@@ -46,3 +46,9 @@ Pinned source and markdown cache use the commit in `source`; this is a frozen
 compatibility baseline; `tracking_source` separately checks the moving branch.
 Reviewed entrypoint/section changes against the previous cache; local runtime,
 evidence, authority and repository gates take precedence over upstream helpers.
+
+## Accepted source review — 2026-12-07
+
+Repinned to `6c9ffa55` after diffing against `44170d67` (+47/-874 lines; upstream
+carved step bodies into `sections/`). `Section index`, `sections/changelog.md` and
+`sections/pr-body.md` remain intact; all five local house rules unchanged.
