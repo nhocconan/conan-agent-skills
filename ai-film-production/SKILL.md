@@ -93,6 +93,23 @@ Budget per monthly slate (Film 1: ~1.8M EL cr/mo for several films; ~452K all-2.
 
 Run a ~30-min watchdog on logs, files and workers. After >45 min stalled, reconcile in-flight jobs via API + counter, restart from resume point, report. Surface verdicts and WIP cuts internally with QC status to keep review -> fix -> review active within spend gates; **never deliver to owner/client pre-100% full-film QC**.
 
+## (k) Measurement gates, prompt layers, stop rules (adopted 7 Dec 2026)
+
+**Animatic gate (before any generation spend).** Per scene, assemble a cheap animatic first: 6-10 storyboard frames in script order + temp subtitles. Watch it **muted**; if the story doesn't read silently, fix storyboard/script before spending. Generation starts only on a passing animatic. Applies from EP2 onward.
+
+**Whisper transcript-diff gate (automated, pre-QC).** Before any sensory listen, transcribe each dialogue take's **native model audio** (Whisper or ElevenLabs Scribe, word timestamps) and diff word-by-word vs the locked script line. Any invented, dropped or changed word = take **rejected, no human listen**. This is the automated catch for invented dialogue — the failure that killed plain 2.0 in the Film 1 ladder (see Case learnings). Runs **before** the agy Neon pass in (g); Neon judges only transcript-clean takes.
+
+**Measured audio verification (never by ear alone).**
+
+- **SFX placement:** cross-correlate the SFX source file against the mix to find its exact ms position. Measure each SFX file's **onset offset** (file start -> actual sound start) and place at action-time minus onset; aligning by file start is systematically late. (In-house precedent: Tần Số 0 B1 tape correlation.)
+- **Final master:** check loudness with FFmpeg `ebur128` — target ≈ **-16 LUFS integrated, true peak <= -1 dBTP** for social masters. Run `silencedetect` on the dialogue stem to catch unexpected dropouts before delivery.
+
+**Seedance two-layer timestamp prompts (A/B test, EP2).** For dialogue/performance shots, write each time segment in two layers: **physical** (shot size, composition, one visible action, timed start/end) + **subtext** (what the audience should feel that beat). Per Pixo's Seedance 2.5 timestamp-script method, dropping the subtext layer visibly flattens performance. Status: adopted as an **A/B test on EP2 «Em bé thông minh»** — measure pass rate with vs without the subtext layer on the same shots before promoting to doctrine.
+
+**The 6-try rule.** If one shot fails to connect/pass after **6 generation tries**, STOP re-rolling that staging. Re-stage instead: cut to the other character's reaction, show the action's result, or re-block the shot — then generate the new staging. Sits alongside the ladder in (b): escalate tiers per the ladder, but never past 6 tries on one staging. (Scar tissue: the 182,052-cr Lily standing-talk intro burn on @vecungcon was exactly this failure mode.)
+
+**Appendix — source notes.** Items in (k) adopted from @yangleiocx3's AI-video guide (X article, 6 Dec 2026). Side facts: (a) the guide's Flow matrix = Omni Flash 1.2 + Veo 3.1 Lite — consistent with the FLOW MODEL LAW; still re-verify live before each run. (b) MiniMax H3's license excludes the US market — check before any US-facing use.
+
 ## TOOLBOX
 
 @0xCarrera (2128860499328618820): scene -> cutout -> effects -> polish -> MP4. Dialogue films: generate -> lay back -> assemble -> sensory QC (cutouts/FX/upscaling = post).
