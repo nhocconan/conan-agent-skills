@@ -210,6 +210,57 @@ Write the beat's **named physical relationships** from the script BEFORE buildin
 
 **Canonical failure:** EP5 5-5 still upload, 10 Dec 2026 — the lane's "Mac screen is locked" diagnosis was relayed to the owner as fact; direct reads minutes later showed the machine unlocked with sleep/displaysleep/disksleep all 0, and the real failure was in the lane's own logs (chooser never opened: NO_CHOOSER / NO_UPLOAD_BTN). It was the second "screen lock" misdiagnosis that day. Relayed diagnoses are claims; the log is the evidence.
 
+## (p) Short clips, snapshot chaining, prompt-effect verdicts, two-tier gate, simplification, parallel pipeline, case cards (adopted 10 Dec 2026, evening — EP5 «Trí khôn» BC round)
+
+Origin: EP5 Block C endgame, 10 Dec 2026 evening. Long takes kept re-inventing canon defects the pinned still did not contain (duplicated neck ring, opening mouth, ghost sandal); stills kept failing on surface blemishes invisible at delivery size; one scripted beat (7-9) burned two generations and nine edits before anyone asked whether the detail was mandatory. The seven rules below are the inheritances from that night; each carries its proof so the next lane inherits the lesson instead of re-buying it.
+
+### (p).1 Short-clip split method — pin canon, shorten the leash
+
+A complex shot is **split into short single-action clips** (Flow minimum 3 s) instead of one long take. Each clip's **start frame is pinned** (end frame too when the end state matters) with **canon props present in the pin**, so the model has neither the time nor the freedom to drift canon mid-clip; clips are stitched in edit. **Canon props are mandatory class** (owner 2026-12-10 21:39): never remove a canon prop to make generation easier — re-pin it in the still or restore it in post.
+
+**Proof (EP5 shot 2-5, same night):** 8 long takes failed in rotation — neck ring doubled, mouth opened, ghost sandal rotating on the foot. A 3 s clip fired from a bell-pinned still **PASSED 10/10**, exactly one ring + one cowbell on all 72 frames, mouth closed, barefoot. Shot 7-9 was likewise split into 7-9a/7-9b single-action clips. Owner method stated 2026-12-10 21:40, proven within the hour; cleared 13→14/27 on it.
+
+### (p).2 Snapshot chaining — the seam is a pinned frame, not a hope
+
+For a beat stitched from multiple clips, **the last frame of clip N becomes the pinned start frame of clip N+1** (extracted from a *passed* clip only — (o).3 still disqualifies extraction from failed takes). Before the beat is called done, every seam is verified at the stitch: pose, props, and light continuity across the join, frame by frame. A seam that jumps is a failed beat even if each clip passed alone.
+
+Source: adopted from the muse-video-prompt-skill evaluation (owner-sent post 2026-12-10; the skill itself was evaluated 2026-11-25 and its install declined — its fixed-field prompt frame and case cards were taken then, snapshot chaining and (p).3/(p).7 now). It is the chaining form of (p).1: the split only works if the joins cannot drift either.
+
+### (p).3 Verdict prompt-effect field — which words worked
+
+Every take verdict records, beside the pass/fail items, a **prompt-effect map**: which prompt clauses **took effect**, which **failed to take effect**, and any **side effect a clause caused** — each mapped onto the shot's living defect table. The next take changes **exactly one variable**, chosen from that map; the changed variable is named in the round log before firing. **No blind re-rolls**: a re-roll with no named variable change is spend without information.
+
+Origin: same evaluation as (p).2, hardened by EP5 practice the same night — takes 2-5 t1/t2 failed on the identical duplicated-ring signature from a clean still, and only the defect-table read (model re-invents the ring in motion; bare-neck pin + short clip removes the opportunity) produced the passing take. Defect names alone do not iterate a prompt; clause→effect mapping does.
+
+### (p).4 Two-tier gate — structure at 1:1, surface at delivery size
+
+Gate items split into two tiers, judged differently:
+
+- **Structure items** — counts, kill items, contact/separation, anchors, occlusion order ((o).2) — are judged **native 1:1 on the still**. No delivery-size leniency; a wrong count is wrong at every size.
+- **Surface-style items** — skin/material read, texture realism, minor blemish — are judged **blind at delivery resolution (1920) with no defect hints**, plus a **cross-cut comparison** against a cleared shot of the same character, plus a **binding re-judge on the rendered take at 1280/1920**. A 1:1-only surface blemish invisible at delivery size **does not fail the still**.
+
+Origin: panel Astra + Fable, 2026-12-10 20:00, EP5 still 7-9 — nine edits chased photoreal tendons/toenails visible only at 1:1 while the character already read as clay at 1920 blind; the two-tier ruling let the take fire and moved the binding judgement to the rendered take, where the audience actually sees it.
+
+### (p).5 Script-detail simplification law — ask before grinding
+
+The script was advisor-written; when a detail proves too hard to produce, **ask the advisors (Astra + Fable) whether it is mandatory before grinding another day on it** (owner orders 2026-12-10 21:32 + 21:51). **Function over form:**
+
+- **Mandatory:** kill/continuity items and plot-causal outcomes; canon props ((p).1).
+- **Function mandatory, form flexible:** lesson / motif / comedy function — the panel decides the acceptable form.
+- **Simplifiable:** repetition counts, choreography, staging flavour — the production lead decides, and the loss is recorded in DECISIONS. Counts stay binding when the film reuses the number elsewhere.
+
+**Threshold:** 2 distinct failure modes OR 3 failed takes OR cap hit → climb the ladder in order: **edit-fix → split into single-action clips ((p).1) → simplify keeping function → route change last, and only for mandatory class.** Panel ruling: EP5 `ep5-d/qc/PANEL-7-9-SIMPLIFY-2026-12-10.md` (commit `94d50d2`).
+
+### (p).6 Parallel gen/QC pipeline — never sequentially idle
+
+Generation and QC run **in parallel**, never one waiting on the other (owner order 2026-12-10 21:11). The gen lane fires takes back-to-back — still **one Flow submit at a time, human pace** ((o).1) — each take changing one prompt variable from the shot's defect table ((p).3); QC judges landed takes concurrently. Verdicts update the living defect table **as they land**; a **PASS closes the shot and cancels its queued takes**; edits target **only the defect the verdict named**, nothing else. Idle-waiting for analysis between takes is a process defect, reported like a stall.
+
+### (p).7 Case cards — paid lessons are inherited, not re-bought
+
+**One card per shot-class case**, filed with the project: setup (shot class, route, pin strategy), prompt clauses that worked, the failure signature, and the fix that closed it. Before firing a new shot of a known class, the lane **consults the card first**; a card is written or updated the same round a case closes, while the evidence is fresh. DECISIONS records *what was decided*; the case card records *how to do it again*.
+
+Source: same evaluation as (p).2/(p).3. First cards owed from 2026-12-10: buffalo neck-ring/cowbell (bare-neck pin + 3 s clip, (p).1), tiger stripe sprouting (Flow closed for tiger-in-frame, (o).1), rope-anchor scene logic ((o).2), surface-style two-tier judging ((p).4).
+
 ## TOOLBOX
 
 @0xCarrera (2128860499328618820): scene -> cutout -> effects -> polish -> MP4. Dialogue films: generate -> lay back -> assemble -> sensory QC (cutouts/FX/upscaling = post).
