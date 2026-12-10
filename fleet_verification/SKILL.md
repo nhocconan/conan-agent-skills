@@ -44,7 +44,24 @@ Every diagnosis carries one label:
 
 Nothing below SUPPORTED may be reported to the owner as the cause. (Case law: "the Mac screen locked because the owner slept" was a HYPOTHESIS reported as fact — pmset showed displaysleep=0 and another lane was driving the same browser all night.)
 
-## 6. Supervisor's pre-report checklist
+## 6. Driver loops — how long work stays alive (added 2026-12-10)
+
+Conversational agents only run during their turn. "Next step dispatched" written in prose is fire-and-forget: no ack, no queue entry, no timer — the named failure is **Ghost Delegation** (parent closes, subtask orphaned, no error fires, nothing restarts it). Research basis: `~/workspace/research_notes/agent-fleet-idle-stall-fix-20261210-0242/report.md`.
+
+Long jobs run under a **non-LLM driver loop**, never under chat turns:
+
+- A dumb script (tmux window, cron, or launchd) cycles over a **state file** listing the remaining steps in order; each step names its completion artifact (file + hash, verdict file, commit).
+- The driver checks **done by artifact existence** — never by agent say-so.
+- Step's agent dead and artifact missing → the driver relaunches that step with its verbatim brief.
+- Artifact present → the driver closes the step and dispatches the next.
+- A step failing 3 attempts → dead-letter: `BLOCKED` + reason written into the state file, and the loop continues or stops loudly — never silently.
+- `last-success` is touched **only** on real progress (an artifact landing), so the watchdog's stall detection reads the driver's own heartbeat.
+- Bounds are mandatory: max attempts per step, timeouts per agent run. An unbounded auto-restart loop is an anti-pattern (it burns quota in crash loops).
+- Chat (lane or main) is for milestone reports only. A conversational supervisor is a single point of failure and is never the engine of a long job.
+
+First production use: EP5's resident loop (`ep5-d/tmp/run2056/LOOP-STATE.json` + driver window in tmux), ordered 2026-12-10 09:41 ICT.
+
+## 7. Supervisor's pre-report checklist
 
 Before relaying any lane status to the owner:
 1. What is the claim, exactly?
