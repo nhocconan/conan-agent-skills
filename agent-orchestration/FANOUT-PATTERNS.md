@@ -38,21 +38,17 @@ hosted-execution or scheduling surface.
 Read from the installed builds and vendor docs on 2026-11-11. Re-check after any upgrade; never state a
 ceiling you have not read from the active configuration.
 
-**Claude Code ≥ 2.1.219 (checked on 2.1.322).** `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`
-caps concurrent subagents (built-in default 20). `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`
-caps nesting (built-in default 3). A slot is taken when a subagent launches, so the lead
-does not consume one. A launch over the concurrency cap fails with `Concurrent subagent
-limit reached` and the error tells the agent not to retry. At the depth limit the `Agent`
-tool is withheld from the subagent, so it does the work itself. A workflow runs up to 16
-concurrent agents by default and 1,000 agents per run.
+**Claude Code** ([subagent limits](https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit),
+2026-12-12). The documented default is at least 20 concurrent Agent spawns and three
+layers of nesting. Check `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` and
+`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`. Resumes and in-session forks can exceed
+the spawn cap while occupying slots. At a limit, integrate completed work or handle
+the remainder locally. In headless mode, track background children that may outlive
+their parent.
 
-**Codex CLI (keys first seen 0.154.0, still present in 0.167.1 on 2026-11-11; `max_depth` and
-`job_max_runtime_seconds` are absent from the public config reference).** The `agents` config table carries
-`max_concurrent_threads_per_session`, `max_depth`, `job_max_runtime_seconds`,
-`default_subagent_model`, `default_subagent_reasoning_effort`. On surfaces with `close_agent`, release completed workers when their
-results are integrated. Use the lifecycle operations exposed by the active tool.
-The depth-limit string `Agent depth limit reached. Solve the task yourself.` was seen in
-0.154.0 and not found in the 0.167.1 binary.
+**Codex.** Inspect the active collaboration schema and [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
+Count the lead if the tool includes it. Release completed workers after integration
+where supported. Check depth and runtime limits separately from concurrency.
 
 ## Lane enforcement
 
@@ -124,12 +120,9 @@ timers; reactive wakeups resume execution without polling.
 
 ## Progress cadence
 
-The 60-second figure is a Codex convention, not a universal rule. Its system prompt says
-to "avoid performing blocking sleep or wait calls longer than 60 seconds" and that the
-user "should not be left without a commentary update for more than 60 seconds during
-ongoing work"; `features.multi_agent_v2.min_wait_timeout_ms` / `max_wait_timeout_ms` /
-`default_wait_timeout_ms` bound each wait. On Claude Code a foreground `sleep` is
-blocked, and background completion notifications are the mechanism instead.
+Use the active client’s progress cadence and wait bounds. Prefer completion
+notifications for long waits. On a status request, verify the run before answering
+using [fleet verification](sections/fleet-verification.md).
 On agy (Antigravity), execution is event-driven: reactive wakeups notify the lead upon
 subagent returns or background task completion, so do not run busy wait loops or terminal
 `sleep`. For timed reminders or bounds, use the `schedule` tool.
@@ -237,7 +230,8 @@ state a maximum nesting depth of 10 beneath the primary agent and no concurrency
   `/swarm board` (`Alt+S`) includes a live `Overview` section (goal, task progress, up to 6
   workstream threads, `1.5.14+`). Single-session Orchestrator hands off planner/builder
   inside one conversation (configurable `Planner`/`Executor` models and effort in `/model`
-  since `1.5.14`, default `high` in `1.5.15`) rather than spawning independent lanes; use
+  since `1.5.14`). CLI 1.5.28 extended role selection to Enterprise, Vertex AI pay-as-you-go
+  and ADC within the enabled catalog. Check the CLI picker on the target host. Use
   `invoke_subagent`, `run_workflow` or `/swarm` for parallel fan-out or fresh-context review.
 
 - **Headless CLI & TUI controls.** Non-interactive runs use `agy -p` / `--print` with

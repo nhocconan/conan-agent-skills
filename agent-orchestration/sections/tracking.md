@@ -12,6 +12,7 @@ On a shared host also record per run: job id, port/mode, DB or fixture hash, tre
 fingerprint; a result without a fingerprint is `unverified`. Method:
 [SHARED-HOST](../../effective-development/SHARED-HOST.md).
 
+For cross-host reports and unattended runs, use [fleet verification](fleet-verification.md).
 A detached job or loop the lead itself started gets a liveness check with a deadline
 (process alive, output still growing); a missing check result at the deadline is itself a
 failure. A dead or stalled one is reported at once with its

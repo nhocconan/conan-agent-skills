@@ -40,8 +40,7 @@ ask only for missing scope, preference or authority. Stop for actions outside th
 scope, irreversible production data changes the order does not cover, or credentials you
 lack ([operating contract](sections/operating-contract.md)).
 
-Do useful lead work while workers run. A worker's return is input to the lead's
-review, never a declaration that the user's task is done.
+Do useful lead work while workers run. The lead verifies worker results before acceptance.
 
 ## Read the relevant reference before its step
 
@@ -54,6 +53,7 @@ review, never a declaration that the user's task is done.
 | Investigation, build, patch, refactor, migrate, verify | [Worker modes](sections/worker-modes.md) |
 | Evaluating claims and repairing defects | [Quality gate](sections/quality-gate.md) |
 | Reviewing and verifying the combined result | [Integration](sections/integrate.md) |
+| Job status | [Verification](sections/fleet-verification.md) |
 | Resume, worker failure, progress updates | [Tracking](sections/tracking.md) |
 | Token cost, paid third-party jobs | [Cost](sections/cost.md) |
 | Harness limits, lanes, resume primitives | [Fan-out patterns](FANOUT-PATTERNS.md) |

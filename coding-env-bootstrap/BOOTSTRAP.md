@@ -171,11 +171,15 @@ This one command:
 - configures `context7` for each selected CLI and the official OpenAI docs MCP for Codex.
   AGY uses the remote Context7 HTTP endpoint; existing server entries are preserved.
 
-The profile selects the Codex harness lead at high effort; workers come from the
-canonical routing policy, which is harness-conditional — a Claude or agy install
-takes its lead and workers from that same table. Confirm availability on the target
-host. This source update does not change an already-running session or apply global
-configuration.
+Before applying on another host, compare its CLI version, model picker, active skill
+roots and managed policy with the source host. Check the target account can run the
+profile pin and effort. Keep the previous working profile until an isolated representative
+task passes the same checks under the intended permissions. Record the revision,
+effective model, limits and result per host. A linked checkout updates skill files
+immediately. A copied profile needs a separate authorized apply.
+
+The Codex template pins the judgment tier at high effort. Select workers from the
+[active harness row](../agent-orchestration/sections/routing.md).
 
 Run Codex production jobs with the bounded profile:
 

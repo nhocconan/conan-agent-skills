@@ -46,13 +46,13 @@ the plan file carries, and every writer checks before it commits:
 
 - **Ownership manifest** — path or directory → one writer. Index files the whole fleet
   touches (docs map, progress, changelog, review index) belong to the lead, edited after the
-  writers land. A writer commits only when `git diff --name-only` is a subset of its rows.
+  writers land. Check both staged and unstaged changes against the ownership manifest.
 - **Reserved-resource ledger** — migration numbers, decision/ADR ids, release numbers,
   ports, DB names: claimed in the ledger before use, first claim wins, never taken as "next
   free" at commit time.
-- **Commit through own paths only** — `git add <owned paths>` then commit at once; never
-  `git add -A`/`.`, `commit -a`, or a staged index left behind. Before committing, unstage
-  any foreign path in `git diff --cached --name-only` without touching the file.
+- **Commit only when authorized.** Use an isolated worktree or serialize index access.
+  Preserve foreign staged changes. If ownership overlaps within a file or the index
+  changes during review, pause that commit and reconcile with the lead.
 - **Shared typecheck surface** — writers inside one package or app run in series or each in
   its own worktree; a writer checks only its own files, and the integrated typecheck/gate
   runs once on a frozen fingerprint after every writer in that surface has committed. A

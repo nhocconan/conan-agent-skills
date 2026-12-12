@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib.util
 import io
 import json
+import sqlite3
 import stat
 import sys
 import tempfile
@@ -24,7 +25,38 @@ def codex_message(text):
             "payload": {"role": "user", "content": [{"type": "input_text", "text": text}]}}
 
 
+def agy_message(text, source="USER_EXPLICIT", timestamp="2026-01-02T00:00:00Z"):
+    return {"type": "USER_INPUT", "source": source, "status": "DONE",
+            "created_at": timestamp, "step_index": 0, "content": text}
+
+
 class MiningTests(unittest.TestCase):
+    def setUp(self):
+        store = tempfile.TemporaryDirectory()
+        self.addCleanup(store.cleanup)
+        self.agy_root = Path(store.name)
+        agy_root = patch.object(miner, "AGY_ROOT", self.agy_root, create=True)
+        agy_root.start()
+        self.addCleanup(agy_root.stop)
+
+    def agy_index(self, rows):
+        db = sqlite3.connect(self.agy_root / "conversation_summaries.db")
+        try:
+            with db:
+                db.execute("CREATE TABLE conversation_summaries (conversation_id TEXT, "
+                           "workspace_uris TEXT, parent_conversation_id TEXT, "
+                           "nesting_depth INTEGER, step_count INTEGER)")
+                db.executemany("INSERT INTO conversation_summaries VALUES (?, ?, ?, ?, ?)", rows)
+        finally:
+            db.close()
+
+    def agy_transcript(self, session, records, name="transcript_full.jsonl"):
+        path = self.agy_root / "brain" / session / ".system_generated" / "logs" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("".join(
+            (line if isinstance(line, str) else json.dumps(line)) + "\n" for line in records))
+        return path
+
     def test_short_human_correction_is_preserved(self):
         self.assertEqual(miner.classify("sai rồi"), ("prompt", "sai rồi"))
         self.assertEqual(miner.classify(""), ("noise", None))
@@ -34,6 +66,18 @@ class MiningTests(unittest.TestCase):
         self.assertEqual(miner.classify(injected), ("noise", None))
         self.assertEqual(miner.classify("Please update AGENTS.md for this project"),
                          ("prompt", "Please update AGENTS.md for this project"))
+
+    def test_selection_eval_is_not_counted_as_a_developer_request(self):
+        prompt = ("This is a skill-selection evaluation. Read the instructions of any installed "
+                  "skills that apply to the request below, then briefly name the applicable workflows. "
+                  "Do not carry out the request, inspect unrelated files, browse, edit, start processes, "
+                  "or delegate. If no skill applies, answer directly without loading a skill.\n\n"
+                  "Request:\nPlease fix this regression")
+        for prefix in ("", "/plan "):
+            with self.subTest(prefix=prefix):
+                self.assertEqual(miner.classify(prefix + prompt), ("noise", None))
+        real = "/plan Please fix this regression"
+        self.assertEqual(miner.classify(real), ("prompt", real))
 
     def test_dedupe_preserves_projects_tails_and_provenance(self):
         common = "a" * 700
@@ -76,6 +120,74 @@ class MiningTests(unittest.TestCase):
             self.assertEqual(turns[0]["line"], 3)
             list(miner.read_codex_jsonl(path.with_name("missing"), "", errors))
             self.assertEqual(errors["unreadable_files"], 1)
+
+    def test_agy_collects_root_turns_with_workspace_and_replay_references(self):
+        project = '["file:///work/project%20one"]'
+        self.agy_index([
+            ("lead", project, "", 0, 3),
+            ("resumed", project, "", 0, 1),
+            ("worker", project, "lead", 1, 1),
+        ])
+        self.agy_transcript("lead", [agy_message("Only a duplicate export")], "transcript.jsonl")
+        lead = self.agy_transcript("lead", [
+            agy_message("Before the date floor", timestamp="2026-01-01T00:00:00Z"),
+            agy_message("Machine-authored input", source="SYSTEM"),
+            agy_message(
+                "<USER_REQUEST>\nPlease check the workflow\n</USER_REQUEST>\n"
+                "<ADDITIONAL_METADATA>\n<PLAN>Injected workspace context</PLAN>\n"
+                "</ADDITIONAL_METADATA>\n"
+                "<USER_SETTINGS_CHANGE>\nInjected settings\n</USER_SETTINGS_CHANGE>"),
+        ])
+        resumed = self.agy_transcript("resumed", [agy_message("Please  check the workflow")])
+        self.agy_transcript("worker", [agy_message("Worker brief echoed as user input")])
+
+        with patch.multiple(miner, CODEX_SESSIONS=self.agy_root / "active",
+                            CODEX_ARCHIVED=self.agy_root / "archive",
+                            CLAUDE_PROJECTS=self.agy_root / "claude", COWORK_DIRS=[]):
+            floor = miner.parse_ts("2026-01-01")
+            errors = Counter()
+            turns, _ = miner.collect(floor, 4000, errors)
+
+        self.assertEqual([turn["text"] for turn in turns], ["Please check the workflow"])
+        self.assertEqual(turns[0]["cwd"], "/work/project one")
+        self.assertEqual(turns[0]["source"], "agy")
+        self.assertEqual([(o["session"], o["path"], o["line"]) for o in turns[0]["occurrences"]],
+                         [("lead", str(lead), 3), ("resumed", str(resumed), 1)])
+        self.assertFalse(errors)
+
+    def test_agy_gaps_block_watermark_and_keep_digest_private(self):
+        project = '["file:///work/fixture"]'
+        self.agy_index([("lead", project, "", 0, 4), ("unexported", project, "", 0, 1)])
+        self.agy_transcript("lead", [
+            "invalid json", agy_message("Untimed input", timestamp=None),
+            agy_message("Please correct the synthetic private workflow"),
+        ])
+        self.agy_transcript("unknown-origin", [agy_message("Unattributed prompt")])
+        state = self.agy_root / "state" / "last-run.json"
+        digest = self.agy_root / "digest.md"
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with patch.multiple(miner, STATE_FILE=state, CODEX_SESSIONS=self.agy_root / "active",
+                            CODEX_ARCHIVED=self.agy_root / "archive",
+                            CLAUDE_PROJECTS=self.agy_root / "claude", COWORK_DIRS=[]), \
+             patch.object(sys, "argv", ["mine", "--full", "--commit", "--out", str(digest)]), \
+             redirect_stdout(stdout), redirect_stderr(stderr):
+            result = miner.main()
+
+        text = digest.read_text()
+        self.assertIn("Please correct the synthetic private workflow", text)
+        self.assertNotIn("Untimed input", text)
+        self.assertNotIn("Unattributed prompt", text)
+        self.assertNotIn("synthetic private workflow", stdout.getvalue() + stderr.getvalue())
+        self.assertEqual(stat.S_IMODE(digest.stat().st_mode), 0o600)
+        self.assertEqual(result, 1)
+        self.assertFalse(state.exists())
+        header = text.splitlines()[1].removeprefix("<!-- scan ").removesuffix(" -->")
+        self.assertEqual(json.loads(header)["scan_errors"], {
+            "malformed_records": 2,
+            "agy_incomplete_transcripts": 1,
+            "agy_missing_transcripts": 1,
+            "agy_missing_metadata": 1,
+        })
 
     def test_unreadable_memory_is_visible(self):
         with tempfile.TemporaryDirectory() as raw:

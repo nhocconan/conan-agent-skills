@@ -9,6 +9,7 @@ invoked, correction/frustration markers, per-project memory files) from:
   * Claude Cowork               : ~/Library/Application Support/Claude/claude-code-sessions
                                   and .../local-agent-mode-sessions
   * Codex CLI / Codex Desktop   : ~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl
+  * Antigravity CLI              : ~/.gemini/antigravity-cli/brain/*/.system_generated/logs/transcript_full.jsonl
 
 It is a *scanner*, not an analyst. It writes a compact markdown digest that the
 agent then reads and reasons over (see SKILL.md).
@@ -31,10 +32,13 @@ import argparse
 import json
 import os
 import re
+import sqlite3
 import sys
 from collections import Counter, defaultdict
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 HOME = Path.home()
 SKILL_DIR = Path(__file__).resolve().parent
@@ -45,6 +49,7 @@ COWORK_ROOT = HOME / "Library" / "Application Support" / "Claude"
 COWORK_DIRS = [COWORK_ROOT / "claude-code-sessions", COWORK_ROOT / "local-agent-mode-sessions"]
 CODEX_SESSIONS = HOME / ".codex" / "sessions"
 CODEX_ARCHIVED = HOME / ".codex" / "archived_sessions"
+AGY_ROOT = HOME / ".gemini" / "antigravity-cli"
 
 # ---------------------------------------------------------------- filters
 
@@ -85,6 +90,9 @@ ENVELOPE_ONLY = re.compile(r"^\s*<[a-zA-Z_][\w:-]*[^>]*>.*</[a-zA-Z_][\w:-]*>\s*
 # Codex wraps a real human objective inside a goal envelope. Recover it rather
 # than dropping the turn — these are genuine operator instructions.
 OBJECTIVE_RE = re.compile(r"<objective>(.*?)</objective>", re.S)
+AGY_REQUEST_RE = re.compile(
+    r"\A<USER_REQUEST>(.*?)</USER_REQUEST>\s*"
+    r"(?=<ADDITIONAL_METADATA>|<USER_SETTINGS_CHANGE>|\Z)", re.S)
 
 STRIP_BLOCKS = [
     re.compile(r"<system-reminder>.*?</system-reminder>", re.S),
@@ -144,6 +152,11 @@ def norm_text(raw) -> str:
 
 def classify(text: str):
     """Return (kind, payload) — kind in {slash, prompt, noise}."""
+    # agy prepends /plan to trigger_eval.py's synthetic selection requests.
+    if (text.removeprefix("/plan ").startswith(
+            "This is a skill-selection evaluation. Read the instructions of any installed skills ")
+            and "\n\nRequest:\n" in text):
+        return "noise", None
     m = SLASH_RE.search(text)
     if m:
         return "slash", m.group(1)
@@ -284,6 +297,110 @@ def read_codex_jsonl(path: Path, floor: str, errors=None):
                    "path": str(path), "line": line_no, "session": path.stem}
 
 
+def read_agy_jsonl(path, floor, cwd, session, expected_steps, errors):
+    line_no = 0
+    try:
+        with path.open("rb") as stream:
+            for line_no, line in enumerate(stream, 1):
+                try:
+                    record = json.loads(line)
+                except ValueError:
+                    errors["malformed_records"] += 1
+                    continue
+                if not isinstance(record, dict) or not isinstance(record.get("type"), str):
+                    errors["malformed_records"] += 1
+                    continue
+                if record["type"] != "USER_INPUT":
+                    continue
+                source = record.get("source")
+                if not isinstance(source, str):
+                    errors["malformed_records"] += 1
+                    continue
+                if source != "USER_EXPLICIT":
+                    continue
+                stamp = parse_ts(record.get("created_at"))
+                content = record.get("content")
+                if not stamp or not isinstance(content, str):
+                    errors["malformed_records"] += 1
+                    continue
+                if floor and stamp <= floor:
+                    continue
+                content = content.strip()
+                if content.startswith("<USER_REQUEST>"):
+                    request = AGY_REQUEST_RE.match(content)
+                    if not request:
+                        errors["malformed_records"] += 1
+                        continue
+                    content = request.group(1)
+                kind, text = classify(norm_text(content))
+                if kind != "noise":
+                    yield {"ts": stamp, "cwd": cwd, "source": "agy", "kind": kind, "text": text,
+                           "path": str(path), "line": line_no, "session": session}
+    except OSError:
+        errors["unreadable_files"] += 1
+        return
+    if line_no < expected_steps:
+        errors["agy_incomplete_transcripts"] += 1
+
+
+def agy_project(raw_workspaces):
+    workspaces = json.loads(raw_workspaces)
+    if not isinstance(workspaces, list) or not all(isinstance(uri, str) for uri in workspaces):
+        raise ValueError("invalid workspace URIs")
+    paths = set()
+    for uri in workspaces:
+        parsed = urlsplit(uri)
+        paths.add(unquote(parsed.path, errors="strict")
+                  if parsed.scheme == "file" and not parsed.netloc else uri)
+    if len(paths) < 2:
+        return next(iter(paths), "")
+    return json.dumps(sorted(paths), ensure_ascii=False)
+
+
+def collect_agy(floor, errors):
+    exports = {p.parents[2].name: p for p in (AGY_ROOT / "brain").glob(
+        "*/.system_generated/logs/transcript_full.jsonl")}
+    databases = {p.stem for p in (AGY_ROOT / "conversations").glob("*.db")}
+    index = AGY_ROOT / "conversation_summaries.db"
+    if not index.exists() and not (exports or databases):
+        return [], 0
+    try:
+        with closing(sqlite3.connect(index.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+            sessions = {session: (workspaces, parent, depth, steps)
+                        for session, workspaces, parent, depth, steps in db.execute(
+                            "SELECT conversation_id, workspace_uris, parent_conversation_id, "
+                            "nesting_depth, step_count FROM conversation_summaries")}
+    except (OSError, sqlite3.Error):
+        errors["agy_index_errors"] += 1
+        return [], 0
+
+    turns, files_seen = [], 0
+    for session in sorted(exports.keys() | databases | sessions.keys()):
+        meta = sessions.get(session)
+        if meta is None:
+            errors["agy_missing_metadata"] += 1
+            continue
+        workspaces, parent, depth, steps = meta
+        if parent or (isinstance(depth, int) and depth > 0):
+            continue
+        if depth != 0 or not isinstance(steps, int) or steps < 0:
+            errors["agy_invalid_metadata"] += 1
+            continue
+        path = exports.get(session)
+        if path is None:
+            if steps:
+                errors["agy_missing_transcripts"] += 1
+            continue
+        try:
+            cwd = agy_project(workspaces)
+        except (TypeError, ValueError):
+            errors["agy_invalid_metadata"] += 1
+            continue
+        files_seen += 1
+        turns.extend(read_agy_jsonl(path, floor, cwd, session, steps, errors))
+    return turns, files_seen
+
+
 def dedupe(turns):
     """Drop replayed turns: resuming a session re-emits its opening prompt, so
     one instruction can appear 5-8 times and dominate the digest. Keep the
@@ -319,6 +436,10 @@ def collect(floor: str, limit_chars: int, errors=None):
         for p in sorted(root.rglob("*.jsonl")) if root.is_dir() else []:
             files_seen += 1
             turns.extend(read_codex_jsonl(p, floor, errors))
+
+    agy_turns, agy_files = collect_agy(floor, errors if errors is not None else Counter())
+    turns.extend(agy_turns)
+    files_seen += agy_files
 
     turns = dedupe(turns)
     for t in turns:
@@ -566,7 +687,7 @@ def main():
 
     started = datetime.now(timezone.utc).isoformat()
     args.stores = [(str(root), root.is_dir()) for root in
-                   (CLAUDE_PROJECTS, CODEX_SESSIONS, CODEX_ARCHIVED, *COWORK_DIRS)]
+                   (CLAUDE_PROJECTS, CODEX_SESSIONS, CODEX_ARCHIVED, *COWORK_DIRS, AGY_ROOT)]
     args.scan_errors = Counter()
     turns, files_seen = collect(floor, args.limit_chars, args.scan_errors)
     memories = collect_memory(floor, args.scan_errors)

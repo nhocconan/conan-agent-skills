@@ -147,7 +147,7 @@ dung lượng đĩa — và trên Codex nó còn là bài toán bị cắt cụt
 ### Yours — infrastructure
 | Skill | Fires when |
 | --- | --- |
-| `skill-miner` | Mine chat history for new skills; ships `validate_skills.py` |
+| `skill-miner` | Quét lịch sử Claude Code, Codex và agy khi được phép. Dùng `validate_skills.py` để kiểm tra cấu trúc skill. |
 | `ref-skills` | **Upgrade everything** (§5) |
 | `coding-env-bootstrap` | Set up a new or production machine |
 | `agent-session-backup` | Back up / restore session history |

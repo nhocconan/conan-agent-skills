@@ -2,17 +2,18 @@
 
 Check harness interfaces; historical commands are not portable APIs.
 
-1. Check tools, official docs and CLI help: `codex --help` /
-   `codex exec --help`, or `agy --help` (checked on 1.5.15, 2026-11-24: print mode `-p`
-   defaults to `--mode auto`, so pass `--mode` explicitly; supports `--print-timeout`,
-   `--output-format json|stream-json`, `--json-schema`, and `--sandbox`). Headless does not
-   imply scheduling or blocking hooks; use a CI/job gate where hooks cannot block.
-2. Establish whether execution survives session closure, where credentials and
-   skills load, and which identity performs writes. Session schedulers generally do
-   not survive closure: Claude Code `/loop` fires only while that session runs (recurring
-   tasks expire after 7 days); cloud scheduled tasks (formerly routines) have a 1-hour
-   minimum interval; Desktop scheduled tasks run locally and survive closing the
-   session (scheduled-tasks docs, read 2026-11-11).
+1. Check the target CLI's help. Local flags on 2026-12-12:
+   - Claude Code 2.1.346 supports `--max-budget-usd` for API calls in print mode.
+   - Codex 0.177.3 supports `exec --sandbox read-only` and `--output-schema`.
+     Validate the result against the job's acceptance check even when the schema passes.
+   - agy 1.5.29 supports `-p`, `--sandbox`, `--json-schema` and `--output-format json`.
+     Set `--mode` and a positive `--print-timeout` explicitly. Zero waits indefinitely.
+2. Check the execution host, identity, skill paths and persistence. Claude Code
+   [session schedules](https://code.claude.com/docs/en/scheduled-tasks) run while
+   active. Resume can restore eligible tasks. Recurring tasks expire after 30 days
+   from 2.1.330, with older seven-day schedules retaining their limit.
+   For independent execution choose a cloud task, Desktop task or CI with access
+   to the required files.
    In **agy** (`1.5.15`, checked 2026-11-24), the built-in `schedule` tool (and `/schedule`)
    registers either a one-shot timer (`DurationSeconds`, optional `TimerCondition` for early
    cancellation on a matching message) or a 5-field `CronExpression` (`MaxIterations`,
