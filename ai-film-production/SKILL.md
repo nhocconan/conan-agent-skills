@@ -1,104 +1,65 @@
 ---
 name: ai-film-production
-description: >-
-  Use when producing an AI film with dialogue, fixing lip-sync, or reviewing the
-  final cut. Triggers include “lay back the locked voice”, “làm phim AI”, “lồng
-  tiếng nhân vật” and “sửa khớp miệng”. Covers Seedance, Flow and Omni.
+description: "Use when making, fixing or QC-ing an AI film episode: Flow/Veo takes, ElevenLabs voice, lip-sync lay-back, 0-credit fixes, assembly, full-cut QC, EN dub, thumbnail, YouTube pack. Triggers: \"làm phim AI\", \"lồng tiếng\", \"sửa khớp miệng\", \"QC bản cut\", \"đăng YouTube\"."
 ---
 
 # AI film production
 
-Before spending, confirm authorization and a cost cap. Read the applicable procedures
-before their gates. Carry each required check into the shot brief.
+A playbook any capable lead (including a Sonnet-class lead) can run from start to publish.
+Each rule is a yes/no check. Concrete commands, accounts, model names and series constants
+live in the **project overlay** (the project's CLAUDE.md / playbook file). Model IDs live in
+`agent-orchestration/sections/routing.md`.
 
-| Stage | Required procedure |
-| --- | --- |
-| Planning, animatic, reference frames, dialogue and final mix | [Measurement and framing (k–n)](sections/measurement.md) |
-| Tool selection and Flow setup | [Toolbox and automation](sections/toolbox.md) |
-| Before each round and each still or take | [Vendor guide, scene logic and provenance (o)](sections/generation.md) |
-| Shot design, retries, parallel QC and handoff | [Short clips, continuity, escalation and case cards (p)](sections/continuity.md) |
+**Priority:** story logic and continuity > lip sync > surface polish.
+**Authority:** the project decision log (DECISIONS) outranks the script, handoffs and memory.
+Owner decides only money, accounts, deletions and publishing; story or canon questions go to
+the advisor panel ([roles](sections/00-roles-and-routing.md)) and the ruling is logged.
 
-## PRE-PRODUCTION GATE
+## First 15 minutes (every session, every resume)
+1. Read the newest ~20 DECISIONS entries, the episode LEAD-STATE (≤80 lines), then the project overlay.
+2. Reconcile canon: script vs DECISIONS ([01 q.5](sections/01-preproduction.md)). Predecessor handoffs are claims.
+3. Inventory passed takes across all version folders before any new spend ([01 q.4](sections/01-preproduction.md)).
+4. List running jobs (queues, judge windows, workers) and arm a watchdog ([00](sections/00-roles-and-routing.md)).
+5. Send the owner a short status in the owner's language.
 
-Before any spend (incl. ladder test):
+## Stage order (each file is the procedure)
+Gate each take on arrival, assemble a rough cut and audit every seam before lip polish, then render the mix and run full-film QC on that exact export.
 
-1. Map relevant **Adopt** tools in **TOOLBOX** to steps; check project `DECISIONS` for mandates/bans.
-2. Verify live credit/pool balances cover shot count + escalation headroom.
-3. Lock canon stills, voices, canonical lines manifest (single source for gen and QC briefs) and prompt template version. For code titles, apply Remotion skills and inspect type at delivery size.
+| # | Stage | Procedure |
+|---|---|---|
+| 0 | Roles, job contract, judges, advisors, reporting, watchdogs | [00-roles-and-routing](sections/00-roles-and-routing.md) |
+| 1 | Script, state chain, canon, lines manifest, animatic, vendor guide file | [01-preproduction](sections/01-preproduction.md) |
+| 2 | Stills: build, scene-logic gate, end-frame design; prompts per vendor dialect | [generation (o)](sections/generation.md) |
+| 3 | Per-shot route: Flow → fix → redesign → paid lane → drop beat | [02-route-decision](sections/02-route-decision.md) |
+| 4 | Short clips, snapshot chaining, one-variable retakes, case cards | [continuity (p)](sections/continuity.md) |
+| 5 | Lip sync lay-back and mix | [03-layback-and-mix](sections/03-layback-and-mix.md) |
+| 6 | 0-credit picture and audio fixes | [04-fix-recipes](sections/04-fix-recipes.md) |
+| 7 | QC: per-take, seams, full-film passes, owner-note loop | [05-qc-and-review](sections/05-qc-and-review.md) |
+| 8 | Assembly drafts as data | [06-assembly-and-drafts](sections/06-assembly-and-drafts.md) |
+| 9 | Second-language version | [07-localization](sections/07-localization.md) |
+| 10 | Thumbnail, publish pack, retrospective | [08-publish-and-marketing](sections/08-publish-and-marketing.md) |
+Tools to adopt: [toolbox](sections/toolbox.md). Copy-paste job files: [templates/](templates/).
 
-Log checks and verification before spending.
+## Numeric bars (one place)
+- **Still gate:** every scene-logic item PASS and score ≥ 8.5 from a judge who did not build it.
+- **Take KEEPER:** verdict PASS ≥ 8/10 with a usable frame range, AND both seams pass against neighbours.
+- **Lip sync:** voice onset minus mouth onset between 0 and +0.10 s (aim ≤ 0.02 s). Tail ≤ 0.20 s. A judge independently verifies missing measurements and internal pauses. No closed-mouth speech. No silent mouthing over 0.4 s.
+- **Motion:** no freeze or static hold over 0.3 s. No jump cut unless designed.
+- **Audio:** series loudness target from the overlay (two-pass), 0 voice overlaps, no silence over 0.5 s unless designed.
+- **Draft to owner:** full-film sensory judge ≥ 9.0 with verdict "ship", AND advisor story review ≥ 9.0, AND 0 blocking items, AND every owner note marked resolved with a timecode.
+- **Route change:** the same failure signature twice on one beat means change the route, not the wording ([02](sections/02-route-decision.md)).
 
-## (a) Lay-back dialogue formula
+## Hard laws
+- Default generator first (named in the overlay). A paid lane only after documented repeated failure.
+- One generation account session at a time. Pace and receipts follow the overlay.
+- The builder never reviews its own work. A second, fresh judge checks every build.
+- No freeze-frame fills, no blind re-rolls, no QC sampling, no shipping a known defect.
+- Proverbs and quotes must be real and sourced. Never invent.
+- On-screen text follows the overlay's language rule (e.g. bilingual or removed).
+- Nothing publishes before a full-film QC pass and the owner's eye.
+- Secrets never go into briefs, logs, commits or chat.
 
-Seedance re-synthesizes `@Audio` speech (~15-20% drift either way).
-
-1. Attach canon character + scene refs and `@Audio1`; generate with audio on, keep raw takes.
-2. Listen to the **model track** and extract its RMS envelope; mark clause onsets/ends, pauses and invented speech.
-3. Compare **locked vs model bursts** first. Trim locked lead-in silence (0.06 s shifts onset after stretch). If locked TTS merges clauses the model splits, insert ~0.45 s silence at a low-RMS trough **back-to-front** so earlier offsets hold.
-4. Split locked audio at breaths, place at onsets, fit with mild FFmpeg `atempo` (**0.80-1.15**; >1.15 rushes; pilots 0.82-1.11). No scripted `tpad`/freeze.
-5. Mute model audio, verify decoded WAV duration/RMS, check with sound for closed/hidden-mouth speech, clipped endings and silent mouthing before mixing SFX/music.
-
-For cartoon animals, nail mouth motion at gen (`sync.so` refused non-human faces; LatentSync, MuseTalk, Wav2Lip failed).
-
-## (b) Tier ladder and per-shot escalation
-
-Test one representative shot cheapest -> most expensive with fixed prompt, refs, line, resolution and duration. Select models by **exact label match** (never prefix); verify model + counter pre-submit. Lay back and judge all takes at one bar; label reused baselines.
-
-An N=1 ladder checks **capability and price**, not bulk pass rate: it picks the **starting tier** to validate on Scene 1 (5-8 shots). If Scene 1 passes <50%, promote tier or revise prompt pre-Scene 2.
-
-Allow **one paid take per tier per shot** in production/fixes. If a glaring model defect survives 0-credit edits, escalate one passing rung. Never blind-reroll one tier (2 Mini = 3,258 = 1 Flash > Fast); retry same tier only for proven input/driver bugs (missing ref, bad upload), never over-performance.
-
-## (c) Small batches for production and fixes
-
-Never bulk-generate pre-QC. Run **one scene (~5-8 dialogue shots)** -> lay back -> assemble -> judge **100% of batch** with sound -> log lessons -> adjust prompt/tier -> next scene. Catch patterns within **<=8 paid takes** (incl. retakes); split longer scenes.
-
-At **<50% pass**, STOP and fix the recipe. Repairs use the same gate: exhaust/judge **0-credit edits** before escalating; judge 100% of the group and close its round report before the next. Never sample or skip auto-"clean" clips.
-
-## (d) Round reports and the learning law
-
-Open with: shot IDs, **root-cause split** (model take vs lay-back/edit: verify bursts pre-retake), changed variable (tier, prompt version, edit) and measurable delta. Skip rounds without measurable delta.
-
-Close with: attempted IDs/takes, credits by tier (edits 0), **PASS before -> after on same shots/bar**, remaining defects, next action. Log project specifics in formula/log and promote reusable rules here, citing both. **No round N+1 paid takes with pending verdicts or unwritten lessons.** Unwritten lessons count as unlearned.
-
-## (e) Prompt locking
-
-Check provider docs pre-batch — mandatory form in (o).1 (vendor's current official guide, re-checked every round start, guide + date named in the brief); lock a dated, sourced template in the formula. Freeze its version ID in the manifest before take 1 and tag every take (no mid-round drift or unchanged rerolls). [Seedance guide](https://docs.byteplus.com/en/docs/modelark/seedance-2-0-prompt-guide) · [ElevenLabs refs](https://elevenlabs.io/docs/eleven-api/guides/how-to/image-and-video/references)
-
-> Match [speaker] to @Image1 (3-4 anchors) in [set] matching @Image2 (one clause). Locked camera; [speaker]'s face unobstructed pre-speech. [Speaker] speaks [language], lip-sync matching @Audio1: "[line]". Audio @Audio1 plays as uploaded start to end; do not modify, replace, repeat or add speech. Only [speaker]'s lips move; head/body still, others' mouths closed. After last word, close mouth and stay still/silent to cut. Avoid: extra/repeated speech, silent mouthing, music, on-screen text, plain studio backdrop.
-
-Keep direction ~30-80 words (5 s). Quote line **once**; strip SFX/ambience/music tokens (post only); one short targeted `Avoid:` line; stage speaker visible pre-speech (no emerging mid-line).
-
-## (f) Banned techniques
-
-- **Freeze-frame fills** (manual or scripted `tpad`/clone): holds >0.3 s read as glitches (worst in rain/open mouth).
-- **Blind flag-based trims:** never cut from lay-back flags alone (chops words). Measure WAV speech end, leave 0.15-0.25 s closure margin, verify decoded audio + RMS. If `adelay`/`apad` corrupts timestamps (`ffprobe` audio ~0.008 s -> silent drop on trim), decode to WAV -> trim WAV -> remux fresh timestamps. Escalate if trimming harms performance.
-- **Blind same-tier rerolls**, **whole-film burns**, **QC sampling/auto-clean skipping**, **shipping known/unreviewed defects**.
-
-## (g) Acceptable-bar QC and full-film viewer pass
-
-**Pass bar:** canon character + scene background; mouth moves with speech; sync close enough a child misses small offsets (~±0.10-0.25 s breath lead-in, clean closure; static smiles, sighs, sneezes or <=0.35 s mouth settle with no new syllables pass).
-
-**Hard FAIL:** silent multi-syllable mouthing **>~0.4 s**; closed/hidden-mouth speech; wrong/broken character or missing bg (grey void); freezes >0.3 s or jump cuts; clipped words, broken splices, mute audio. Fix small offsets in lay-back; reserve retakes for glaring defects.
-
-**Method:** Route watching/listening to a multimodal sensory judge with access to both audio and video (see `agent-orchestration` routing); code models handle code/text. Build QC briefs from lines manifest (never memory); check audible speech vs locked file. Judge **100% of batch shots** via 2-pass sound playback (pass 1 canon/bg/audio; pass 2 mouth vs voice) + 6-12 fps RMS/frame-diff contact sheets, `ffprobe` and raw-take checks on borderline clips.
-
-**Pre-delivery:** Watch/listen **100% of exact export** (dialogue, plates, silent-shot VOs, titles/end cards, runtime); diff timecoded defects vs prior cut (resolved/remaining/new) until **zero known defects**.
-
-## (h) Credit discipline
-
-Log per take: round, shot, prompt version, tier, `counterBefore->After`, price, charge, verdict. Reconcile timeouts via API + counter pre-retry (timeouts can charge; validation/moderation refusals did not; shared counters lag 1-2 ticks). Total takes x price/tier (edits 0) across **all phases** (pilot, ladder, prod, fixes) vs premium pricing.
-
-Set a monthly budget. Verify live prices for duration/resolution.
-
-## (i) ElevenLabs operating notes
-
-- **Short audio:** `@Audio` <1.8 s fails uncharged; pad upload copy **to >=2.1 s total** (not +2.1 s), keep original for lay-back.
-- **Moderation:** Audio can false-flag; re-render allowed text in locked voice, listen, retry.
-- **Harvest/timeouts:** Match prompt, tier, gen ID in History (never newest tile). On hang/timeout/`NOT_FOUND`, check generations API + balance pre-retry.
-- **Voices:** Design `eleven_ttv_v4`, save `POST /v1/text-to-voice` (others 404); render lines `eleven_v3`, clean punctuation.
-- **Seedream:** Refused 5-6 refs (use ref-strips); inspect corners for invented ID text and canon colors.
-- **Balance:** "X left" = `floor(shared / price)` -> balance in `[X*P, (X+1)*P)`.
-
-## (j) Continuous operation
-
-Run a ~30-min watchdog on logs, files and workers. After >45 min stalled, reconcile in-flight jobs via API + counter, restart from resume point, report. Surface verdicts and WIP cuts internally with QC status to keep review -> fix -> review active within spend gates; **never deliver to owner/client pre-100% full-film QC**.
+## Learning law
+Every round closes with a short report: what was tried, credits, PASS before → after, and lessons.
+Every finished episode gets a retrospective (owner feedback, techniques, ops, skill audit) that updates
+this skill (generic) and the overlay (project facts) before the next episode starts ([08 §8.4](sections/08-publish-and-marketing.md)).
