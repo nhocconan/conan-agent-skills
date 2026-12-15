@@ -1,5 +1,7 @@
 # 05 — QC and review
 
+Apply the corresponding [story, action and release checks](review-chain.md) before advancing this stage.
+
 ## 5.1 Automated pre-checks (before any judge listens)
 - Transcript diff: transcribe the take's or line's audio (Whisper/Chirp/Scribe, word timestamps) and diff it against the manifest. Invented or dropped words = reject.
 - `ffprobe` frames/fps/duration; freeze scan (frame-diff MAD; a hold over 0.3 s is flagged); RMS envelope; silences.

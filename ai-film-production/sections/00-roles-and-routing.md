@@ -1,5 +1,7 @@
 # 00 — Roles, job contract, judges, advisors, reporting
 
+Apply the corresponding [story, action and release checks](review-chain.md) before advancing this stage.
+
 ## 0.1 Roles (the overlay maps each role to a concrete model or command; example: lead = Opus or Sonnet, hands = Sonnet, poller = Haiku)
 | Role | Does | Never does |
 |---|---|---|

@@ -1,5 +1,7 @@
 # 08 — Thumbnail, publish pack, retrospective
 
+Apply the corresponding [story, action and release checks](review-chain.md) before advancing this stage.
+
 ## 8.1 Thumbnail standard
 - One hero, large and mid-action, with a strong expression.
 - The key prop as a visual element. The antagonist or conflict in frame.

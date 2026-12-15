@@ -22,6 +22,8 @@ the advisor panel ([roles](sections/00-roles-and-routing.md)) and the ruling is 
 4. List running jobs (queues, judge windows, workers) and arm a watchdog ([00](sections/00-roles-and-routing.md)).
 5. Send the owner a short status in the owner's language.
 
+Read [story, action and release checks](sections/review-chain.md) at development, before rendering and at sign-off.
+
 ## Stage order (each file is the procedure)
 Gate each take on arrival, assemble a rough cut and audit every seam before lip polish, then render the mix and run full-film QC on that exact export.
 

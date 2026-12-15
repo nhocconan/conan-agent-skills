@@ -1,5 +1,7 @@
 # 01 — Pre-production: script, state chain, canon, manifest, animatic
 
+Apply the corresponding [story, action and release checks](review-chain.md) before advancing this stage.
+
 Run all of this before the first paid take of an episode, and again (q.4, q.5) at every resume.
 
 ## (q) Story continuity gate

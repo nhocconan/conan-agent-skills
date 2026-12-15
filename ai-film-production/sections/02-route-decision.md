@@ -40,7 +40,7 @@ Worked patterns:
 | Symptom | Cause | Fix |
 |---|---|---|
 | Refusal "third-party content" on an animal | Lone character in medium/close framing reads as a famous film character | Wider frame (subject ≤ ~⅓ height), keep a 2nd character, drop iconic beats; after 2 refusals change tool |
-| "Unusual activity" block | Bursts, two live sessions on one account, repeated fails | Stop the queue at the first marker, cool down ~40–60 min, one probe, widen gaps (2–3 min); third flag → switch account (if the overlay pre-authorizes accounts; else the owner's call; the receipt names the account) |
+| "Unusual activity" block | Service refusal | Pause submissions. Record the UI message, pending jobs and any refund notice. Respect service restrictions and cooldowns. Retry only if permitted, once after the configured wait. If still blocked, continue independent work and report. Never rotate identities to evade a block. |
 | Teeth/marks regrow against canon | The prompt lets the mouth open or the model re-completes | "Lips stay shut"; paint-out comp ([04](04-fix-recipes.md)) |
 | Static hold > 0.3 s in the tail | Too much time for one beat | Trim to the usable range; end the prompt with a continuing micro-motion |
 | Background objects pop in | Background not locked across sets | "Background stays exactly the same, no trees appearing"; stills with a locked BG |
