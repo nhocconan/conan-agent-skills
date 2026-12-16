@@ -223,6 +223,26 @@ class HarnessEvalTests(unittest.TestCase):
         result['message']['content'][0]['is_error'] = True
         self.assertEqual(m.parse_harness_stream(stream(call, result, done), 'claude')[0], [])
 
+    def test_codex_brace_expanded_skill_read_requires_matching_frontmatter(self):
+        cmd = "/bin/bash -lc 'cat .agents/skills/{investigating-bugs,bug-class-audits}/SKILL.md'"
+        out = '---\nname: investigating-bugs\n---\nBody\n---\nname: bug-class-audits\n---\nBody'
+        self.assertEqual(
+            m.parse_harness_stream(codex(codex_item(cmd, out)), 'codex'),
+            (['bug-class-audits', 'investigating-bugs'], {'bug-class-audits': 1, 'investigating-bugs': 1}, 'ok'),
+        )
+        # Missing frontmatter for one member must not count that member.
+        partial = '---\nname: bug-class-audits\n---\nBody'
+        self.assertEqual(
+            m.parse_harness_stream(codex(codex_item(cmd, partial)), 'codex')[0],
+            ['bug-class-audits'],
+        )
+        # Shell metacharacters inside braces must still be rejected.
+        forged = "/bin/bash -lc 'cat .agents/skills/{a;echo,bug-class-audits}/SKILL.md'"
+        self.assertEqual(
+            m.parse_harness_stream(codex(codex_item(forged, partial)), 'codex')[0],
+            [],
+        )
+
 
 if __name__ == '__main__':
     unittest.main()

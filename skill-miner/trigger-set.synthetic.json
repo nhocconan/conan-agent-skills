@@ -511,7 +511,7 @@
   {
    "id": "n16",
    "src": "negative",
-   "prompt": "Add a nullable notes string field to the invoice schema and include it in the GET /invoices JSON response.",
+   "prompt": "Add an optional --limit integer flag to parse_args() in cli.py defaulting to 50.",
    "expect": [],
    "near_miss": true
   },

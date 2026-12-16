@@ -84,6 +84,15 @@ def skill_path(path):
     return match.group(1) if match else None
 
 
+def _expand_skill_paths(path):
+    """Expand a single safe bash brace list of skill names, e.g. skills/{a,b}/SKILL.md."""
+    m = re.search(r"(?:^|/)\{([a-z0-9-]+(?:,[a-z0-9-]+)+)\}/SKILL\.md$", str(path))
+    if m:
+        return [name for name in m.group(1).split(",") if re.fullmatch(r"[a-z0-9][a-z0-9-]*", name)]
+    single = skill_path(path)
+    return [single] if single else []
+
+
 def shell_skill_paths(command):
     """Recognize only simple file readers, never arbitrary shell mentions."""
     try:
@@ -105,7 +114,7 @@ def shell_skill_paths(command):
             return []
         if not paths or any(p.startswith('-') for p in paths):
             return []
-        return [name for p in paths if (name := skill_path(p))]
+        return [name for p in paths for name in _expand_skill_paths(p)]
     except (ValueError, TypeError):
         return []
 
