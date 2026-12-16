@@ -19,7 +19,9 @@ Three things worth remembering, and only three:
 | --- | --- |
 | Update everything | "upgrade skills" — or `python3 ~/.conan-agent-skills/ref-skills/refsync.py upgrade` |
 | New machine | `harness.py apply --target all --profile auto --with-mcp` |
-| Something feels broken | `python3 ~/.conan-agent-skills/skill-miner/validate_skills.py` |
+| Audit SDLC của một repo cho agent | "audit our SDLC" / "cải tổ quy trình cho agent" (`agentic-sdlc-audit`, mặc định chỉ đọc) |
+| Kiểm tra cấu trúc, budget & độ phình skill | `python3 ~/.conan-agent-skills/skill-miner/validate_skills.py` · `context_budget.py --report` · `ablation_eval.py audit-repo --root .` |
+| Chấm kết quả thí nghiệm ablation | `python3 ~/.conan-agent-skills/skill-miner/ablation_eval.py score .agents/ablation.json` |
 | Undo the whole setup | See §7 Rollback |
 
 Everything below is reference. You do not need it day to day.
@@ -62,7 +64,7 @@ system prompt và cắt theo một trần khác nhau:
 
 | Agent | Profile | Bộ skill hiện tại | Trần |
 | --- | --- | --- | --- |
-| Claude | `claude-dev` | 40 entries: 39 first-party và React skill tùy chọn | 1% context window; skill ít dùng bị bỏ description trước. 8 skill gọi bằng tên để `name-only` (`skillOverrides`) |
+| Claude | `claude-dev` | 40 entries: 39 first-party và React skill tùy chọn | 1% context window; skill ít dùng bị bỏ description trước. 11 skill chuyên biệt/gọi bằng tên để `name-only` (`skillOverrides`) |
 | Codex | `codex-dev` | Cùng bộ 40 entries | `skills.max_context_tokens`: 2% window, tối đa 10,000 token; 8,000 ký tự chỉ khi không biết window |
 | agy | `agy-dev` | Cùng bộ 40 entries | Kiểm tra catalog thực tế sau apply; số entry không chứng minh skill đã được load |
 
@@ -117,10 +119,10 @@ dung lượng đĩa — và trên Codex nó còn là bài toán bị cắt cụt
 | `senior-operator` | Hard or ambiguous task. Read **before** acting |
 | `agent-orchestration` | Lead của harness đang chạy lập kế hoạch, phân việc độc lập cho worker, kiểm tra evidence và chịu trách nhiệm chất lượng cuối cùng |
 | `investigating-bugs` | Something is broken — reproduce before editing |
-| `effective-development` | Which checks prove the changed behavior: affected feedback per batch, required gates at their declared stage, valid evidence reuse; "đừng chạy full test", "test cái liên quan thôi" |
+| `effective-development` | Chốt domain-matched proof trước khi sửa (`VERIFICATION-EVIDENCE.md`: UI/analytics/API/stateful/distributed; cold-start + known-failure cho harness mới; selective property/formal); affected checks per batch, widening, reuse evidence; "đừng chạy full test", "test cái liên quan thôi" |
 | `shipping-changes` | Commit + push (repository branch/review policy, your identity, hooks must pass) |
 | `web-platform-baseline` | Code đằng sau UI web (form, input, focus, dialog, touch, motion, loading, theme): luật nền tảng web dùng chung; "chuẩn web", "modern web guidance", retrofit codebase |
-| `verify` | Trước khi commit: chạy gate của repo, in exit code, kiểm tra residue, replay một flow; chặn commit nếu có gate fail |
+| `verify` | Trước khi commit: chạy gate của repo với exit code, kiểm tra residue, replay flow và xác nhận có đủ domain proof; chặn commit nếu thiếu hoặc fail |
 | `browsing-web` | Anything involving a browser |
 | `web-qa` | Test a running web app (reports by default; fixes only if you ask) |
 | `design-qa` | "Nhìn xấu / không hài hoà / nhìn như lỗi / rớt hàng" — chấm rubric có đếm số trên screenshot, cả 2 theme + 390px |
@@ -136,14 +138,14 @@ dung lượng đĩa — và trên Codex nó còn là bài toán bị cắt cụt
 | --- | --- |
 | `brainstorming` | Start dự án / feature mới, "phản biện" plan, research idea: forcing questions, lenses, research có nguồn + evidence against, 2–3 approach, rồi ra spec pack (brief, PRD, architecture, ADR, roadmap, AGENTS.md seed) |
 | `interactive-course-builder` | HTML courses |
-| `mobile-app-playbook` | Mobile app/game, build through store |
+| `mobile-app-playbook` | Mobile app/game, build through store (để `name-only` trên Claude) |
 | `appstore-review-guard` | Before any store submission |
 | `store-screenshots` | Store marketing screenshots and preview videos |
 | `admin-crud-standards` | Admin / list / CRUD / upload screens |
 | `demo-data-craft` | Demo and seed data |
 | `docs-sync` | Bringing docs back in line with what shipped |
-| `ai-film-production` | Làm phim AI, trailer, movie pitch với Google Flow (Veo) + ElevenLabs (`eleven_v4` voice cast, SFX, Music) + FFmpeg master |
-| `product-demo-video` | Quay/dựng video demo sản phẩm, walkthrough, hackathon/launch video (FFmpeg hoặc Remotion) khớp từng beat theo voiceover + QC từng frame |
+| `ai-film-production` | Làm phim AI có thoại, sửa khớp miệng (`lay back the locked voice`), review bản dựng cuối với Seedance, Flow và Omni (để `name-only` trên Claude) |
+| `product-demo-video` | Quay/dựng video demo sản phẩm, walkthrough, hackathon/launch video (FFmpeg hoặc Remotion) khớp từng beat theo voiceover + QC từng frame (để `name-only` trên Claude) |
 
 ### Yours — infrastructure
 | Skill | Fires when |
@@ -233,11 +235,26 @@ python3 skill-miner/validate_skills.py ~/.claude/skills          # or ~/.agents/
 
 ---
 
-## 6. Adding or changing a skill
+## 6. Adding, evolving or retiring a skill
 
-**A new skill of your own:** let `skill-miner` propose it — say "scan my history for
-skills". It applies a four-part bar: recurring across ≥2 projects, generalizable,
-procedural, and not already covered. If it fails any one, it does **not** become a skill.
+**Tiến hóa dựa trên bằng chứng (`skill-miner`):** nói "scan my history for skills" hoặc
+chạy `ablation_eval.py`. Đánh giá đủ 5 hướng thay vì chỉ thêm skill mới (chi tiết tại
+`skill-miner/EVOLUTION-AND-ABLATION.md`):
+
+1. **Add** — thêm quy trình còn thiếu (ưu tiên thêm mục vào skill cũ; skill mới phải qua
+   4 tiêu chí: lặp lại ở ≥ 2 dự án độc lập, tổng quát được, có bước thực thi, chưa bị trùng).
+2. **Consolidate** — gộp hướng dẫn trùng/xung đột về một nguồn duy nhất.
+3. **Simplify** — tách nội dung dài khỏi `SKILL.md` vào file on-demand (`sections/`) để
+   giảm eager context.
+4. **Retire** — chỉ gỡ rule/skill lỗi thời sau khi controlled ablation trên ≥ 2 task độc
+   lập và ≥ 3 cặp chạy chứng minh không gây regression (`ablation_eval.py score`).
+5. **Promote-local** — đẩy luật đặc thù của một repo từ prose lên API/type/linter/CI ngay
+   trong repo đó (`bug-class-audits`), không nhét vào global skill.
+
+Tách biệt 3 tầng kiểm chứng: **Discovery** (`validate_skills.py`, `context_budget.py`) ≠
+**Trigger accuracy** (`trigger_eval.py`) ≠ **Task performance** (paired ablation). Không
+xóa rule có ích từ 1 thử nghiệm, không claim cải thiện khi chưa đo, không tự sửa shared
+skill từ lịch sử của 1 dự án.
 
 **A skill based on someone else's:** read `ref-skills/SKILL.md`.
 - Upstream is large or binary-backed (all of gstack) → **wrap**: write ~50 lines of your
@@ -245,14 +262,16 @@ procedural, and not already covered. If it fails any one, it does **not** become
 - Upstream is small, pure prose, and you want to change its *content* → **fork**: vendor
   it as a merge base and 3-way merge on upgrade.
 
-**After any skill edit, always run:**
+**Sau mỗi lần sửa skill, luôn chạy:**
 ```bash
+python3 ~/.conan-agent-skills/coding-env-bootstrap/project_rules.py check --root ~/.conan-agent-skills
 python3 ~/.conan-agent-skills/skill-miner/validate_skills.py
+python3 ~/.conan-agent-skills/skill-miner/context_budget.py --no-ratchet
+python3 ~/.conan-agent-skills/skill-miner/ablation_eval.py audit-repo --root ~/.conan-agent-skills
 ```
-Errors here make a skill **silently untriggerable** — nothing warns you. Real examples
-already found: a missing `---` on line 1; `name` not matching the directory; `name`
-containing the reserved word "claude" (one skill was invisible from the day it was
-created because of that).
+Nếu sửa frontmatter `description`, chạy thêm `skill-miner/trigger_eval.py` trên isolated
+fixture cho từng harness đang dùng (recall ≥ 85%, negatives sạch). Lỗi validator sẽ làm
+skill **tàng hình trong im lặng** — không báo lỗi khi chạy session.
 
 ---
 

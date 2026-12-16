@@ -50,7 +50,8 @@ Skill listings are budgeted. Claude Code gives them 1% of the context window and
 the descriptions of the least-used skills first; Codex caps them at `skills.max_context_tokens`
 (2% of the window, at most 10,000 tokens) and shortens descriptions before dropping skills.
 An over-full listing does not fail loudly — it goes quiet. Descriptions therefore open with
-their trigger clause, and skills invoked only by name are set to `name-only` in Claude.
+their trigger clause, and 11 niche or by-name skills are set to `name-only` in
+[`coding-env-bootstrap/templates/claude-settings.core.json`](coding-env-bootstrap/templates/claude-settings.core.json).
 
 **[MANUAL.md](MANUAL.md) — start here** (tiếng Việt): what's here, what fires when,
 how to upgrade, how to roll back.
@@ -121,16 +122,48 @@ The `~/.shared-ai-skills/frontend-design` copy was retired on 2026-09-05: a 2026
 Codex-era port that shadowed the current official plugin under the same `name:`. See the
 note at the end of [`ref-skills/loadout.txt`](ref-skills/loadout.txt).
 
-## Adding a new skill
+## Evidence-driven engineering & skill evolution
 
-1. Create `<skill-name>/SKILL.md` (frontmatter: `name` matching the directory,
-   `description` that states what **and when**), plus any scripts/assets beside it.
-2. Add the name to the relevant file under `ref-skills/loadouts/` (and to
-   [`ref-skills/loadout.txt`](ref-skills/loadout.txt) for the Claude workstation), then
-   run `refsync.py loadout --target <claude|codex|agy|all> --profile <name> --apply`.
-3. **Validate** — `python3 skill-miner/validate_skills.py`. Errors here make a skill
-   silently untriggerable.
-4. Add a row to the index below, commit, push.
+Core engineering skills share one constraint hierarchy: eliminate recurring mistakes in
+architecture/APIs/types/safe defaults first, mechanically detect remaining shapes in
+existing tests/linters/CI before adding new scripts, reserve concise prose rules for
+genuine judgment, and use human review for unknown risks and authority (`bug-class-audits`,
+`coding-env-bootstrap/PROJECT-RULES.md`).
+
+- **Domain-matched self-verification:** specify convincing proof before editing
+  (`effective-development/VERIFICATION-EVIDENCE.md`: UI flows, analytics reconciliation,
+  API contracts, stateful invariants/idempotency, distributed telemetry; cold-start +
+  known-failure checks for reusable harnesses; selective property/formal methods only where
+  complexity and risk justify cost).
+- **On-demand SDLC audit:** ask `"audit our SDLC"` or `"cải tổ quy trình cho agent"` to
+  run [`agentic-sdlc-audit`](agentic-sdlc-audit/SKILL.md) (defaults to read-only
+  `audit-only`; supports `audit + propose plan` and explicitly authorized implementation;
+  does not fire on routine feature work).
+- **Evolution & controlled ablation:** separate discovery (`validate_skills.py`,
+  `context_budget.py`), trigger accuracy (`trigger_eval.py`) and task performance
+  (`skill-miner/ablation_eval.py`). See
+  [`skill-miner/EVOLUTION-AND-ABLATION.md`](skill-miner/EVOLUTION-AND-ABLATION.md).
+
+```bash
+python3 skill-miner/validate_skills.py                 # structural + YAML + refs + slop
+python3 skill-miner/context_budget.py --no-ratchet     # always_on / eager / on_demand caps
+python3 skill-miner/ablation_eval.py audit-repo --root .  # static simplify/overlap/coverage scan
+python3 skill-miner/ablation_eval.py score .agents/ablation-run.json  # score paired ablation
+```
+
+## Adding or changing a skill
+
+1. Create or update `<skill-name>/SKILL.md` (frontmatter: `name` matching the directory,
+   `description` opening with `"Use when"`, ≤ 520 chars), putting conditional detail in
+   on-demand references (`sections/` or sibling `.md` with `## Contents` when > 100 lines).
+2. Register new skills in `ref-skills/loadouts/` (and [`ref-skills/loadout.txt`](ref-skills/loadout.txt)
+   for Claude workstation), plus `skill-miner/context-budget.json` and
+   `skill-miner/trigger-set.synthetic.json`, then apply the load-out when ready:
+   `refsync.py loadout --target <claude|codex|agy|all> --profile <name> --apply`.
+3. **Validate** — run `validate_skills.py`, `context_budget.py --no-ratchet`, relevant
+   `unittest` suites, and `trigger_eval.py` across affected harnesses whenever a frontmatter
+   `description` changes. Errors here make a skill silently untriggerable.
+4. Update the index below and [`MANUAL.md`](MANUAL.md), commit, and push when authorized.
 
 Deriving from someone else's skill instead? Read [`ref-skills`](ref-skills/SKILL.md) —
 wrap by default, fork only when you mean to diverge.
@@ -172,7 +205,7 @@ wrap by default, fork only when you mean to diverge.
 | 31 | [reference-parity](reference-parity/SKILL.md) | Rebuilding to match an existing artifact: extract the reference's own inventory first — every tab, sub-tab, content type, **state** (empty/partial/error/denied), input and number — turn it into a parity checklist with status + evidence + decision columns, and report progress as a fraction, not as effort. Order of work is the reviewer's order: coverage → content → hierarchy → polish. Deliberate differences are recorded as decisions; the reference is the oracle, and where it looks wrong that is a finding for its owner. |
 | 32 | [effective-development](effective-development/SKILL.md) | Verification sized to the change: read the repo's gate policy first; specify domain-matched evidence before editing (UI, analytics, APIs, stateful, distributed; cold-start + known-failure proof for reusable harnesses; selective property/formal methods); affected checks per batch with mechanical widening; fail-before/pass-after; valid evidence reuse; required gates stay full. |
 | 33 | [frontend-design](frontend-design/SKILL.md) | Mandatory loop for any visible UI change: ground in DESIGN.md and tokens, plan, build, screenshot 1440/390 in both themes, critique by a second reader against `design-qa`'s rubric, iterate, report before/after. Landing-page path (strategy + counted motion budget, summarized from elayadesign/ai-design-skills, MIT), app-page path, routing to impeccable commands. |
-| 34 | [verify](verify/SKILL.md) | Runs the repo's own gates with exit codes, checks residue, replays a named flow, blocks commit on failure. |
+| 34 | [verify](verify/SKILL.md) | Pre-commit check: runs the repo's own gates with exit codes, checks residue, replays an operator-named flow, confirms domain-matched proof exists, and blocks commit on failure. |
 | 35 | [web-platform-baseline](web-platform-baseline/SKILL.md) | Cross-project web platform rules for the code behind a UI (input and forms, focus and touch, motion and loading, theme, build-time performance), distilled from Chrome's Modern Web Guidance and Vercel's Web Interface Guidelines; retrofit and refresh sections. Rendered checks stay with `design-qa`, WCAG with `a11y-audit`, measured speed with `web-perf-audit`. |
 | 36 | [brainstorming](brainstorming/SKILL.md) | Explore alternatives and turn an open question into a decision. |
 | 37 | [product-demo-video](product-demo-video/SKILL.md) | Plan, record and verify a product walkthrough. |

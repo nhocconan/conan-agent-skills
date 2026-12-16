@@ -18,7 +18,10 @@
   },
   "skillOverrides": {
     "agent-session-backup": "name-only",
+    "ai-film-production": "name-only",
     "coding-env-bootstrap": "name-only",
+    "mobile-app-playbook": "name-only",
+    "product-demo-video": "name-only",
     "ref-skills": "name-only",
     "skill-miner": "name-only",
     "appstore-review-guard": "name-only",
