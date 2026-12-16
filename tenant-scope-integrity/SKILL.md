@@ -82,9 +82,9 @@ application layer, is the usual survivor of this audit — the one-off ingest sc
 under time pressure. Where a provenance or routing column was added later, check every writer sets it (see
 `resilient-data-harvest` MIGRATION.md).
 
-When the same fix lands at more than one call site, escalate to `bug-class-audits`: write
-the rule down and add a mechanical audit that fails on a write to a scoped table without
-its scope column.
+When the same fix lands at more than one call site, escalate to `bug-class-audits`:
+enforce scope structurally (RLS, scoped repository/connection, scope-prefixed DB key) or
+extend an existing mechanical check before adding prose rules or another script.
 
 - Per-scope behaviour is configuration or a registered extension, never per-customer conditionals in core code.
 
@@ -92,5 +92,5 @@ its scope column.
 
 Report the write paths audited and the verdict per invariant, the uniqueness/upsert keys
 checked, the persistence behaviour of the scope selector, and any path left unscoped with
-the reason. Where a fix landed at multiple sites, name the rule and the audit that now
-enforces it.
+the reason. Where a fix landed at multiple sites, name the structural guard, check or
+rule that now prevents recurrence.

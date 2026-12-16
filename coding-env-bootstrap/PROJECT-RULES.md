@@ -42,9 +42,10 @@ precedence or discovery semantics across tools.
 
 ## Rule hygiene
 
-Admit a line only when an agent got it wrong here twice, or it names a command or decision
-the code cannot show. A zero-exception rule becomes a hook, lint or audit, and in the commit that
-lands the check its prose shrinks to one line naming that check. One imperative line each: no incident story,
+Push constraints up the hierarchy: fix recurring mistakes in code/APIs/types first, then
+in existing tests, linters or CI; admit prose only when an agent got it wrong twice and
+the decision needs judgment or names a command code cannot show. When a mechanical check
+lands, drop redundant prose (or keep a one-line pointer if the repo keeps an index). One imperative line each: no incident story,
 no all-caps emphasis (models over-apply it). Keep the file under 200 lines (the Claude Code
 memory docs' per-file target); Codex stops reading at `project_doc_max_bytes`, 32 KiB by
 default (both read 2026-11-07). Context files raised inference cost by more than 20 % without

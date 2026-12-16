@@ -107,7 +107,7 @@ dung lượng đĩa — và trên Codex nó còn là bài toán bị cắt cụt
 | `secure-code-audit` | Security pass before going public or shipping |
 | `web-perf-audit` | Slow page, Core Web Vitals, compression (`br`/`zstd`), caching, Early Hints, font/CSS/RSC waterfalls (works with or without CDN) |
 | `a11y-audit` | Is this UI actually WCAG-correct |
-| `bug-class-audits` | A bug appears a second time → fix the class, add an audit script |
+| `bug-class-audits` | Lỗi lặp lại theo class → chặn ở tầng mạnh nhất trong scope: API/type trước, mở rộng check/CI sẵn có tiếp theo, viết script audit khi cần, chỉ ghi prose rule cho phần cần phán đoán |
 | `tenant-scope-integrity` | Multi-tenant/brand/org: scope phải là điều kiện của MỌI write, key upsert phải có scope, picker phải nhớ lựa chọn |
 
 ### Yours — how work gets done

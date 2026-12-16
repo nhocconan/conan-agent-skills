@@ -57,9 +57,9 @@ Check each class below when a surface renders numbers.
 A global filter (platform, date range, org, brand) must affect **every query block and
 every component on the page**. The classic failure: the page has 8 SQL blocks, 6 honor
 `?platforms=`, 2 don't — the operator sees a "Marketplace A" chip over all-platform data.
-When adding any new query to a filtered page, check the filter plumbs through; where the
-codebase allows, write a mechanical audit that lists query blocks missing the filter
-condition (see `bug-class-audits`).
+When adding any new query to a filtered page, check the filter plumbs through; prefer a
+shared query builder or typed filter parameter that makes omission unrepresentable, or
+extend an existing check/audit where raw queries remain (see `bug-class-audits`).
 
 ## 4. Time is a business-timezone concept
 
@@ -85,7 +85,8 @@ condition (see `bug-class-audits`).
   direct DB/source query. Static gates (typecheck, unit tests) don't catch a wrong
   number that renders confidently.
 - When a metric bug turns out to be a *class* (multiple sites), escalate to
-  `bug-class-audits`: fix all sites, record the rule, wire a mechanical audit.
+  `bug-class-audits`: fix confirmed sites in scope, then prevent recurrence via shared
+  formula/type or an existing check before adding new prose or scripts.
 
 ## Output
 

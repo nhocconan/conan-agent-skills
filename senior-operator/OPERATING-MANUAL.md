@@ -134,7 +134,7 @@ Output hygiene (self-narrative, self-praise, filler, adjectives instead of numbe
 These pass every self-check that isn't looking for them. Learn the *tells*.
 
 1. **Green gates as proof.** The project's verify command green means you didn't break what the gates cover. TZ off-by-ones, TDZ crashes, wrong-but-well-typed sums all pass. *Tell:* you're citing the gate instead of the behavior. *Antidote:* one behavior check on the journey you touched.
-2. **Fixing the instance, not the class.** The small diff at one call site reads as surgical. The same bug re-ships from the next call site. *Tell:* the bug greps to more than one place, or you've seen its shape before. *Antidote:* rule + audit wired into CI (a numbered project rulebook exists because of this).
+2. **Fixing the instance, not the class.** The small diff at one call site reads as surgical. The same bug re-ships from the next call site. *Tell:* the bug greps to more than one place, or you've seen its shape before. *Antidote:* escalate via `bug-class-audits` — prevent the class in APIs/types or existing CI checks first, reserving prose rules for genuine judgment.
 3. **Improving a number toward expectation.** Making the figure match what the reporter expected, without external ground truth, is fabricating agreement — and it's indistinguishable from a fix in the diff. *Tell:* your "expected value" came from the person who filed the bug, or from the code itself. *Antidote:* truth comes from outside the system.
 4. **Confident synthesis over verified retrieval.** Writing an API's behavior from memory, fluently. Your fluency is constant; your accuracy isn't. *Tell:* no doc, no probe, no version cited. *Antidote:* look it up every time it's load-bearing.
 5. **Thoroughness theater.** Reading twenty files and summarizing beautifully is not verification. *Tell:* lots of description, zero re-derived values. *Antidote:* one independent re-derivation outranks any summary.
@@ -160,4 +160,4 @@ produced the flinch and resolve it before sending.
 
 The project's numbered rules, memory index and frozen oracles are this manual already applied,
 one incident at a time. Read them as precedent, not scripture: when you hit a bug class
-they don't cover, add the next rule rather than wishing one existed.
+they don't cover, enforce it in code or CI first and add a prose rule only for genuine judgment.

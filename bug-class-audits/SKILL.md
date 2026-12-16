@@ -4,78 +4,83 @@ description: >-
   Use when the same bug keeps coming back or one case was patched repeatedly while the
   class stayed broken — "sửa tới sửa lui", "còn các trường hợp khác thì sao", "làm cho
   đúng cả class", "this happened again", "make sure it can never come back", a review
-  flagging the same pattern. Turns it into an enforced rule: fix every site, numbered
-  anti-pattern entry, audit script, pre-push/CI gate with a baseline that only shrinks.
-  Diagnosis belongs to investigating-bugs.
+  flagging the same pattern. Prevents recurrence at the strongest layer within scope:
+  APIs/types first, existing checks/CI next, new audit scripts only when needed, prose
+  rules only for judgment. Diagnosis belongs to investigating-bugs.
 ---
 
 # Bug-Class Audits
 
-Fixing the instance you were shown is the minimum. The question after every bug fix is:
-**is this a class?** If the same shape can exist elsewhere (now or in future code), an
-instance-fix just schedules the next incident. The loop turns a repeat incident into one
-numbered rule plus one mechanical check, so no class is re-argued.
+Fixing one instance is the minimum. After proving a bug's cause, ask: **is this a class?**
+If the same shape can recur, an instance patch only schedules the next incident. Push
+prevention as high up the hierarchy as the authorized scope supports.
+
+## Decision hierarchy
+
+Choose the highest layer that eliminates or detects the class cleanly:
+
+1. **Architecture, APIs, types, shared components and safe defaults.** Make the mistake
+   impossible or hard to express (scoped repository/RLS, shared formula/formatter helper,
+   discriminated union, typed query builder). Prefer upgrading an existing abstraction
+   over adding downstream checks.
+2. **Mechanical detection.** Where the architecture cannot eliminate the shape, detect it
+   automatically: extend an existing test suite, linter, compiler option, CI gate or
+   existing audit script before creating another script. Add a new audit script only when
+   existing tools cannot express the rule cheaply.
+3. **Concise written instructions.** Reserve prose rules (in canonical `AGENTS.md`, never
+   adapters) for genuine engineering or business judgment that cannot be enforced
+   mechanically. Do **not** add a numbered prose rule for every mechanically enforceable
+   class; if the repository maintains a numbered rule index, add at most a one-line
+   pointer naming the check.
+4. **Human review.** Use human review to surface previously unknown failure modes and to
+   resolve tradeoffs requiring human authority — never as the recurring defence for a
+   known checkable pattern.
+
+## Scope and cost gate
+
+Before introducing a new constraint, check:
+
+- **Maintenance cost and false positives:** reject brittle regexes that break valid code
+  or require frequent allowlist churn.
+- **Performance and compatibility:** keep commit/CI checks in seconds; preserve public
+  contracts and backwards compatibility.
+- **Authorized scope:** never expand a small feature or bug-fix task into an unrelated
+  architectural refactor. Fix confirmed sites in scope, record out-of-scope structural
+  upgrades or distant sites for follow-up, and preserve mandatory project gates and
+  security requirements.
 
 ## The loop
 
-1. **Detect the class.** Start from the sites `investigating-bugs` already confirmed;
-   grep for any it missed and confirm the same violated invariant before grouping.
-   (Typical shapes: `toFixed(` for display across dozens of components; a filter applied
-   in the UI but absent from SQL in several routers; a fabricated `× 0.N` coefficient in
-   several metrics.)
-2. **Fix confirmed sites within the authorized scope.** Report unrelated sites for follow-up.
+1. **Detect the class.** Start from sites `investigating-bugs` confirmed; search for
+   siblings and verify the same violated invariant before grouping.
+2. **Fix confirmed sites within authorized scope.** Report unrelated sites for follow-up.
    For independent modules use [agent-orchestration](../agent-orchestration/SKILL.md):
    the harness lead defines the invariant and owns the gate; workers apply per-site fixes
    ([routing](../agent-orchestration/sections/routing.md)).
-3. **Write the rule down** as a numbered entry in the project's anti-pattern list
-   (canonical AGENTS.md, not adapters): the pattern, why it's wrong,
-   what to do instead. Numbered rules are citable ("§33") and become the project's
-   institutional memory across context resets and sessions.
-4. **Write a mechanical audit** when the rule is grep-able/parse-able: a small script in
-   `scripts/audit/` that scans the relevant code and exits non-zero on violations.
-   Use AST/type-aware checks when syntax alone is ambiguous. Test the audit with a failing example and a legitimate counter-case.
-   In the commit that wires it (step 5), the numbered entry shrinks to one line naming the audit (its index row);
-   the audit's fix text carries the why.
-5. **Wire it into the gate** — pre-push hook and/or CI — so the rule enforces itself.
-   A rule that relies on someone remembering it is a suggestion. When the class is an
-   agent action (a skipped gate, a bypassed hook, a credential misuse), the owning layer
-   is the agent harness: a fail-open tool/stop hook, replayed over past transcripts to
-   count hits and false positives before it ships.
-6. **Keep an index**: a table of concern → rule § → audit script → where it's wired.
-   Rules that can't be mechanically checked (design judgment) still get a numbered entry,
-   marked "review-only", so reviews have a checklist. A visual class with a measurable shape
-   (text wrapping beside empty space, overflow, overlap) is checkable: add a rendered DOM probe
-   to the E2E route sweep (`design-qa` has one for text width).
+3. **Apply the highest proportionate layer from the hierarchy.**
+   - Tier 1: tighten the shared API, type, component, schema constraint or default.
+   - Tier 2: extend an existing linter, contract/regression test, DOM probe (`design-qa`),
+     or existing audit script; write a new script in `scripts/audit/` only when needed,
+     using AST/type-aware checks when text matching is ambiguous. Wire into the repo's
+     canonical gate (pre-push/CI, or a fail-open harness hook replayed over past
+     transcripts for agent-action classes).
+   - Tier 3: write a one-line judgment rule in canonical `AGENTS.md` only when genuine
+     judgment remains (no prose duplication of a Tier 1/2 check).
+4. **Prove detection sensitivity.** Test any new or updated check with a failing example
+   and a legitimate counter-case before landing it.
 
-## Audit-script conventions
+## Audit-script conventions (when Tier 2 needs a script)
 
-- **Allowlist with justification, never silently.** Legitimate exceptions get a same-line
-  marker comment (`// audit-ok-<rule>: <short source-cited reason>`) the script honors.
-  A reason of "TODO" is not a reason.
-- **Baselines only move DOWN.** For rules adopted with pre-existing debt, the script
-  carries a baseline count/list. Genuinely removing debt lowers the baseline; refreshing
-  the baseline to admit NEW violations is dodging, not fixing — never do it, and treat a
-  baseline bump in a diff as a red flag. When touching a file that carries baselined debt,
-  clean the part you touch; at minimum don't add to it.
-- **Fail with actionable output**: file:line, the offending snippet, the rule number and a
-  one-line fix direction — fixable from the output alone.
-- Keep runtime in seconds; slow audits get bypassed.
-- No incident story in the audit or its comments; the rule is one line.
-
-## What qualifies (and what doesn't)
-
-Good candidates: formatting/locale leaks, missing filter/authz conditions, fabricated
-coefficients, hardcoded user-facing strings, timezone-naive bucketing, forbidden APIs,
-release-config regressions (obfuscation off, debug hooks outside `#if DEBUG`). The same
-pattern generalizes beyond code: an App Store **rejection ledger** with a per-rejection
-checklist item is a bug-class audit for submissions (see `appstore-review-guard`).
-
-Not worth an audit: one-off bugs with no pattern, rules cheaper to enforce with a type
-(make illegal states unrepresentable first — an audit is the fallback when the type system
-can't see it), and style preferences a formatter handles.
+- **Allowlist with justification, never silently.** Require a same-line marker with a
+  cited reason (`// audit-ok-<rule>: <short reason>`); reject `"TODO"`.
+- **Baselines only move DOWN.** Pre-existing debt may carry a baseline count/list;
+  removing debt lowers it, raising it to admit new violations is forbidden. Clean
+  baselined debt on lines you touch.
+- **Actionable output:** print `file:line`, offending snippet, rule/check name and a
+  one-line fix direction. No incident stories in rules or comments.
 
 ## Output
 
-After the loop: all sites fixed, the numbered rule appended, the audit script added and
-wired, the index table updated, and the audit shown green on the current tree. Report
-which of the artifacts (rule, audit script, gate wiring, index) were produced and where.
+Report: confirmed sites fixed, deferred out-of-scope sites, chosen prevention tier and
+tradeoff rationale, exact artifacts changed (API/type, existing check, audit script, gate
+wiring, or judgment rule), and verification output showing failure sensitivity + green run.

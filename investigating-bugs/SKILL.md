@@ -59,8 +59,9 @@ Choose probes for the failure pattern:
 ## Fixing
 
 7. **Same shape elsewhere?** Confirm the violated invariant at each candidate, fix
-   confirmed sites within scope, report the rest. Making the class mechanically
-   enforced (rule, audit, gate, baseline) is `bug-class-audits`. A repair or fallback that rewrites
+   confirmed sites within scope, report the rest. Preventing the class from recurring
+   (stronger API/type, existing check, audit/gate, or judgment rule — in that order,
+   within scope) is `bug-class-audits`. A repair or fallback that rewrites
    an object must still satisfy its contract (length caps, enums): replace capped text,
    never append, and parse the repaired object in the test; one bad item never fails the batch.
 8. **Prove regression sensitivity.** Same check, inputs and environment before and after
