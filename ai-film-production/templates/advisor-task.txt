@@ -1,0 +1,4 @@
+<Story|script|adaptation> review of <thing> before <owner|recording>. Read: <files: script/build report/notes,
+owner notes, judge report, your previous review>. Judge: <owner notes answered? clarity for the audience age?
+lessons truthful and sourced? pacing of <section>?>. Score /10, verdict (<show the owner | fix first | record |
+revise>), must-fixes only with exact cue/shot changes (<=20 lines). Write <path>.

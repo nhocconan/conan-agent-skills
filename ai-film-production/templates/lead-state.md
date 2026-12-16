@@ -1,0 +1,7 @@
+# LEAD-STATE — <episode> (<=80 lines; update after every dispatch/verdict)
+## Rules in force (pointers, newest DECISIONS ids)
+## Key files (current draft + md5, edit list, state chain, inventory, spend log)
+## Shot status (shot | route | take | verdict | usable range | seams)
+## Running jobs (name | started | waits on | watchdog id)
+## Owner notes open (verbatim | mapped timecode | fix | status)
+## Next (numbered)

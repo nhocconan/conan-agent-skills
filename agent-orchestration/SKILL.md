@@ -59,6 +59,10 @@ Do useful lead work while workers run. The lead verifies worker results before a
 | Harness limits, lanes, resume primitives | [Fan-out patterns](FANOUT-PATTERNS.md) |
 | Brief, ledger and report examples | [Templates](TEMPLATES.md) |
 
+## Multi-reviewer handoff
+
+For versioned deliverables, give required reviewers the same immutable inputs and distinct responsibilities. Record the requested and observed model, effort, input revision, coverage, verdict and evidence path. A launched process is not a completed review. Report unavailable reviewers explicitly. Keep a single operator for any shared interactive session and reconcile pending jobs before retrying. Consolidate findings before another build. Reopen decisions touched by a change and rerun release checks against the exact final artifact.
+
 ## Keep delegation bounded
 
 Each worker gets the outcome, context it cannot infer, owned paths, acceptance
