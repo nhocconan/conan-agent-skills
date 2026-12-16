@@ -2,10 +2,10 @@
 name: skill-miner
 description: >-
   Use when the user says "scan my conversations for skills", "quét lịch sử tìm skill",
-  "mine my history", "what should become a skill", or on a recurring schedule to keep
-  ~/.conan-agent-skills current. Mines local coding-agent conversation history (Claude
-  Code, Claude Cowork, Codex) for recurring pain that deserves a reusable agent skill,
-  then writes the skill. Incremental by stored watermark.
+  "mine my history", "what should become a skill", "evolve skills", "ablate rules", or
+  on a recurring schedule to keep ~/.conan-agent-skills current. Mines authorized local
+  coding-agent history (Claude Code, Cowork, Codex, agy) and scores skill evolution:
+  add, consolidate, simplify, retire, or promote guidance to project-local enforcement.
 ---
 
 # Skill Miner
@@ -92,35 +92,22 @@ and stale export tails. Record coverage gaps for raw database steps and CLI inpu
 
 ## Validate before and after
 
-For real-harness skill-loading checks, read [TRIGGER-EVAL.md](TRIGGER-EVAL.md).
+Never conflate discovery, trigger accuracy and task performance; see
+[TRIGGER-EVAL.md](TRIGGER-EVAL.md) for routing checks and
+[EVOLUTION-AND-ABLATION.md](EVOLUTION-AND-ABLATION.md) for controlled task ablations.
 
 ```bash
-python3 validate_skills.py                    # the conan repo
+python3 validate_skills.py                    # structural, frontmatter, refs, model-ID, slop
 python3 validate_skills.py ~/.claude/skills   # or ~/.agents/skills, ~/.gemini/config/skills
-python3 validate_skills.py --errors-only
-python3 context_budget.py --no-ratchet   # eager/on-demand bytes after every skill edit
+python3 context_budget.py --no-ratchet        # always_on / eager / on_demand bytes
+python3 ablation_eval.py audit-repo --root .  # static simplify/consolidate/coverage scan
 ```
 
 Claude Code also ships `claude plugin validate <dir>` (≥ 2.1.233) and `/doctor`, and agy
-ships `agy plugin validate <dir|zip|url>` (≥ 1.5.11); our
-520-char description rule is stricter than Claude's 1,536-char listing cap.
-
-Checks portable frontmatter and local conventions. Harness rejection behavior varies:
-
-- frontmatter must open with `---` on line 1 (otherwise it is never parsed and the literal
-  string `name: x` becomes the description);
-- `name` ≤64 chars, `[a-z0-9-]` only, matches the directory name (local convention), and must not
-  contain the reserved words `anthropic` or `claude`;
-- `description` non-empty, ≤1024 chars, no XML tags — note that a literal `<slug>` in a
-  description counts as a tag.
-
-Warnings cover the quality rules: body ≤500 lines, description states *when* not just
-*what*, third person, references resolve from their source file, reference files >100 lines
-carry a table of contents.
-
-Run it on `~/.claude/skills` too — third-party and generated skills fail these constantly,
-and a broken one is invisible rather than loud. Skills owned by an upstream installer are
-regenerated on upgrade: report those defects, don't patch them.
+ships `agy plugin validate <dir|zip|url>` (≥ 1.5.11); our 520-char description rule is
+stricter than Claude's 1,536-char listing cap. Run `validate_skills.py` on installed
+directories too: broken third-party or generated skills go silent instead of failing loud.
+Report defects in upstream-installed skills rather than patching generated copies.
 
 ## The bar — all four, or it is not a skill
 
@@ -148,44 +135,36 @@ the user requests their promotion. A preference alone does not justify a new ski
 Frequency is not the bar. The loudest cluster in any scan is frustration; frustration is
 a pointer to a procedure, not the procedure.
 
-## Writing the skill
+## Writing or editing a skill
 
-House format — see any sibling directory. Run `validate_skills.py` after every edit;
-the rules below are the ones it cannot check.
+Follow house format (see any sibling directory) and the authoring/publishing rules in
+[EVOLUTION-AND-ABLATION.md](EVOLUTION-AND-ABLATION.md#authoring-and-publishing-rules):
+front-loaded trigger descriptions, decision-changing procedural prose, tested scripts for
+deterministic work, synthetic public examples, private `PROPOSALS.md` ledger (accepts and
+rejections), and explicit user authorization before global symlink installation. Run
+`validate_skills.py`, `context_budget.py --no-ratchet` and `trigger_eval.py` on description
+changes.
 
-Descriptions route tasks: state the capability and discriminating triggers, including
-Vietnamese phrases where useful.
-- The description says what the skill does and when to use it; routing-critical words go
-  first, because harness caps truncate the tail.
-- One trigger phrase per distinct branch the skill handles. Synonyms are one branch written
-  twice: keep the phrase users actually type, drop the rest.
-- Feature inventories belong in the body, not the description.
+## Skill evolution and ablation (every run)
 
-Keep only guidance that changes an agent's decisions.
-Use tested scripts for deterministic processing, prose for judgment, and supporting
-references for conditional detail. Evaluate the procedure on a representative failure
-and a legitimate counterexample, and the description on ~20 realistic queries (half should
-fire, half near-miss should not), 3 runs each, split 60/40 train/validation and judged on
-validation; do not infer behavioral quality from a clean validator.
+Evaluate five evidence-based actions — not just creating new skills
+([EVOLUTION-AND-ABLATION.md](EVOLUTION-AND-ABLATION.md)):
 
-Body style: concise, procedural, evidence-backed. Keep incident references in ignored
-private evidence; public skills use generalized or synthetic examples. Date changing
-vendor claims and verify official sources. Replace stale guidance rather than loading
-obsolete instructions into every run.
+1. **Add** missing reusable procedure (prefer a section in an existing skill; ≥ 2
+   independent projects for shared skills).
+2. **Consolidate** duplicate or colliding instructions into one canonical owner.
+3. **Simplify** expensive eager instructions by moving conditional detail on demand and
+   measuring byte deltas (`context_budget.py --report`).
+4. **Retire** obsolete or zero-effect rules/skills only after multi-task controlled
+   ablation confirms zero regression increase (`ablation_eval.py score`).
+5. **Promote to project-local enforcement** when recurring guidance belongs in one repo's
+   APIs/types, linter, tests or CI (`bug-class-audits`).
 
-Add a row to `README.md`'s index and an evidence row to `PROPOSALS.md` (gitignored —
-it names internal systems). Record rejections in `PROPOSALS.md` too, with the reason;
-next run then re-litigates nothing.
-Install links only if requested, after inspecting existing destinations; never overwrite
-an unrelated skill. Creating a skill does not itself authorize global installation.
-
-## Also do on every run
-
-- **Polish existing skills** with what the window revealed — a new failure mode, a stale
-  path, a trigger phrase the operator used that the description doesn't match.
-- **Report honestly.** "3 clusters found, 1 became a skill, 2 folded into existing ones,
-  4 rejected as preferences" is a good run. Inventing a skill to have a deliverable is
-  the failure mode this skill exists to prevent.
+Guardrails: never retire a useful rule from a single experiment; never claim improvement
+without paired measurements across correctness, regressions, context, time and human
+interventions; never automatically modify shared skills from one project's history.
+Report honestly: e.g. *"3 clusters found: 1 folded into existing skill, 1 promoted to
+project-local check, 1 rejected as preference."*
 
 ## Scheduling
 

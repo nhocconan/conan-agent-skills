@@ -161,8 +161,8 @@
   },
   "skill-miner": {
     "always_on": 500,
-    "eager": 11300,
-    "on_demand": 3100
+    "eager": 10900,
+    "on_demand": 9900
   },
   "store-screenshots": {
     "always_on": 400,
@@ -176,7 +176,7 @@
   },
   "verify": {
     "always_on": 200,
-    "eager": 1850,
+    "eager": 1800,
     "on_demand": 0
   },
   "web-perf-audit": {

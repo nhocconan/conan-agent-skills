@@ -1,5 +1,5 @@
 {
- "note": "Synthetic and negative cases only. Positives cover every repository skill. Fifteen negatives include near misses; n04 explicitly permits only external React guidance as an auxiliary, while raw loads remain reported. Scope adjudicated against skill contracts and global rules before final acceptance; loading does not prove task performance.",
+ "note": "Synthetic and negative cases only. Positives cover every repository skill. Seventeen negatives include near misses and ordinary feature work; n04 explicitly permits only external React guidance as an auxiliary, while raw loads remain reported. Scope adjudicated against skill contracts and global rules before final acceptance; loading does not prove task performance.",
  "cases": [
   {
    "id": "s01",
