@@ -9,7 +9,9 @@ Read [routing](routing.md) before selecting a model. Each worker needs:
   and env files), forbid dependency installs or symlinks inside the shared checkout, and
   hand rate-limited resources (a login, an API key) over once: the lead authenticates and
   workers reuse one session file, since parallel logins lock the whole fleet out.
-- Observable acceptance: claim → check with real project commands → artifact → what it leaves unproven.
+- Observable acceptance (specified before editing): claim → domain-matched check with real
+  project commands → artifact → what it leaves unproven
+  ([VERIFICATION-EVIDENCE](../../effective-development/VERIFICATION-EVIDENCE.md)).
   UI work: acceptance is `frontend-design`'s evidence (before/after shots 1440/390, light/dark,
   rubric line from another reader); "use the design skills if available" gets skipped.
 - Test diff: each new test names the wrong result it catches (slop list: effective-development/LEAN-SUITE.md); no fixed sleeps, log-count asserts or narrating comments.

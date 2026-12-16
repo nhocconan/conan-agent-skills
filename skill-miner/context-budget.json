@@ -87,7 +87,7 @@
   "effective-development": {
     "always_on": 300,
     "eager": 9000,
-    "on_demand": 15400
+    "on_demand": 20900
   },
   "frontend-design": {
     "always_on": 600,

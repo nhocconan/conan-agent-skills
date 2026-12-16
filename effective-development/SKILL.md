@@ -16,10 +16,12 @@ count: the cheapest checks that detect them, required gates at their declared st
 
 1. **Read the actual gate policy** (rules, scripts, hooks, CI); required checks are never
    deferred or replaced by selected tests.
-2. **Map behavior to evidence.** Write one line per changed behavior in the task
-   plan/ledger (`.agents/`): input → expected result or durable effect → the check that
-   would catch a wrong result → what stays unproven. Focus on changed risks; prose
-   with no executable consumers needs no invented runtime test.
+2. **Specify domain evidence before editing.** Write one line per changed behavior in
+   `.agents/`: input → expected effect → domain-matched check → what stays unproven.
+   Domain proof (UI, analytics, APIs, stateful, distributed), cold-start/failure checks for
+   project-local harnesses, and selective property/formal criteria live in
+   [VERIFICATION-EVIDENCE.md](VERIFICATION-EVIDENCE.md). Prose without executable consumers
+   needs no invented runtime test.
 3. **Get focused feedback per coherent edit batch.** Run the smallest affected check
    first, then relevant lint/typechecks including dependent packages. Use an existing
    affected-check command without narrowing its selection by hand. Build a selector
@@ -31,10 +33,9 @@ count: the cheapest checks that detect them, required gates at their declared st
    checks, not an optimistic empty set. Runtime journeys/smoke checks follow affected
    behavior and repository policy; they are not mandatory for every commit.
 5. **Verify the integrated result.** After writers finish, run required final gates
-   and observe the affected user path in the real runtime. A screenshot proves visible
-   state, not persistence; an aria snapshot proves structure and text; HTTP success alone
-   proves neither a usable app nor a journey.
-   Reuse valid optional evidence under the rules below.
+   and observe the affected user path in the real runtime using the domain proof chosen
+   in step 2 ([VERIFICATION-EVIDENCE.md](VERIFICATION-EVIDENCE.md)). Reuse valid optional
+   evidence under the rules below.
 6. **Stop on evidence.** Finish when acceptance and required gates pass and material
    concerns are resolved or disclosed. Broaden for new failures, missing coverage or
    exhaustive scope, not repeated empty reviews. Report commands, exits/counts and
