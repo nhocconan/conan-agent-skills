@@ -20,6 +20,7 @@ a11y-audit
 admin-crud-standards
 agent-orchestration
 agent-session-backup
+agentic-sdlc-audit
 ai-film-production
 autonomous-loops
 anti-slop-review

@@ -19,6 +19,11 @@
     "eager": 5600,
     "on_demand": 2400
   },
+  "agentic-sdlc-audit": {
+    "always_on": 500,
+    "eager": 4300,
+    "on_demand": 8200
+  },
   "ai-film-production": {
     "always_on": 300,
     "eager": 9700,

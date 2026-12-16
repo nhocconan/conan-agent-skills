@@ -62,9 +62,9 @@ system prompt và cắt theo một trần khác nhau:
 
 | Agent | Profile | Bộ skill hiện tại | Trần |
 | --- | --- | --- | --- |
-| Claude | `claude-dev` | 36 entries: 35 first-party và React skill tùy chọn | 1% context window; skill ít dùng bị bỏ description trước. 8 skill gọi bằng tên để `name-only` (`skillOverrides`) |
-| Codex | `codex-dev` | Cùng bộ 36 entries | `skills.max_context_tokens`: 2% window, tối đa 10,000 token; 8,000 ký tự chỉ khi không biết window |
-| agy | `agy-dev` | Cùng bộ 36 entries | Kiểm tra catalog thực tế sau apply; số entry không chứng minh skill đã được load |
+| Claude | `claude-dev` | 40 entries: 39 first-party và React skill tùy chọn | 1% context window; skill ít dùng bị bỏ description trước. 8 skill gọi bằng tên để `name-only` (`skillOverrides`) |
+| Codex | `codex-dev` | Cùng bộ 40 entries | `skills.max_context_tokens`: 2% window, tối đa 10,000 token; 8,000 ký tự chỉ khi không biết window |
+| agy | `agy-dev` | Cùng bộ 40 entries | Kiểm tra catalog thực tế sau apply; số entry không chứng minh skill đã được load |
 
 Cả hai agent **cắt description từ cuối trước khi bỏ skill**, nên mọi description mở đầu
 bằng câu "Use when…" (`validate_skills.py` cảnh báo nếu không). `codex-dev` giờ có đủ bộ
@@ -72,11 +72,11 @@ first-party vì vẫn nằm dưới trần. Skill không nằm trong load-out v�
 `~/.conan-agent-skills/<tên>/SKILL.md` rồi làm theo. Load-out chỉ quản việc **tự động
 fire**, không quản việc có sẵn hay không.
 
-The point: **"installed" ≠ "active."** gstack's installer would write its whole suite; you run 37 (36 in `loadout.txt` +
+The point: **"installed" ≠ "active."** gstack's installer would write its whole suite; you run 41 (40 in `loadout.txt` +
 `impeccable` from `keep.txt`). Inactive skills are invisible to the model; the wrappers
 read the fetched upstream markdown in `.vendor/gstack/` by path.
 
-For a production server, do not copy the 37-skill workstation set. Apply the self-contained
+For a production server, do not copy the 41-skill workstation set. Apply the self-contained
 `core` profile to all targets (or `--target both` for Claude + Codex only):
 
 ```bash
@@ -96,7 +96,7 @@ dung lượng đĩa — và trên Codex nó còn là bài toán bị cắt cụt
 
 ---
 
-## 3. What you have (36 active on Claude + impeccable)
+## 3. What you have (40 active on Claude + impeccable)
 
 ### Yours — correctness checks
 | Skill | Fires when |
@@ -108,6 +108,7 @@ dung lượng đĩa — và trên Codex nó còn là bài toán bị cắt cụt
 | `web-perf-audit` | Slow page, Core Web Vitals, compression (`br`/`zstd`), caching, Early Hints, font/CSS/RSC waterfalls (works with or without CDN) |
 | `a11y-audit` | Is this UI actually WCAG-correct |
 | `bug-class-audits` | Lỗi lặp lại theo class → chặn ở tầng mạnh nhất trong scope: API/type trước, mở rộng check/CI sẵn có tiếp theo, viết script audit khi cần, chỉ ghi prose rule cho phần cần phán đoán |
+| `agentic-sdlc-audit` | On-demand: audit/cải tổ SDLC của một repo cho coding agent (anti-pattern, runtime verification, selective property testing, ablation rule, feedback loop); mặc định chỉ đọc |
 | `tenant-scope-integrity` | Multi-tenant/brand/org: scope phải là điều kiện của MỌI write, key upsert phải có scope, picker phải nhớ lựa chọn |
 
 ### Yours — how work gets done

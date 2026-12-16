@@ -491,6 +491,36 @@
    "expect": [
     "product-demo-video"
    ]
+  },
+  {
+   "id": "s49",
+   "src": "synthetic",
+   "prompt": "Audit our repository's agentic SDLC: find viral anti-patterns, runtime self-verification gaps, stale agent rules, and propose the top 3-5 improvements. Audit-only; do not edit files.",
+   "expect": [
+    "agentic-sdlc-audit"
+   ]
+  },
+  {
+   "id": "s50",
+   "src": "synthetic",
+   "prompt": "Cải tổ quy trình cho coding agent trên repo này: rà soát suppression/lint bypass, kiểm tra agent có tự verify runtime được không và lập bảng ưu tiên.",
+   "expect": [
+    "agentic-sdlc-audit"
+   ]
+  },
+  {
+   "id": "n16",
+   "src": "negative",
+   "prompt": "Add a nullable notes string field to the invoice schema and include it in the GET /invoices JSON response.",
+   "expect": [],
+   "near_miss": true
+  },
+  {
+   "id": "n17",
+   "src": "negative",
+   "prompt": "Extract the shared exponential backoff helper into retry.ts and update its two call sites.",
+   "expect": [],
+   "near_miss": true
   }
  ]
 }

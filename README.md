@@ -30,7 +30,7 @@ and harness mechanics, with their verification dates, live in
 See [the audit](SKILL-AUDIT.md) for findings and validation limits, including the
 2026-11-07 Codex/agy portability review.
 
-Workstation profiles for Codex and agy include all 38 repository skills plus the
+Workstation profiles for Codex and agy include all 39 repository skills plus the
 optional React skill. `verify` works in each harness; automatic pre-commit invocation
 depends on the harness. Profile definitions do not prove live discovery or equal
 task performance. Claude session backup remains a Claude-data workflow regardless
@@ -177,3 +177,4 @@ wrap by default, fork only when you mean to diverge.
 | 36 | [brainstorming](brainstorming/SKILL.md) | Explore alternatives and turn an open question into a decision. |
 | 37 | [product-demo-video](product-demo-video/SKILL.md) | Plan, record and verify a product walkthrough. |
 | 38 | [ai-film-production](ai-film-production/SKILL.md) | Check shot continuity, dialogue timing, generation costs and the final cut. |
+| 39 | [agentic-sdlc-audit](agentic-sdlc-audit/SKILL.md) | On-demand repository SDLC audit (`audit-only` default, `audit + plan`, or explicitly authorized improvements): viral anti-patterns, runtime self-verification gaps, selective property/formal targets, agent rule ablation, and a bounded feedback/meta-loop. Never triggers on routine feature work. |
