@@ -70,3 +70,19 @@ fresh install → mid-trial → **post-purchase** → trial-ended. The Restore b
 must be visible and working in all four.
 
 ---
+
+## Resubmitting after a rejection via the App Store Connect API
+
+A submission in `UNRESOLVED_ISSUES` refuses `PATCH /v1/reviewSubmissions/{id}` `{submitted: true}` with
+409 "Version is not ready to be submitted yet, please try again later" for as long as its version item is
+still `REJECTED` — retrying does not help (Crayoo 1.0, Dec 2026: 40 tries over an hour). Mark each
+`REJECTED` item resolved first, then submit the same submission:
+
+1. `GET /v1/reviewSubmissions/{id}/items` → for each item with `state == REJECTED`:
+   `PATCH /v1/reviewSubmissionItems/{itemId}` `{"data":{"type":"reviewSubmissionItems","id":itemId,"attributes":{"resolved":true}}}`
+2. `PATCH /v1/reviewSubmissions/{id}` `{"data":{"type":"reviewSubmissions","id":id,"attributes":{"submitted":true}}}`
+3. Re-GET: submission, version and every subscription must read `WAITING_FOR_REVIEW`, and the version's build
+   must be the new one. A 2xx alone is not the check.
+
+Also answer any age-rating questions Apple has added since the last submission (`datingAndRelationships`,
+`sharedLocation` are booleans) — `GET /v1/appInfos/{id}/ageRatingDeclaration`, look for nulls.

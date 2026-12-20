@@ -14,6 +14,7 @@ Group by guideline area. ☐ = must verify every submission.
 - ☐ "Restore" wording is unambiguous: a backup/import feature must **not** be the only thing called "Restore" (rename it "Restore from file" / "Import").
 - ☐ Restore calls `AppStore.sync()` on StoreKit 2 (or the selected SDK's documented restore API) and gives user feedback on success/failure. Play reconciliation is covered in `play-checklist.md`.
 - ☐ Purchase failures show user-facing feedback (no dead button).
+- ☐ **The production receipt/transaction verifier accepts a real Apple-signed payload** (send an App Store Server Notifications test notification, or make one sandbox purchase against prod) — a missing pinned root CA or wrong environment fails every purchase as "could not be confirmed" (ledger #5).
 - ☐ Nothing is **sold that isn't implemented** (paywall feature list == shipped features). "Planned" features only as clearly-labelled future notes, never in the buy list.
 - ☐ **Scope external-purchase links by storefront, platform and app type.** US storefront links/CTAs do not require the 3.1.1(a) entitlements. Elsewhere, verify the applicable regional program or entitlement and its terms, including Reader apps under 3.1.3(a), before adding links. Use the [current payment guidelines](https://developer.apple.com/app-store/review/guidelines/#in-app-purchase); do not assume the US rule applies worldwide.
 - ☐ Non-consumable: don't use "free trial" wording that implies an auto-renewing subscription. An app-managed trial is fine if described as one-time.
