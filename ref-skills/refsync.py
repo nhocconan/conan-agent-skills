@@ -1319,7 +1319,7 @@ def main() -> int:
 
     st = sub.add_parser("status")
     st.add_argument("--target", choices=["claude", "codex", "agy", "both", "all"], default="claude")
-    st.add_argument("--profile", help="load-out profile or auto (defaults to auto on one target)")
+    st.add_argument("--profile", help="load-out profile or auto (defaults to auto)")
     st.add_argument("--all-upstreams", action="store_true",
                     help="also check vendored SOURCE.txt releases and npx upstream npm versions")
     st.add_argument("--drift-only", action="store_true",

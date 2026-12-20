@@ -1,11 +1,11 @@
 ---
 mode: wrap
 upstream: gstack
-source: github:garrytan/gstack@6c9ffa552768cf8963dda3253400e7a617bd1455:design-review/SKILL.md
+source: github:garrytan/gstack@ec10f54671f1d97c79c4933e3393202dd7867395:design-review/SKILL.md
 tracking_source: github:garrytan/gstack@main:design-review/SKILL.md
-version: 2.0.1
-fingerprint: sha256:ec4a9dfa9bff8d3ccbd8b6b307e3aa8a5038aecaac5f932468f9c3c7f187002b
-reviewed: 2026-12-07
+version: 2.0.2
+fingerprint: sha256:dca04e81702aab7cb0f5e617e8b36fe9f6e61fe3b19c61c7693a5eada4fb7883
+reviewed: 2026-12-20
 ---
 
 # Provenance
@@ -81,3 +81,9 @@ Reviewed source diffs. Local runtime, evidence, authority and gates override hel
 Repinned to `6c9ffa55` after diffing against `44170d67` (+96/-271 lines). Both
 depended-on sections remain intact; upstream carved craft/motion review into
 `sections/`. Local counted rubric, probes and overrides unchanged.
+
+## Accepted source review — 2026-12-20
+
+Repinned to `ec10f546` after diffing against `6c9ffa55` (+23/-19 lines). Both
+depended-on sections remain intact. Local rubric, probes (updated height check
+to `> 1` matching rubric row 5), interactive hover/tooltip sweep and DOM width checks hold.

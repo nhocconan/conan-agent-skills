@@ -11,17 +11,17 @@
   },
   "agent-orchestration": {
     "always_on": 520,
-    "eager": 4800,
-    "on_demand": 78500
+    "eager": 4200,
+    "on_demand": 80500
   },
   "agent-session-backup": {
     "always_on": 500,
-    "eager": 5600,
+    "eager": 5700,
     "on_demand": 2400
   },
   "agentic-sdlc-audit": {
     "always_on": 500,
-    "eager": 4300,
+    "eager": 3900,
     "on_demand": 8200
   },
   "ai-film-production": {
@@ -37,16 +37,16 @@
   "appstore-review-guard": {
     "always_on": 600,
     "eager": 3400,
-    "on_demand": 27850
+    "on_demand": 28500
   },
   "autonomous-loops": {
     "always_on": 600,
     "eager": 6200,
-    "on_demand": 4600
+    "on_demand": 4900
   },
   "backtest-integrity": {
     "always_on": 500,
-    "eager": 4700,
+    "eager": 4950,
     "on_demand": 0
   },
   "brainstorming": {
@@ -57,7 +57,7 @@
   "browsing-web": {
     "always_on": 370,
     "eager": 4150,
-    "on_demand": 12950
+    "on_demand": 13500
   },
   "bug-class-audits": {
     "always_on": 600,
@@ -67,7 +67,7 @@
   "coding-env-bootstrap": {
     "always_on": 500,
     "eager": 3100,
-    "on_demand": 38500
+    "on_demand": 38800
   },
   "demo-data-craft": {
     "always_on": 500,
@@ -97,11 +97,11 @@
   "frontend-design": {
     "always_on": 600,
     "eager": 6000,
-    "on_demand": 140400
+    "on_demand": 138100
   },
   "interactive-course-builder": {
     "always_on": 600,
-    "eager": 8000,
+    "eager": 6400,
     "on_demand": 59300
   },
   "investigating-bugs": {
@@ -147,7 +147,7 @@
   "secure-code-audit": {
     "always_on": 540,
     "eager": 6150,
-    "on_demand": 10200
+    "on_demand": 10300
   },
   "senior-operator": {
     "always_on": 500,
@@ -156,18 +156,18 @@
   },
   "shipping-changes": {
     "always_on": 400,
-    "eager": 4400,
+    "eager": 4850,
     "on_demand": 0
   },
   "skill-miner": {
     "always_on": 500,
-    "eager": 10900,
-    "on_demand": 9900
+    "eager": 7800,
+    "on_demand": 13000
   },
   "store-screenshots": {
     "always_on": 400,
-    "eager": 8200,
-    "on_demand": 9800
+    "eager": 7600,
+    "on_demand": 9950
   },
   "tenant-scope-integrity": {
     "always_on": 600,
@@ -176,7 +176,7 @@
   },
   "verify": {
     "always_on": 200,
-    "eager": 1800,
+    "eager": 1900,
     "on_demand": 0
   },
   "web-perf-audit": {
@@ -191,7 +191,7 @@
   },
   "web-qa": {
     "always_on": 500,
-    "eager": 3800,
+    "eager": 4350,
     "on_demand": 800
   }
 }

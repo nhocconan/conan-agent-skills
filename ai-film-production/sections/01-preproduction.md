@@ -1,7 +1,5 @@
 # 01 — Pre-production: script, state chain, canon, manifest, animatic
 
-Apply the corresponding [story, action and release checks](review-chain.md) before advancing this stage.
-
 Run all of this before the first paid take of an episode, and again (q.4, q.5) at every resume.
 
 ## (q) Story continuity gate
@@ -29,8 +27,8 @@ Copy the intent line into every still, take QC and full-film brief for that shot
 - Muted animatic per scene: 6–10 frames in script order with temp subtitles. If the story does not read silently, fix it now.
 - **Guess beats:** when the film asks a question, show a visible clue and hold it 2–3 s before the answer.
 - **Opening:** a "why" tale may show the end state while the narrator asks why, then go back. Decide this in the script, not in the edit.
-- **Audience framing** (overlay default; example: young children): tell threat through result and reaction, not a long domination shot.
-- **Education** (overlay default; example: several lessons per episode carried by narration, not extra shots). Proverbs and quotes must be attested (source + URL logged); otherwise the line is cut.
+- **Audience framing** (overlay default; example: young children): tell threat through result and reaction, show recovery and avoid humiliation. Plan visual comedy as setup → reversal → callback with a quiet beat after the laugh.
+- **Folklore & education** (overlay default): compare independent editions with source/locator/variant, separate sourced events from adaptation, and attest every proverb/quote (source + URL logged) or omit it. Give all required advisors the same dated treatment, source table and open questions separately (story logic, visual staging, family read-aloud) and resolve disagreements in DECISIONS before script lock.
 
 ## 1.4 Vendor guide file (before any prompt)
 For each generator the round uses, keep a dated research file in the project with these parts:

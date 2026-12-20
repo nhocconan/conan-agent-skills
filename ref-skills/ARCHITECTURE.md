@@ -25,7 +25,7 @@ real triggering failure; cap the set.
 ref-skills/
   SKILL.md        how to add, refine and upgrade a ref skill
   refsync.py      the tool (status, upgrade, ensure, loadout, rescue)
-  upstreams.ini   declared wrap sources, fetched into .vendor/ (individual SKILL.md files)
+  upstreams.ini   declared wrap sources (SKILL.md + sections/*.md fetched into .vendor/) and npx keep-upstreams
 <skill>/
   SKILL.md        the only file that loads
   REF.md          provenance, overrides that must survive, upstream sections depended on
@@ -36,7 +36,7 @@ ref-skills/
 (sha256 of the upstream file as last reviewed) and `reviewed`. `status` flags a changed
 fingerprint and any depended-on section heading that vanished upstream. `upgrade` never
 edits a wrap's SKILL.md; it shows the diff, and `--accept` refreshes fingerprint, version
-and reviewed. Every upgrade ends with the load-out apply and `skill-miner/validate_skills.py`.
+and reviewed. Every upgrade ends with `skill-miner/validate_skills.py`, `skill-miner/context_budget.py`, and the load-out apply.
 
 ## Load-out is enforced, not configured
 

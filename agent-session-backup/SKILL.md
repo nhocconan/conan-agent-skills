@@ -51,7 +51,7 @@ complete archive.
 ## Backup
 
 ```bash
-python3 scripts/backup.py [DEST_DIR]
+python3 ~/.conan-agent-skills/agent-session-backup/scripts/backup.py [--dry-run] [DEST_DIR]
 # Use a new or empty directory. The default creates a unique dated folder under ~.
 ```
 
@@ -73,7 +73,7 @@ Structure is preserved verbatim so restore is a straight mirror-back. Review
 ## Restore
 
 ```bash
-python3 scripts/restore.py SRC_DIR [--dry-run] [--force]
+python3 ~/.conan-agent-skills/agent-session-backup/scripts/restore.py SRC_DIR [--dry-run] [--force]
 ```
 
 - Mirrors `Claude-Cowork/` back to `~/Library/Application Support/Claude/claude-code-sessions/`,
@@ -99,7 +99,7 @@ python3 scripts/restore.py SRC_DIR [--dry-run] [--force]
 
 Another account's sessions invisible under the current login (macOS Cowork trees:
 account / space / session; only the active space is listed): follow
-[sections/account-mapping.md](sections/account-mapping.md) and `scripts/map_account.py`.
+[sections/account-mapping.md](sections/account-mapping.md) and `~/.conan-agent-skills/agent-session-backup/scripts/map_account.py`.
 
 ## When NOT to just trust it
 - If the user reorganized/renamed a project folder, its old sessions get SKIPPED

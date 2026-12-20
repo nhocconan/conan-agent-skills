@@ -644,7 +644,8 @@ def check(skill_dir: Path):
                 if not is_link:
                     continue
                 missing = (source.parent / rel).resolve()
-                if _inside(root, missing):
+                source_vendored = bool(VENDORED_PARTS & set(source.relative_to(root).parts[:-1]))
+                if not source_vendored and _inside(root, missing):
                     warns.append(f"{source.relative_to(root)}: referenced file missing: {rel}")
                 continue
             if not _inside(root, target) or not target.is_file() or target in seen:

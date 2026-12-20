@@ -1,42 +1,30 @@
 ## (o) Enforceable gates — vendor guide, scene logic, provenance, claims (adopted 10 Dec 2026)
 
-### (o).1 Vendor-guide rule — prompting follows the vendor's current official guide
+### (o).1 Vendor-guide rule
 
-- [ ] At **every round start**, re-check the CURRENT official prompting guide for each generator the round uses. Name the guide + access date in the round brief. **House habit is not a source.**
-- [ ] Lock the prompt template version against that guide before take 1; any template change mid-round is a new version, logged with its source.
-- [ ] Where house rules contradict the vendor guide, the brief records keep / revise / reject per rule with evidence (measured house failures can outrank generic vendor advice — but the conflict must be written down, never silently ignored).
+- [ ] At **every round start**, re-check the current official prompting guide for each generator; name guide + date in the brief. Lock template version before take 1; log mid-round template changes and any evidence-backed override of vendor advice.
 
-**Google Flow — two dialects (verified against Google sources 2026-12-10; re-verify live each round).** Flow's live video models: **Omni Flash 1.2** and **Veo 3.1 Lite**. **Omni = intent + constraints + end state** (intent-led, less prescriptive). **Veo Lite = complete shot specification** via Google's five-part formula **[Cinematography] + [Subject] + [Action] + [Context] + [Style & Ambiance]** + separately labelled audio — a diagnosed escalation only, never a blind re-roll. Do not paste a Veo-style inventory into Omni. **Frames locks composition; Ingredients locks identity**; both needed → build/fix a still from the ingredients first, then use it as the start frame. With a source frame, **prompt motion only** — the image already carries subject/scene/style; re-describing them confuses the model. One focused scene per short clip; camera language is a named term (`locked-off wide shot`), at most one camera move; sound gets its own final sentence; prompt text in English. **Episode-specific canon lives in the project overlay and decision log; do not hard-code it here.**
+**Google Flow dialects (verified 2026-12-10; re-verify each round):** **Omni Flash 1.2** = intent + constraints + end state; **Veo 3.1 Lite** = five-part shot spec (`[Cinematography] + [Subject] + [Action] + [Context] + [Style & Ambiance]` + separate audio, diagnosed escalation only). Never paste a Veo inventory into Omni. **Frames** locks composition; **Ingredients** locks identity (if both needed, build a still first, then use Frames). With a source frame, **prompt motion only** — never re-describe the picture. One scene per short clip, named camera term (`locked-off wide shot`), ≤ 1 camera move, final audio sentence, English prompt. Episode canon lives in the overlay/DECISIONS.
 
-Settings table. Vendor facts here were verified on 2026-12-10; re-verify each round. Model choice per shot class is an overlay default (example). Read back model/mode/aspect/duration/resolution/output count/displayed cost in the UI before Generate; any mismatch = stop and report:
+Settings (read back model/mode/aspect/duration/res/count/cost in UI before Generate; mismatch = stop):
 
-| Shot class | Mode | Model | Duration / aspect / output | Why / escalation |
+| Shot class | Mode | Model | Settings | Rule |
 |---|---|---|---|---|
-| Exact composition; built start frame, optional built end frame | **Frames** | **Omni Flash 1.2** | Exact authorised slot (Omni 3–10 s, up to 15 s paid); **16:9; 720p; x1** | Default. 360p is only an authorised wording smoke test, never the gated take. |
-| Recurring identity, framing may be newly composed | **Ingredients** (2–3 refs max) | **Omni Flash 1.2** | Exact authorised slot within 3–10 s; **16:9; 720p; x1** | Identity mode; each ref gets a named role. |
-| Fully specified simple shot; Omni failed a diagnosed adherence/camera point; slot exactly 4/6/8 s | Frames or Text; Ingredients only if 8 s authorised | **Veo 3.1 Lite** | **4/6/8 s only; 16:9; 720p; x1** (Ingredients = 8 s only) | Alternate dialect: rewrite to the five-part Veo formula first. Never stretch a beat to fit. |
-| Character must recur across many future Flow shots | Flow **Character** (`@Name`) or Ingredients | Omni Flash 1.2 | Per authorised shot; 16:9; 720p; x1 | Creating/replacing a saved character is a canon change — needs lead approval first. |
-| Any frozen shot, or defect class killed twice | — | — | **Do not generate** | Settled stop rules outrank community vary/re-roll advice. |
+| Exact composition (built start ± end frame) | **Frames** | **Omni Flash 1.2** | Authorised slot (3–10 s; 15 s paid); 16:9; 720p; x1 | Default (360p = wording smoke test only). |
+| Recurring identity, new framing | **Ingredients** (2–3 refs) | **Omni Flash 1.2** | Authorised slot (3–10 s); 16:9; 720p; x1 | Name each ref's role. |
+| Simple shot after Omni adherence/camera fail | Frames/Text (Ingredients: 8 s only) | **Veo 3.1 Lite** | 4/6/8 s; 16:9; 720p; x1 | Rewrite to 5-part Veo formula; never stretch a beat. |
+| Recurring character across many shots | Character (`@Name`) / Ingredients | Omni Flash 1.2 | Authorised slot; 16:9; 720p; x1 | Creating/replacing saved character = canon change (lead approval). |
+| Frozen shot / defect killed twice | — | — | Do not generate | Stop rules beat re-roll advice. |
 
-**Frames-mode template (default; motion-only — the frame carries the picture):**
-
+**Frames template (motion-only):**
 ```text
-Locked-off [wide/medium/close-up] shot, one continuous take. Starting exactly from the supplied start frame, [the subject] [one primary action in temporal order] and ends [visible end state matching the supplied end frame, if present]. [Only the secondary living/environmental motion that must happen]. Everything else in the start frame stays in place and keeps the same appearance, light and style. The camera does not move, pan, tilt, zoom or drift. Sound: [exact ambience/SFX]; no speech and no music.
+Locked-off [shot size], one continuous take. Starting from the supplied start frame, [subject] [one primary action in temporal order] and ends [visible end state matching end frame if present]. [Required secondary motion only]. Everything else keeps its place, appearance, light and style. Camera does not move, pan, tilt, zoom or drift. Sound: [ambience/SFX]; no speech, no music.
 ```
-
-Fill rules: name supplied frames by role, never by filename; describe change, not the picture; one action, one end state; **no counts or pixel geometry as control** (counts belong to still build + gate); positive absence over negative dumps (at most one short `Avoid:` clause); paste as ONE paragraph (Enter submits) and read back the composer text before Generate; picker search names without `.png`; human-paced, x1, no tile-scanning.
-
-**Dialogue variant:** for visible speech replace "no speech" with "[speaker] says in [language], [tone]: [exact manifest line]" to drive the mouth. Mute the guide audio in assembly and lay back the locked voice.
-
-**Ingredients-mode template (identity across newly composed shots; 2–3 refs, each with a role):**
-
+**Ingredients template (2–3 role-named refs):**
 ```text
-Using the provided images for [role 1: character A], [role 2: character B] and [role 3: the set and light], create a locked-off [shot size] in the same stylised 3D look as the references. [Fixed short descriptor for role 1] [one primary action and visible end state]; [fixed short descriptor for role 2] [only its supporting action or stillness]. [Environment/light in one clause, only what the references do not already fix]. The camera does not move, pan, tilt, zoom or drift. Sound: [exact ambience/SFX]; no speech and no music.
+Using the provided images for [role 1], [role 2] and [role 3: set/light], create a locked-off [shot size] matching their look. [Fixed descriptor 1] [one primary action + end state]; [fixed descriptor 2] [supporting action/stillness]. [Only unfixed environment/light]. Camera does not move, pan, tilt, zoom or drift. Sound: [ambience/SFX]; no speech, no music.
 ```
-
-Fill rules: fixed short descriptors repeated verbatim every prompt; do not re-describe what the reference carries; references clean (plain background, one look, no extra subjects); never use Ingredients to fix exact composition — build the still and use Frames. For visible speech use the same dialogue variant as Frames.
-
-Flow sources (accessed 2026-12-10; re-check): Flow Help (create videos, models, credits); DeepMind Gemini Omni prompt guide; Google Cloud Veo 3.1 prompting guide (2025-10-16); Google Blog "5 tips for using Flow" (2026-01-07).
+Fill rules: name frames by role (never filename); describe change, not the picture; counts belong to still gate (not prompt); ≤ 1 short `Avoid:` clause; paste as one paragraph (Enter submits) and read back before Generate; strip `.png` in picker search; human-paced x1. Dialogue variant: replace "no speech" with `[speaker] says in [language], [tone]: [exact manifest line]`, mute guide audio in assembly and lay back locked voice. Sources (2026-12-10): Flow Help, DeepMind Gemini Omni guide, Cloud Veo 3.1 guide, Google Blog Flow tips.
 
 ### (o).2 Scene-logic gate — mandatory before any take
 
@@ -60,9 +48,7 @@ Write the beat's **named physical relationships** from the script BEFORE buildin
 
 ### (o).4 Claims discipline — a diagnosis is a CLAIM until verified
 
-- [ ] A lane's status/diagnosis is a **CLAIM**, never evidence. It becomes fact only via a **direct read at that minute** (log line, process table, file hash/size, API/dashboard read), quoted with its timestamp.
-- [ ] Every root cause carries a label: **OBSERVED / HYPOTHESIS / SUPPORTED / ROOT CAUSE**. Below SUPPORTED, report it as a hypothesis **with its discriminating test named**.
-- [ ] Same failure signature twice = line frozen until a root cause is written or the path is proven clean.
+Follow [fleet verification](../../agent-orchestration/sections/fleet-verification.md): every lane diagnosis is a CLAIM until backed by a timestamped direct read (log, process table, hash, API read), root causes carry OBSERVED / HYPOTHESIS / SUPPORTED / ROOT CAUSE labels, and the same failure signature twice freezes the line until the cause is proven.
 
 ### (o).5 End-frame design rules (each prevents a known failure)
 - [ ] **Reachable:** the end pose is reachable in the clip length (walking covers about ⅓–½ of the frame width in 4 s); a distant destination makes the model clone the character.

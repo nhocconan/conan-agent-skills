@@ -1,4 +1,4 @@
-# Skill audit log (latest 2026-11-24)
+# Skill audit log (latest 2026-12-20)
 
 The 2026-10-02 audit follows; later sections are dated below.
 
@@ -465,3 +465,27 @@ left un-upgraded (no `refsync.py upgrade` or `harness.py apply` ran; global temp
 are not yet applied to `~/.claude`/`~/.codex`/`~/.gemini`). Two minor Claude-specific phrases
 remain in always-on descriptions (`web-qa` `/code-review`, `autonomous-loops` `/loop`) to
 avoid unverified trigger drift without a live `trigger_eval.py` run. No commit or push ran.
+
+## 2026-12-20 — 39-skill SOTA refresh, upstream wrap repins, and multi-harness history mining
+
+Scope: all 39 skills, scripts, tests, upstream wraps and top-level docs audited against
+live CLIs (Claude Code `2.1.353`, Codex `0.179.0`, agy `1.6.1` with 25-slug catalog and
+live `invoke_subagent` schema), December 2026 vendor releases, and an authorized full-window
+history scan (`mine_history.py --full`: 1,633 files scanned across Claude Code, Codex
+active/archived, and agy; 698 non-scratchpad human prompts; 271 real corrections; 138
+auto-memory files; coverage gaps: Cowork macOS stores absent on Linux, 22
+`agy_incomplete_transcripts`).
+
+| Area | Finding | Change |
+| --- | --- | --- |
+| Models & CLIs (`agent-orchestration`, `autonomous-loops`, `coding-env-bootstrap`) | `routing.md` predated Gemini Helium GA (`2026-12-18`), treated Argon (rerouted `2026-12-15`) as future, and cited older CLIs (`2.1.346`, `0.177.3`, `1.5.29`); `FANOUT-PATTERNS.md` and `harness-mechanics.md` omitted `agy 1.6.0–1.6.1` (`agy agentview`, `agy server`/`/detach`, Agent Plugins 1.1.0, portable `hooks.json`) and Codex `0.175–0.179` (`codex exec --cloud`, Intel Mac EOL `2027-01-15`) | Updated `routing.md`, `FANOUT-PATTERNS.md`, `harness-mechanics.md`, `BOOTSTRAP.md` to verified `2026-12-20` state; documented upcoming Jan 2027 transitions (Flash pricing `2027-01-01`, Gemini 4 cache-write `2027-01-12`, Codex Intel Mac EOL `2027-01-15`, Opus 4.5 retirement `2027-01-22`) |
+| Context-budget overages & eager bloat | `agent-orchestration.eager` (5,316 > 4,800 B) and `ai-film-production.on_demand` (56,528 > 52,000 B) failed `context_budget.py --no-ratchet`; `skill-miner`, `interactive-course-builder`, and `store-screenshots` had large eager `SKILL.md` files | Moved `Multi-reviewer handoff` to `agent-orchestration/sections/quality-gate.md` (eager → <4.2 KB); folded `ai-film-production/sections/review-chain.md` into stages 01/05/08 and linked `fleet-verification.md` (on_demand → <52 KB); carved `skill-miner/sections/scanner-pipeline.md`; trimmed eager bloat in `interactive-course-builder` and `store-screenshots`; lowered 6 ceilings and adjusted deliberate SOTA/history ceilings in `context-budget.json` |
+| Upstream wraps (`ref-skills`, `frontend-design`) | `gstack` wraps drifted since `2026-12-07` (`6c9ffa55` → `ec10f546`); vendored `taste-skill` drifted `2.5.1` → `2.6.0` (`7de35f0a`); `impeccable` drifted `4.13.2` → `4.13.16` | Verified all depended-on anchors intact and repinned `browsing-web`, `design-qa`, `shipping-changes`, `web-qa` + `upstreams.ini` to `ec10f546`; refreshed vendored `taste-skill` to `2.6.0` and updated `taste-gate.md` links/rules + `gemini-frontend-design` precedence; left global `npx impeccable` untouched (out of repo scope) |
+| Cross-project history mining (≥2 independent projects) | Recurring procedural gaps across ≥2 independent projects: (1) `;`-chained commit/release builds & non-rolling deploys & GH Actions handoffs; (2) mock E2E green vs broken live prod & test-residue/operator-account pollution; (3) clipped tooltips/tables & downscaled collision misses; (4) tight paid caps, API vs CLI blind judging, opaque quota waits, advisor over-escalation; (5) throwaway scripts, single idempotent blocked-op scripts, finishing all authorized phases | Folded into `shipping-changes`, `web-qa`, `design-qa`, `agent-orchestration/sections/{operating-contract,cost,routing}.md`; fixed `skill-miner/mine_history.py` filtering of orchestrator-injected CLI worker briefs (with unit test); logged accepted/rejected proposals privately in ignored `skill-miner/state/PROPOSALS.md` (watermark left uncommitted due to 22 `agy_incomplete_transcripts`) |
+| Script bugs & imminent 2027 breakages | `store-screenshots/store_frames.py` crashed on Linux (macOS-only font path), `preview_core.py` lacked `python3 -m piper` and hardcoded the retiring OpenAI REST TTS model (`2027-01-06`); `interactive-course-builder` hardcoded `"2026"`; `agent-session-backup/scripts/backup.py` copied symlinked `*.jsonl`/`local_*.json` and lacked `--dry-run`; `ai-film-production/templates/chain.sh` required `zsh` and polled forever without timeout; `design-qa/scripts/layout-probe.js` flagged `>2` heights vs rubric `>1` | Fixed all six scripts (added regression tests in `agent-session-backup` and `skill-miner`), added Android/Play verification recipes in `appstore-review-guard`, causality prefix-truncation check in `backtest-integrity`, TOC in `browsing-web/sections/headless-server.md`, harness note in `verify`, deduplicated `agentic-sdlc-audit` vs `bug-class-audits`, fixed CWD-relative script paths, and synced `README.md`, `MANUAL.md`, `ref-skills` docs |
+
+Limits and open items: no frontmatter `description` changed (all 39 `always_on` sizes
+unchanged), so `trigger_eval.py` was not re-run. Global user directories (`~/.claude`,
+`~/.codex`, `~/.gemini`) and global `npx impeccable` (`4.13.2` → `4.13.16`) were not
+mutated; run `refsync.py upgrade` or `harness.py apply` separately when ready to update
+machine-level installations. No commit or push ran.

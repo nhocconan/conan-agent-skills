@@ -1,7 +1,5 @@
 # 08 — Thumbnail, publish pack, retrospective
 
-Apply the corresponding [story, action and release checks](review-chain.md) before advancing this stage.
-
 ## 8.1 Thumbnail standard
 - One hero, large and mid-action, with a strong expression.
 - The key prop as a visual element. The antagonist or conflict in frame.
@@ -29,6 +27,7 @@ Overlay default: one thumbnail per language upload (title language first). PNG u
   - tags.
 - Owner-to-choose notes: audience setting (e.g. made for kids), the synthetic-content disclosure, playlist, and the second-language route.
 - A checklist file with every item [x]/[ ] plus its evidence path. Give the owner one message: the paths, plus the questions that are theirs.
+- Archive each candidate separately and keep the last approved master intact. Compare source manifests by shot/mix to confirm selected overrides reached the timeline, record output hashes, version, frame count, duration and subtitle checks, and verify package checksums after final packaging. Any changed master invalidates prior sign-off and requires a new full review naming the current hashes.
 - Release: send the double-passed draft for owner viewing. Record explicit release approval, channel, language route and settings before upload. After upload, log the live URL and verify playback and captions read-only.
 
 ## 8.3 Platform loudness

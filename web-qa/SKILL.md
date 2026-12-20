@@ -47,10 +47,15 @@ command is one `AGENTS.md` line, no coverage target).
 
 Every reported defect carries: the URL/route, the exact steps, what was expected, what
 happened, and an artifact — screenshot, console output, or HTTP status. A finding without
-an artifact is a guess.
+an artifact is a guess. **Do not report a defect you have not reproduced.** Re-run it once
+before writing it down; console noise from an unrelated extension is not an app bug.
 
-Equally: **do not report a defect you have not reproduced.** Re-run it once before writing
-it down. Console noise from an unrelated extension is not a bug in the app.
+**Live verification & test-residue hygiene.** Mock or local E2E green does not prove a
+deployed user-facing fix: when delivery includes deploy, sign in on the deployed target and
+verify the real rendered journey. Run write/eval probes on a dedicated test account or
+sandbox — never on live customer/demo workspaces or the operator's active account where
+cleanup deletes open threads. Close out or delete every test record, batch, or
+alarm-triggering artifact created during verification in the same run (by exact created ID).
 
 ## Scope honestly
 

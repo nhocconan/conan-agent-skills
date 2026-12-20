@@ -27,7 +27,7 @@ an unavailable optional specialist alone does not block acceptance.
 | --- | --- | --- | --- | --- |
 | Claude (Claude Code, Agent SDK) | `claude-opus-5-5` | `claude-fable-5-2` when exposed | `claude-sonnet-5-5` | `claude-haiku-5-5` |
 | Codex (OpenAI) | `gpt-6.2-sol` | `gpt-6.3-astra` | `gpt-6.2-sol` | `gpt-6.1-terra` (or `gpt-6-luna` where exposed) |
-| agy (Antigravity CLI) | `gemini-4-neon` or an entitled Orchestrator. Use `gemini-4-hydrogen` on Free/Plus and standard Pro trials | `gemini-4-carbon` (`high`), then Neon (`high`/`xhigh`) or Hydrogen (`high`/`xhigh`) where capable | `gemini-4-hydrogen` (`medium`/`high`), or Neon for complex multi-file work | Hydrogen (`low`) |
+| agy (Antigravity CLI) | `gemini-4-neon` or an entitled Orchestrator. Use `gemini-helium` (or `gemini-4-hydrogen`) on Free/Plus and standard Pro trials | `gemini-4-carbon` (`high`), then Neon (`high`/`xhigh`) or Helium (`xhigh`) where capable | `gemini-helium` (`medium`/`high`) or `gemini-4-hydrogen`; Neon for complex multi-file work | Helium (`low`) or Hydrogen (`low`) |
 
 ### Work nature → tier
 
@@ -37,10 +37,10 @@ for the actual work, subject to required project review gates. The parent remain
 
 | Work | Tier | Effort | Cap | Return |
 | --- | --- | --- | --- | --- |
-| Specific unresolved hard question; an explicitly requested specialist | hardest scoped judgment (Fable / Astra / Carbon, else Neon or Hydrogen) | as needed | 60 turns; reads the diff and artifacts, runs nothing heavier than `git`/`grep` | one line per finding |
-| Broader or risky build, refactor, migration, integration or review; E2E flow authoring | bounded builder (Sonnet / Sol 6.2 / Hydrogen; Neon for complex multi-file builds) | task-dependent | 80 turns / 150k context | builder contract |
-| Source-based writing, chart/screen interpretation, bounded app workflows; narrow, low-risk app edits with explicit acceptance checks | scoped specialist (Codex: Terra 6.1; Gemini: Hydrogen `medium`) | task-dependent | 60 turns / 150k context | artifact + evidence + uncertainties |
-| Bounded multi-step triage, source verification, narrow low-risk edits with observable checks, or specified browser checks | focused checked work (Haiku 5.5 / Terra or Luna where exposed / Hydrogen `low`) | task-dependent | 60 turns | verdict + evidence |
+| Specific unresolved hard question; an explicitly requested specialist | hardest scoped judgment (Fable / Astra / Carbon, else Neon or Helium) | as needed | 60 turns; reads the diff and artifacts, runs nothing heavier than `git`/`grep` | one line per finding |
+| Broader or risky build, refactor, migration, integration or review; E2E flow authoring | bounded builder (Sonnet / Sol 6.2 / Helium or Hydrogen; Neon for complex multi-file builds) | task-dependent | 80 turns / 150k context | builder contract |
+| Source-based writing, chart/screen interpretation, bounded app workflows; narrow, low-risk app edits with explicit acceptance checks | scoped specialist (Codex: Terra 6.1; Gemini: Helium or Hydrogen `medium`) | task-dependent | 60 turns / 150k context | artifact + evidence + uncertainties |
+| Bounded multi-step triage, source verification, narrow low-risk edits with observable checks, or specified browser checks | focused checked work (Haiku 5.5 / Terra or Luna where exposed / Helium or Hydrogen `low`) | task-dependent | 60 turns | verdict + evidence |
 | A single mechanical command, waiting, relaying, or a "placeholder" | no agent needed | — | — | command result or completion notification |
 
 For specified browser checks give routes, selectors, widths and expected text; report
@@ -54,8 +54,12 @@ past 80 turns or 150k context from their results files to bound repeated context
 
 Escalate immediately when risk, ambiguity or capability exceeds the worker’s scope. After
 two failures of the same acceptance check, the lead diagnoses or takes the task back before
-choosing another model. Use the smallest context needed for a specific hard question; for
-Astra, seek a capable cheaper pass and counterevidence first unless explicitly requested.
+choosing another model. Reserve the hardest judgment tier (Fable / Astra / Carbon) for
+genuinely hard, risky, or expensive-to-reverse decisions — the lead settles ordinary design
+and scope calls directly. Use the smallest context needed for a specific hard question; for
+Astra or Fable, seek a capable cheaper pass and counterevidence first unless explicitly
+requested. An explicit operator number or constraint is never overridden by an advisor's
+recommendation.
 Choose effort for complexity and correctness, not price or inherited parent effort. Do not
 force tiers or spawn solely to exercise a model. Vendor descriptions are not proof of project
 performance. Require source/screen evidence, flag unreadable values, and verify app changes.
@@ -118,7 +122,10 @@ Codex has [separate context limits and modes](https://learn.chatgpt.com/docs/mod
 Budget against the active session and the service tier in use.
 
 The 2026-10-01 API notice deprecates `gpt-5.3-codex`, `gpt-5.1` and
-`gpt-5.4-nano` for removal on 2027-04-01.
+`gpt-5.4-nano` for removal on 2027-04-01. OpenAI shut down the first-generation GPT-5
+and o3 API lineup on 2026-12-11. Codex CLI `0.179.0` (2026-12-17) defaults eligible
+unconfigured accounts to `gpt-6.3-astra`; `0.175.0` removed legacy `codex cloud` and
+`codex apply` in favor of `codex exec --cloud`; Intel Mac Codex support ends 2027-01-15.
 
 ### Gemini models
 
@@ -126,37 +133,40 @@ The 2026-10-01 API notice deprecates `gpt-5.3-codex`, `gpt-5.1` and
 | --- | --- | --- | --- | --- | --- |
 | 4 Carbon | `gemini-4-carbon` | GA | 2026-11-10 | 1,048,576 / 65,536 (long decode up to context limit) | 4 → 20 |
 | 4 Neon | `gemini-4-neon` | GA | 2026-11-18 | 1,048,576 / 65,536 (long decode up to context limit) | 3 → 15 |
-| 4 Hydrogen | `gemini-4-hydrogen` | GA | 2026-11-12 | 1,048,576 / 65,536 (long decode up to context limit) | 1.50 → 7.50 |
-| 4 Argon | `gemini-4-argon` | Deprecated, reroutes on 2026-12-15 | 2026-10-13 | 1,048,576 / 65,536 (long decode up to context limit) | 4 → 20 |
-| 3.8 Flash | `gemini-3.8-flash` | GA | 2026-09-02 | 1,048,576 / 65,536 | 0.75 → 3.75 through 2026-12-31 |
-| 3.6 Flash | `gemini-3.6-flash` | GA | 2026-07-21 | 1,048,576 / 65,536 | 0.75 → 3.75 through 2026-12-31 |
+| Helium | `gemini-helium` | GA | 2026-12-18 | 1,048,576 / 65,536 (long decode up to context limit) | 1.50 → 7.50 |
+| 4 Hydrogen | `gemini-4-hydrogen` | GA (succeeded by Helium) | 2026-11-12 | 1,048,576 / 65,536 (long decode up to context limit) | 1.50 → 7.50 |
+| 3.8 Flash | `gemini-3.8-flash` | GA | 2026-09-02 | 1,048,576 / 65,536 | 0.75 → 3.75 through 2026-12-31 (1.50 → 7.50 from 2027-01-01) |
+| 3.6 Flash | `gemini-3.6-flash` | GA | 2026-07-21 | 1,048,576 / 65,536 | 0.75 → 3.75 through 2026-12-31 (1.50 → 7.50 from 2027-01-01) |
 | 3.5 Flash-Lite | `gemini-3.5-flash-lite` | GA | 2026-07-21 | 1,048,576 / 65,536 | 0.30 → 2.50 |
 | 3.1 Pro | `gemini-3.1-pro-preview` | Preview | — | 1,048,576 / 65,536 | 2 → 12 (≤200K input) |
 
 Use Carbon `high` for the hardest architecture, debugging and review questions, Neon
-`high` for complex engineering and general technical leadership, and Hydrogen `high` for
-bounded implementation and multimodal work. Start at `medium` for well-specified interactive
-work and `low` for focused checks. Use `xhigh` on Neon or Hydrogen when `high` falls short on
-hard multi-step work. Hydrogen is the default Antigravity Managed Agent model, with Neon and
-Carbon available as overrides. [Gemini model selection](https://aistudio.google.com/docs/choosing-a-model)
+`high` for complex engineering and general technical leadership, and **Helium** (`high`
+or `medium`, succeeding Hydrogen at the same price with lower output-token usage and higher
+speed) for bounded implementation, parallel subagents and orchestrator execution. Start at
+`medium` for well-specified interactive work and `low` for focused checks. Use `xhigh` on
+Neon, Helium or Hydrogen when `high` falls short on hard multi-step work.
+[Gemini model selection](https://aistudio.google.com/docs/choosing-a-model)
 
 | Model | API `thinking_level` values | API default |
 | --- | --- | --- |
-| 4 Carbon, 4 Argon, 3.8 Flash | `low`, `medium`, `high` | `medium` |
+| 4 Carbon, 3.8 Flash | `low`, `medium`, `high` | `medium` |
+| Helium | `minimal`, `low`, `medium`, `high`, `xhigh` | `high` |
 | 4 Neon, 4 Hydrogen | `low`, `medium`, `high`, `xhigh` | `high` |
 | 3.6 Flash | `minimal`, `low`, `medium`, `high` | `medium` |
 | 3.5 Flash-Lite | `minimal`, `low`, `medium`, `high` | `minimal` |
 | 3.1 Pro Preview | `low`, `medium`, `high` | `high` |
 
-Gemini 4 shares one context window across input, thinking and output. For long decode,
-raise `max_output_tokens` above 65,536 and use background execution or client-side
-continuation. Carbon and Argon cap individual non-streaming hops at 32,768 tokens.
-Use `thinking_level` on Gemini 4. In-range custom `temperature`, `top_p` and `top_k` settings
+Gemini 4 and Helium share one context window across input, thinking and output. For long
+decode, raise `max_output_tokens` above 65,536 and use background execution or client-side
+continuation. Carbon caps individual non-streaming hops at 32,768 tokens.
+Use `thinking_level` on Gemini 4 and Helium. In-range custom `temperature`, `top_p` and `top_k` settings
 are ignored. [Thinking](https://aistudio.google.com/docs/thinking)
 [Long decode](https://aistudio.google.com/docs/long-decode)
 
-On 2026-12-15, the API reroutes Argon to Carbon at Carbon rates. Migrate new work to Carbon
-or Neon and recheck token budgets and timeouts on existing Argon calls. The API has rerouted
+Since 2026-12-15, the API has rerouted deprecated `gemini-4-argon` calls to `gemini-4-carbon`
+at Carbon rates; migrate any remaining Argon references to Carbon or Neon and recheck token
+budgets and timeouts. The API has rerouted
 `gemini-2.5-pro` to 3.8 Flash and `gemini-2.5-flash` to 3.5 Flash-Lite since 2026-12-01.
 The 3.8 and 3.6 Flash standard paid rates rise to $1.50 in and $7.50 out on 2027-01-01.
 Keep older Flash models for workflows relying on explicit API caching.
@@ -208,25 +218,26 @@ on each host. Use Ultra only when automatic delegation is permitted. Persistent 
 Astra 6.3 can span multiple steps. Keep the same scope, cost limits and stop conditions.
 
 **agy (Antigravity CLI).** Use `agy models` and `/model` to check the active account's catalog.
-Pin a listed slug with `--model`, such as `gemini-4-neon-high` or `gemini-4-hydrogen-medium`.
-Supported effort depends on the selected model. Use `/effort` or `--effort` for an adjustable
-model and set each Orchestrator role's effort in `/model`. Hydrogen is on every plan. Neon,
-Carbon and Orchestrator require paid Pro, an eligible premium-device Pro trial, Ultra or
-Enterprise. [Antigravity model selection](https://antigravity.google/docs/models/)
+Pin a listed slug with `--model`, such as `gemini-4-neon-high`, `gemini-helium-medium`, or
+`gemini-4-hydrogen-medium`. Supported effort depends on the selected model (Helium exposes
+`low`, `medium`, `high`, `xhigh` in agy). Use `/effort` or `--effort` for an adjustable
+model and set each Orchestrator role's effort in `/model`. Helium and Hydrogen are on every
+plan; Neon, Carbon and Orchestrator require paid Pro, an eligible premium-device Pro trial,
+Ultra or Enterprise. [Antigravity model selection](https://antigravity.google/docs/models/)
 [Headless model flags](https://antigravity.google/docs/cli/headless/)
 
 Orchestrator hands planning and review to one model and implementation to another within a
-single conversation. Neon and Hydrogen are the consumer-plan defaults for those roles.
-Use `/model` to check eligible role choices. The installed CLI's 1.5.28 release notes extend
+single conversation (`Orchestrator (Neon)` and `Orchestrator (Carbon)` presets in `agy 1.6.1`).
+Use `/model` to check eligible role choices. CLI 1.5.28+ extends
 planner and executor selection to Gemini Enterprise, Vertex AI pay-as-you-go and ADC sessions
 using their enabled catalog. [Orchestrator](https://antigravity.google/docs/models/#orchestrator)
 
-Subagents take tiers such as `inherit`, `flash` and `pro`. Inspect the active
-`invoke_subagent` or workflow schema for additional tiers such as `flash_lite`. Use a tier
-according to the brief and confirm the actual model when the harness exposes it. For exact
-model selection on `/swarm`, use an eligible picker model when multi-model routing is
-authorized. Use Swarm only when the user explicitly invoked `/swarm`, a skill instructs it,
-or the conversation already has an active swarm.
+Subagents take coarse tiers (`inherit`, `flash_lite`, `flash`, `pro`) and, in `agy 1.6.1`'s
+live `invoke_subagent` schema, explicit picker display names when the user requests a
+specific model (default to `inherit` unless requested). Confirm the actual model when the
+harness exposes it. For exact model selection on `/swarm`, use an eligible picker model
+when multi-model routing is authorized. Use Swarm only when the user explicitly invoked
+`/swarm`, a skill instructs it, or the conversation already has an active swarm.
 [Subagents](https://antigravity.google/docs/subagents/) [Swarm](https://antigravity.google/docs/swarm/)
 [Fan-out patterns](../FANOUT-PATTERNS.md#antigravity-agy-collaboration)
 
@@ -235,10 +246,14 @@ or the conversation already has an active swarm.
 Re-verify on a release, a deprecation, a rejected model ID, a retirement date coming within
 90 days, or a maintenance audit. Check the vendor model pages and the session catalog before
 changing a default, and preserve the user's explicit model choice. Keep historical benchmarks
-dated. Checked the provider guides and local Claude Code 2.1.346, Codex 0.177.3
-and agy 1.5.29 on 2026-12-12. The agy CLI catalog listed 20 slugs including the Argon
-Orchestrator preset but no standalone Argon or 3.8 Flash. Last live agy tool-schema
-check was 2026-11-24. Catalog presence alone cannot establish entitlement.
+dated. Checked provider guides and local Claude Code `2.1.353`, Codex `0.179.0`, and agy
+`1.6.1` (including live `invoke_subagent` schema and `agy models`) on 2026-12-20. The agy
+`1.6.1` catalog listed 25 slugs: Neon (`low`–`xhigh`), Carbon (`low`–`high`), Helium
+(`low`–`xhigh`), Hydrogen (`low`–`xhigh`), `Orchestrator (Neon)`, `Orchestrator (Carbon)`,
+and Claude Opus 5.5 / Sonnet 5.5 (`low`–`high`), with no Argon or 3.8 Flash. Upcoming
+near-term transitions: 3.8/3.6 Flash pricing rise (2027-01-01), Gemini 4 implicit cache-write
+billing (2027-01-12), Codex Intel Mac EOL (2027-01-15), and Claude Opus 4.5 retirement
+(2027-01-22). Catalog presence alone cannot establish entitlement.
 
 Before adopting a release for unattended production work, replay representative
 tasks with the incumbent and candidate using the same tools, permissions and acceptance

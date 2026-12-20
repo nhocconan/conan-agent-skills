@@ -4,6 +4,10 @@ For a Linux box with no X session — a VPS, a CI runner, a production host. "Th
 machine has no desktop" is not a reason to skip browser verification; it is the
 normal case, and the tooling is built for it.
 
+## Contents
+
+[Decide the path](#decide-the-path-first) · [Version compatibility](#the-version-compatibility-rule-the-classic-trap) · [Capture](#capture-what-a-blind-agent-can-actually-judge) · [Auth](#authenticated-pages-without-putting-a-secret-anywhere) · [False positives](#known-false-positives) · [Playwright CLI](#interactive-agent-loop-playwright-cli-first) · [Honesty](#honesty-rule--say-what-this-does-and-does-not-prove)
+
 ## Decide the path first
 
 | Situation | Path |

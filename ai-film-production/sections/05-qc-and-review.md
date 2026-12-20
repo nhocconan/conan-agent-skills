@@ -1,7 +1,5 @@
 # 05 — QC and review
 
-Apply the corresponding [story, action and release checks](review-chain.md) before advancing this stage.
-
 ## 5.1 Automated pre-checks (before any judge listens)
 - Transcript diff: transcribe the take's or line's audio (Whisper/Chirp/Scribe, word timestamps) and diff it against the manifest. Invented or dropped words = reject.
 - `ffprobe` frames/fps/duration; freeze scan (frame-diff MAD; a hold over 0.3 s is flagged); RMS envelope; silences.
@@ -25,9 +23,12 @@ One judge, 100% of the exact export, with:
 - **Phone pass:** whole film at 1× at ≈392×220 with sound; log jerks, loudness jumps, odd silences, unreadable details.
 - **Silent-viewer pass:** sound off. Can the target viewer (overlay default; example: a 4–8-year-old) tell what happened at each key beat (cause → effect, the lesson's visual proof)? Name a 0-credit fix for each miss: hold, punch-in, insert.
 - **Composite motion:** static or composite shots judged in motion; a "slideshow feel" is a blocking FAIL.
+- **Contact & frame step:** step native-resolution frames through cuts, blinks, grips, handoffs and lifts (`approach → contact → weight transfer → release`); count hands/props including corners and check occlusion, grounded feet, matte edges, flicker and reused layers.
+- **Audio & dialogue:** listen on headphones and a small speaker when available; verify sustained whistles, ambience and action sounds against contact frames; reference [Netflix animation dubbing guidelines](https://partnerhelp.netflixstudios.com/hc/en-us/articles/10258372720147-Dubbing-Creative-Guidelines-Animation-Anime) for dialogue performance.
+- **Coverage proof:** watch and listen end to end on the actual release or a verified gapless set; log ranges, sampling, audio coverage, interruptions and recover any missing spans before sign-off (decoding every frame ≠ viewing every frame; sampled pass is triage only).
 - **Text rule:** on-screen text follows the language rule; no partial text pops.
 
-Then the text advisor reviews story, lessons and pacing against the owner notes and the judge's report. Ship to the owner only at the SKILL.md bar.
+Collect the full multi-department issue list (time range, expected state, evidence, severity, owner, retest) before re-rendering. Then the text advisor reviews story, lessons and pacing against the owner notes and the judge's report. Ship to the owner only at the SKILL.md bar.
 
 ## 5.5 Owner-note loop
 1. Map each owner note: the judge finds the timecode and frames and measures it, and gives a root cause and a 0-credit option if there is one.

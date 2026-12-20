@@ -84,6 +84,12 @@ NOISE_PREFIXES = (
     "The following is the Codex agent history",
 )
 
+# Machine-authored worker prompts invoked via standalone CLI calls (e.g. `codex exec`
+# or `agy -p`), which carry no subagent origin metadata in the session file.
+ORCHESTRATOR_NOISE_MARKERS = (
+    "## Inputs (injected by the orchestrator)",
+)
+
 # A turn that is only a harness envelope once the payload is stripped.
 ENVELOPE_ONLY = re.compile(r"^\s*<[a-zA-Z_][\w:-]*[^>]*>.*</[a-zA-Z_][\w:-]*>\s*$", re.S)
 
@@ -165,6 +171,8 @@ def classify(text: str):
     if obj:
         text = obj.group(1).strip()
     if text.startswith(NOISE_PREFIXES):
+        return "noise", None
+    if any(m in text for m in ORCHESTRATOR_NOISE_MARKERS):
         return "noise", None
     if ENVELOPE_ONLY.match(text):
         return "noise", None

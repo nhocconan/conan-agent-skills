@@ -28,7 +28,7 @@ not substituted across harnesses. Per-harness tables, model IDs, pricing, retire
 and harness mechanics, with their verification dates, live in
 [model routing](agent-orchestration/sections/routing.md).
 See [the audit](SKILL-AUDIT.md) for findings and validation limits, including the
-2026-11-07 Codex/agy portability review.
+2026-12-20 SOTA, upstream-wrap and history-mining pass across all 39 skills.
 
 Workstation profiles for Codex and agy include all 39 repository skills plus the
 optional React skill. `verify` works in each harness; automatic pre-commit invocation
@@ -207,7 +207,7 @@ wrap by default, fork only when you mean to diverge.
 | 33 | [frontend-design](frontend-design/SKILL.md) | Mandatory loop for any visible UI change: ground in DESIGN.md and tokens, plan, build, screenshot 1440/390 in both themes, critique by a second reader against `design-qa`'s rubric, iterate, report before/after. Landing-page path (strategy + counted motion budget, summarized from elayadesign/ai-design-skills, MIT), app-page path, routing to impeccable commands. |
 | 34 | [verify](verify/SKILL.md) | Pre-commit check: runs the repo's own gates with exit codes, checks residue, replays an operator-named flow, confirms domain-matched proof exists, and blocks commit on failure. |
 | 35 | [web-platform-baseline](web-platform-baseline/SKILL.md) | Cross-project web platform rules for the code behind a UI (input and forms, focus and touch, motion and loading, theme, build-time performance), distilled from Chrome's Modern Web Guidance and Vercel's Web Interface Guidelines; retrofit and refresh sections. Rendered checks stay with `design-qa`, WCAG with `a11y-audit`, measured speed with `web-perf-audit`. |
-| 36 | [brainstorming](brainstorming/SKILL.md) | Explore alternatives and turn an open question into a decision. |
-| 37 | [product-demo-video](product-demo-video/SKILL.md) | Plan, record and verify a product walkthrough. |
-| 38 | [ai-film-production](ai-film-production/SKILL.md) | Check shot continuity, dialogue timing, generation costs and the final cut. |
+| 36 | [brainstorming](brainstorming/SKILL.md) | Premise challenge and spec-pack author for new projects/features: forcing questions, product/business/engineering/UX/security/ops lenses, cited prior-art research with counter-evidence, 2–3 compared approaches, and dev-ready brief/PRD/architecture/ADRs/roadmap. |
+| 37 | [product-demo-video](product-demo-video/SKILL.md) | Beat-locked product walkthrough and launch videos (FFmpeg or Remotion): voiceover-first beat maps, camera/highlight grammar, midpoint-frame QC before final MP4 render. |
+| 38 | [ai-film-production](ai-film-production/SKILL.md) | Multi-stage AI film episode playbook (stages 0–10): Flow/Veo takes, scene-logic still gates, ElevenLabs voice & lip-sync lay-back, 0-credit fixes, gapless full-cut QC, localization, thumbnail and YouTube pack. |
 | 39 | [agentic-sdlc-audit](agentic-sdlc-audit/SKILL.md) | On-demand repository SDLC audit (`audit-only` default, `audit + plan`, or explicitly authorized improvements): viral anti-patterns, runtime self-verification gaps, selective property/formal targets, agent rule ablation, and a bounded feedback/meta-loop. Never triggers on routine feature work. |

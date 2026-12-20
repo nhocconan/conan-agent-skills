@@ -6,7 +6,7 @@ Rule: keep ONLY sessions whose working dir (cwd) still EXISTS on this machine.
 This drops sessions that got mixed in from other machines / deleted worktrees.
 
 Usage:
-    python3 backup.py [DEST_DIR]
+    python3 backup.py [--dry-run] [DEST_DIR]
     # Defaults to a fresh ~/Claude_Light_Backup_<YYYYMMDD>_<suffix> directory.
 
 What it copies (light = session metadata + transcript files only, no caches / VM / binaries):
@@ -51,7 +51,7 @@ def first_cwd_from_jsonl(path):
     return None
 
 
-def copy_paired_transcript(metadata_path, cowork_src, cowork_dest):
+def copy_paired_transcript(metadata_path, cowork_src, cowork_dest, dry_run=False):
     """Copy the `local_<uuid>/` transcript dir paired with metadata, if present.
 
     Only a directory with the exact metadata stem is session content. This avoids
@@ -76,7 +76,8 @@ def copy_paired_transcript(metadata_path, cowork_src, cowork_dest):
         relative_root = os.path.relpath(root, transcript_src)
         destination_root = (transcript_dst if relative_root == "." else
                             os.path.join(transcript_dst, relative_root))
-        os.makedirs(destination_root, exist_ok=True)
+        if not dry_run:
+            os.makedirs(destination_root, exist_ok=True)
         for filename in filenames:
             source = os.path.join(root, filename)
             if os.path.islink(source):
@@ -84,38 +85,56 @@ def copy_paired_transcript(metadata_path, cowork_src, cowork_dest):
                 continue
             if not os.path.isfile(source):
                 continue
-            destination = os.path.join(destination_root, filename)
-            shutil.copy2(source, destination)
+            if not dry_run:
+                destination = os.path.join(destination_root, filename)
+                shutil.copy2(source, destination)
             copied_bytes += os.path.getsize(source)
     return True, copied_bytes, skipped_links
 
 def main():
-    args = sys.argv[1:]
-    if args and args[0].startswith("-"):
-        # `backup.py --help` used to create a directory literally named `--help`
-        # and run a full backup into it.
-        print(__doc__); sys.exit(0 if args[0] in ("-h", "--help") else 1)
-    if args:
-        dest = args[0]
-        os.makedirs(dest, mode=0o700, exist_ok=True)
-        if os.path.islink(dest) or os.listdir(dest):
-            sys.exit("Choose a new or empty backup directory.")
+    args = list(sys.argv[1:])
+    dry_run = False
+    pos = []
+    for a in args:
+        if a in ("-h", "--help"):
+            print(__doc__); sys.exit(0)
+        elif a == "--dry-run":
+            dry_run = True
+        elif a.startswith("-"):
+            print(__doc__); sys.exit(1)
+        else:
+            pos.append(a)
+    if len(pos) > 1:
+        print(__doc__); sys.exit(1)
+    if pos:
+        dest = pos[0]
+        if not dry_run:
+            os.makedirs(dest, mode=0o700, exist_ok=True)
+            if os.path.islink(dest) or os.listdir(dest):
+                sys.exit("Choose a new or empty backup directory.")
     else:
-        dest = tempfile.mkdtemp(prefix=time.strftime("Claude_Light_Backup_%Y%m%d_"), dir=HOME)
+        dest = (os.path.join(HOME, time.strftime("Claude_Light_Backup_%Y%m%d_dryrun"))
+                if dry_run else
+                tempfile.mkdtemp(prefix=time.strftime("Claude_Light_Backup_%Y%m%d_"), dir=HOME))
     code_dest = os.path.join(dest, "Claude-Code")
-    os.mkdir(code_dest, mode=0o700)
+    if not dry_run:
+        os.mkdir(code_dest, mode=0o700)
 
-    man = ["Claude Light Backup — " + time.strftime("%Y-%m-%d %H:%M"),
+    man = ["Claude Light Backup — " + time.strftime("%Y-%m-%d %H:%M") + (" (DRY RUN)" if dry_run else ""),
            "Rule: keep only sessions whose cwd still exists on THIS machine.\n"]
 
     # ---- COWORK (both trees) ----
     cw_bytes = 0
     for cowork_src, sub in COWORK_TREES:
         cowork_dest = os.path.join(dest, sub)
-        os.mkdir(cowork_dest, mode=0o700)
+        if not dry_run:
+            os.mkdir(cowork_dest, mode=0o700)
         cw_keep = cw_skip = cw_transcripts = cw_skipped_links = 0
         kept = collections.Counter(); skipped = collections.Counter()
         for f in glob.glob(os.path.join(cowork_src, "*", "*", "local_*.json")):
+            if os.path.islink(f) or not os.path.isfile(f):
+                cw_skipped_links += 1
+                continue
             try:
                 with open(f, encoding="utf-8") as handle:
                     d = json.load(handle)
@@ -125,10 +144,11 @@ def main():
             if cwd and os.path.isdir(cwd):
                 rel = os.path.relpath(f, cowork_src)
                 dst = os.path.join(cowork_dest, rel)
-                os.makedirs(os.path.dirname(dst), exist_ok=True)
-                shutil.copy2(f, dst)
+                if not dry_run:
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    shutil.copy2(f, dst)
                 has_transcript, transcript_bytes, skipped_links = copy_paired_transcript(
-                    f, cowork_src, cowork_dest
+                    f, cowork_src, cowork_dest, dry_run=dry_run
                 )
                 if has_transcript:
                     cw_transcripts += 1
@@ -152,19 +172,24 @@ def main():
     kept_sessions = collections.Counter()
     skipped_sessions = collections.Counter()
     for proj in sorted(glob.glob(os.path.join(CODE_SRC, "*"))):
-        if not os.path.isdir(proj):
+        if os.path.islink(proj) or not os.path.isdir(proj):
             continue
         project_dest = os.path.join(code_dest, os.path.basename(proj))
+        proj_kept = 0
         for jf in sorted(glob.glob(os.path.join(proj, "*.jsonl"))):
+            if os.path.islink(jf) or not os.path.isfile(jf):
+                continue
             cwd = first_cwd_from_jsonl(jf)
             if not cwd or not os.path.isdir(cwd):
                 skipped_sessions[cwd or "(no cwd)"] += 1
                 continue
-            os.makedirs(project_dest, exist_ok=True)
-            shutil.copy2(jf, project_dest)
+            if not dry_run:
+                os.makedirs(project_dest, exist_ok=True)
+                shutil.copy2(jf, project_dest)
             cc_bytes += os.path.getsize(jf)
             kept_sessions[cwd] += 1
-        if os.path.isdir(project_dest):
+            proj_kept += 1
+        if proj_kept:
             cc_proj += 1
     man += ["\n" + "=" * 60,
             f"CLAUDE CODE — kept {cc_proj} projects / {sum(kept_sessions.values())} sessions, "
@@ -177,16 +202,17 @@ def main():
             f"TOTAL DATA: Cowork {cw_bytes/1048576:.1f} MB | Code {cc_bytes/1048576:.1f} MB",
             "=" * 60]
 
-    manifest_path = os.path.join(dest, "MANIFEST.txt")
-    fd = os.open(manifest_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(fd, "w", encoding="utf-8") as handle:
-        handle.write("\n".join(man))
-    # drop the restore guide next to the data
-    guide = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "RESTORE_TEMPLATE.md")
-    if os.path.exists(guide):
-        shutil.copy2(guide, os.path.join(dest, "RESTORE.md"))
+    if not dry_run:
+        manifest_path = os.path.join(dest, "MANIFEST.txt")
+        fd = os.open(manifest_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write("\n".join(man))
+        # drop the restore guide next to the data
+        guide = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "RESTORE_TEMPLATE.md")
+        if os.path.exists(guide):
+            shutil.copy2(guide, os.path.join(dest, "RESTORE.md"))
     print("\n".join(man))
-    print(f"\nBackup -> {dest}")
+    print(f"\n{'Dry run (nothing written)' if dry_run else 'Backup'} -> {dest}")
 
 if __name__ == "__main__":
     main()

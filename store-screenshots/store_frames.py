@@ -17,9 +17,29 @@ TEAL = (0x3F, 0xB6, 0xA8)
 TEAL_DEEP = (0x1C, 0x5F, 0x58)
 WHITE = (255, 255, 255)
 
+def _resolve_font(env_var, candidates):
+    custom = os.environ.get(env_var, "").strip()
+    if custom:
+        return custom
+    for path in candidates:
+        if os.path.isfile(path):
+            return path
+    return candidates[0]
+
+
 FONTS = "/System/Library/Fonts/Supplemental"
-F_BLACK = os.path.join(FONTS, "Arial Black.ttf")
-F_BOLD = os.path.join(FONTS, "Arial Bold.ttf")
+F_BLACK = _resolve_font("STORE_FONT_DISPLAY", [
+    os.path.join(FONTS, "Arial Black.ttf"),
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+])
+F_BOLD = _resolve_font("STORE_FONT_SUB", [
+    os.path.join(FONTS, "Arial Bold.ttf"),
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+])
 
 
 def _vgrad(w, h, top, bottom):

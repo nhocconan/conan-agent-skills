@@ -24,8 +24,10 @@ survive this whole checklist and reproduce from a clean re-run.
    remain daily even with monthly rebalances. Compute CAGR from elapsed years;
    document the assumptions behind Sharpe scaling, especially serial correlation.
 2. **Causal features and warm-up**: retain enough pre-period history for rolling features,
-   using only information available at each bar. Fit scalers, feature selection and models
-   on each training fold only, never the full sample; then slice evaluation outputs by date.
+   using only information available at each bar. Prove causality with a prefix-truncation
+   invariance test (`signal(data[:t]) == signal(data)[:t]` across sample cutoffs `t`).
+   Fit scalers, feature selection and models on each training fold only, never the full
+   sample; then slice evaluation outputs by date. Pin RNG seeds for stochastic simulations.
    [Preprocessing leakage](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage)
    can inflate scores even when the final estimator uses a proper split.
 3. **Point-in-time everywhere**: fundamentals as-published (with reporting lag), universe

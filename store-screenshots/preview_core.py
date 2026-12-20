@@ -7,11 +7,13 @@ Voiceover backends via VO_BACKEND (unset = silent stereo track, still valid):
   say | kokoro | piper | openai | file   (see sections/preview-video.md)
 Method: the store-screenshots skill (SKILL.md beside this file). Requires ffmpeg.
 """
+import importlib.util
 import json
 import math
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -55,8 +57,13 @@ def synth_line(text, wav_path, out_dir, stem, index):
         if not VO_VOICE:
             raise SystemExit("piper backend needs VO_VOICE=<path-to-.onnx voice>")
         raw = wav_path + ".raw.wav"
-        subprocess.run(["piper", "--model", VO_VOICE, "--output_file", raw],
-                       input=text, text=True, check=True)
+        if importlib.util.find_spec("piper") is not None:
+            cmd = [sys.executable, "-m", "piper", "-m", VO_VOICE, "-f", raw]
+        elif shutil.which("piper"):
+            cmd = ["piper", "--model", VO_VOICE, "--output_file", raw]
+        else:
+            raise SystemExit("piper backend requires piper1-gpl (`python3 -m piper`) or `piper` binary")
+        subprocess.run(cmd, input=text, text=True, check=True)
         subprocess.run(["ffmpeg", "-y", "-i", raw, "-ar", "48000", "-ac", "1",
                         wav_path], check=True, capture_output=True)
         os.remove(raw)
@@ -89,12 +96,16 @@ def synth_line(text, wav_path, out_dir, stem, index):
                         wav_path], check=True, capture_output=True)
         os.remove(raw)
     elif VO_BACKEND == "openai":
-        # endpoint's TTS model is removed 2027-01-06
+        # OpenAI retires the default REST TTS model on 2027-01-06; successor gpt-realtime-2.1-mini
+        # uses the Realtime API, not /v1/audio/speech. Override with OPENAI_TTS_MODEL or use kokoro/piper/file.
         import urllib.request
         key = os.environ["OPENAI_API_KEY"]
+        tts_model = os.environ.get("OPENAI_TTS_MODEL", "gpt-4o-mini-tts")  # model-id-allow
+        if "OPENAI_TTS_MODEL" not in os.environ:
+            print("WARNING: default OpenAI REST TTS model shuts down 2027-01-06; prefer kokoro/piper/file or set OPENAI_TTS_MODEL.",
+                  file=sys.stderr)
         body = json.dumps({
-            # TTS API model, not an orchestration routing tier
-            "model": "gpt-4o-mini-tts", "voice": VO_VOICE or "alloy",  # model-id-allow
+            "model": tts_model, "voice": VO_VOICE or "alloy",
             "input": text, "response_format": "wav"}).encode()
         req = urllib.request.Request(
             "https://api.openai.com/v1/audio/speech", data=body,

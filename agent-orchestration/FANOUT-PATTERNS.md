@@ -173,7 +173,7 @@ mechanisms without copying secrets. Its verdict is evidence for the lead, not ac
 
 ## Antigravity (agy) collaboration
 
-Verified against live `agy 1.5.15` schemas and official Antigravity docs on 2026-11-24.
+Verified against live `agy 1.6.1` schemas and official Antigravity docs on 2026-12-20.
 Pick the native surface that fits the shape:
 
 - **Few independent tasks (`invoke_subagent`).** Emit parallel `invoke_subagent` calls in one
@@ -234,16 +234,20 @@ state a maximum nesting depth of 10 beneath the primary agent and no concurrency
   and ADC within the enabled catalog. Check the CLI picker on the target host. Use
   `invoke_subagent`, `run_workflow` or `/swarm` for parallel fan-out or fresh-context review.
 
-- **Headless CLI & TUI controls.** Non-interactive runs use `agy -p` / `--print` with
-  explicit `--mode accept-edits|auto|plan` (unset defaults to `auto`), `--output-format
-  text|json|stream-json`, `--input-format stream-json`, `--json-schema`, `--print-timeout`,
-  `--sandbox`, and `--settings` (inline JSON or file, never saved). `GEMINI_API_KEY` mode
-  disables `--remote-control`, `--remote-agent`, `/voice` and `/record` (exit 2). In the
-  interactive TUI: `Alt+J` jumps to a subagent waiting confirmation, `Ctrl+K` fast-approves
+- **Headless CLI, Agent View & hooks (`1.6.0–1.6.1`).** Non-interactive runs use `agy -p` /
+  `--print` with explicit `--mode accept-edits|auto|plan` (unset defaults to `auto`),
+  `--output-format text|json|stream-json`, `--input-format stream-json`, `--json-schema`,
+  `--print-timeout`, `--sandbox`, and `--settings` (inline JSON or file, never saved).
+  `GEMINI_API_KEY` mode disables `--remote-control`, `--remote-agent`, `/voice` and `/record`
+  (exit 2). `agy agentview` (`1.6.0+`) monitors and triages parallel sessions across repos/SSH
+  hosts in one terminal split (`Space` preview, `1`/`2` inline approve); `agy server` and
+  `/detach` keep active turns running across terminal windows or SSH drops. `1.6.1` loads
+  Agent Plugins 1.1.0 and portable `hooks.json` lifecycle hooks (`SessionStart`, `PreToolUse`,
+  `PostToolUse`, `Stop`, `UserPromptSubmit`) from `.agents/hooks.json` or `~/.gemini/config/hooks.json`.
+  In the interactive TUI: `Alt+J` jumps to a subagent waiting confirmation, `Ctrl+K` fast-approves
   a pending action, `Alt+S` opens `/swarm board`, and `/agents`, `/tasks`, `/skills reload`,
-  `/plan`, `/compact` (`AGY_CLI_AUTO_COMPACT_OVERRIDE` sets auto-compaction threshold in
-  `1.5.15`), `/goal`, `/teamwork` (per-run state under CLI app data dir since `1.5.5`),
-  `/boost`, `/schedule` control sessions and jobs.
+  `/plan`, `/compact` (`AGY_CLI_AUTO_COMPACT_OVERRIDE` sets auto-compaction threshold),
+  `/goal`, `/teamwork`, `/boost`, `/schedule` control sessions and jobs.
 
 ## Shared-host resources
 

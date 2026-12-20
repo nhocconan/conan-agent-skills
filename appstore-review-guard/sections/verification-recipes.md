@@ -53,8 +53,16 @@ grep -rn "URLSession\|URLRequest\|Alamofire\|analytics\|firebase\|amplitude\|mix
 grep -rn "BGTaskScheduler\|register(forTaskWithIdentifier" ios/ --include="*.swift"
 #   → cross-check each id against Info.plist BGTaskSchedulerPermittedIdentifiers + UIBackgroundModes.
 
-# Info.plist — only the usage strings you actually use
-plutil -p ios/<AppName>/App/Info.plist | grep -i "UsageDescription\|BackgroundModes\|BGTaskScheduler"
+# Info.plist — only the usage strings you actually use (macOS: plutil; Linux: python3 plistlib)
+plutil -p ios/<AppName>/App/Info.plist 2>/dev/null \
+  || python3 -c 'import plistlib,sys; print(plistlib.load(open(sys.argv[1],"rb")))' ios/<AppName>/App/Info.plist \
+  | grep -i "UsageDescription\|BackgroundModes\|BGTaskScheduler"
+
+# Android / Google Play release verification (APK/AAB)
+apksigner verify --verbose app-release.apk
+bundletool validate --bundle=app-release.aab
+zipalign -c -P 16 -v 4 app-release.apk          # 16 KB page alignment (mandatory 2027-02-01)
+grep -rn "targetSdk\|billingclient\|READ_CONTACTS\|ACCESS_FINE_LOCATION" android/
 ```
 
 For UI affordances, **drive the real states** (don't trust static reads):

@@ -5,9 +5,9 @@ description: "Use when making, fixing or QC-ing an AI film episode: Flow/Veo tak
 
 # AI film production
 
-A playbook any capable lead (including a Sonnet-class lead) can run from start to publish.
+A playbook any capable lead (including a bounded-builder tier lead) can run from start to publish.
 Each rule is a yes/no check. Concrete commands, accounts, model names and series constants
-live in the **project overlay** (the project's CLAUDE.md / playbook file). Model IDs live in
+live in the **project overlay** (the project's canonical `AGENTS.md` / playbook file). Model IDs live in
 `agent-orchestration/sections/routing.md`.
 
 **Priority:** story logic and continuity > lip sync > surface polish.
@@ -21,8 +21,6 @@ the advisor panel ([roles](sections/00-roles-and-routing.md)) and the ruling is 
 3. Inventory passed takes across all version folders before any new spend ([01 q.4](sections/01-preproduction.md)).
 4. List running jobs (queues, judge windows, workers) and arm a watchdog ([00](sections/00-roles-and-routing.md)).
 5. Send the owner a short status in the owner's language.
-
-Read [story, action and release checks](sections/review-chain.md) at development, before rendering and at sign-off.
 
 ## Stage order (each file is the procedure)
 Gate each take on arrival, assemble a rough cut and audit every seam before lip polish, then render the mix and run full-film QC on that exact export.

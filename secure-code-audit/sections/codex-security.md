@@ -1,6 +1,7 @@
 # Optional model-assisted layer: OpenAI Codex Security
 
-`cs` (npm `@openai/codex-security`, 0.10.0 checked 2026-11-15) sends source to a model
+`cs` (npm `@openai/codex-security`, `0.10.0` checked `2026-11-15`; requires Node 22.13+/24/26
+and Python 3.10+, re-checked `2026-12-20`) sends source to a model
 provider. Run it only after the user approves, for this run, the target paths, the
 auth source and a budget. Existing credentials are not consent. If any check below
 fails, report `AI scan: not run (<reason>)` and finish layers 1–4 anyway.

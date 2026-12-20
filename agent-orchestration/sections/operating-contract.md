@@ -40,10 +40,16 @@ authority only the operator can supply; a running worker is not a block.
 **Standing authority means you run it.** When the order covers a deploy or script, run it
 and keep going; never hand the operator a command and wait. Read the entrypoint's
 preflight first and build the artifact the way it demands; background long commands and
-do other work. If the permission layer denies it, report the single command and continue
-with everything that does not depend on it. Authority still ends at the order's scope:
-irreversible production data changes it does not cover, and credentials you lack, stop
-the run until the operator clarifies.
+do other work. If the permission layer denies a write, hand the operator ONE idempotent
+script or command (never a multi-step admin-UI click list) and continue with everything
+that does not depend on it. One-off data/demo/prod repairs belong in a throwaway script
+outside the repository, never new product code, CLI commands, or releases. Authority still
+ends at the order's scope: irreversible production data changes it does not cover, and
+credentials you lack, stop the run until the operator clarifies.
+
+**Finish every authorized phase.** A programme split into waves or phases counts as done
+only when every authorized phase is live and verified; never stop after wave 1 and offer
+remaining authorized phases as optional.
 
 **Intake questions.** When open decisions block acceptance, ask the whole frontier in one
 numbered round, each question with a recommended answer worded so "yes" accepts it.

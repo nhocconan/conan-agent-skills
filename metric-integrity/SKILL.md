@@ -18,8 +18,8 @@ Check each class below when a surface renders numbers.
 
 - **No hardcoded fractional multipliers on money columns, and no unsourced alert or target thresholds.** `cost = revenue * 0.35`,
   `target = actual * 1.06` — unless the coefficient comes from a real, citable source
-  (config table, budget plan, documented formula), it is fabrication. Grep any router/
-  procedure for `* 0.` and `* 1.` against money variables; each hit needs a source or
+  (config table, budget plan, documented formula), it is fabrication. Grep any endpoint,
+  handler, or query for `* 0.` and `* 1.` against money variables; each hit needs a source or
   a one-line source marker.
 - **Missing data renders as `—`, never as a plausible number.** If a tenant structurally
   lacks the inputs (no cost data, no ad spend), return a `mode` discriminator in the

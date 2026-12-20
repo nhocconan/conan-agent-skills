@@ -1,11 +1,11 @@
 ---
 mode: wrap
 upstream: gstack
-source: github:garrytan/gstack@6c9ffa552768cf8963dda3253400e7a617bd1455:ship/SKILL.md
+source: github:garrytan/gstack@ec10f54671f1d97c79c4933e3393202dd7867395:ship/SKILL.md
 tracking_source: github:garrytan/gstack@main:ship/SKILL.md
-version: 1.0.1
-fingerprint: sha256:3cfbaef4e9a5292442cf0e6aa9a19e10dbdd120ac9d12c341c929b6d299525fc
-reviewed: 2026-12-07
+version: 1.0.2
+fingerprint: sha256:5d0841ac8754392482d928b8937977de238ef1fe79f653ab98a6ba93c3248527
+reviewed: 2026-12-20
 ---
 
 # Provenance
@@ -52,3 +52,10 @@ evidence, authority and repository gates take precedence over upstream helpers.
 Repinned to `6c9ffa55` after diffing against `44170d67` (+47/-874 lines; upstream
 carved step bodies into `sections/`). `Section index`, `sections/changelog.md` and
 `sections/pr-body.md` remain intact; all five local house rules unchanged.
+
+## Accepted source review — 2026-12-20
+
+Repinned to `ec10f546` after diffing against `6c9ffa55` (+6/-4 lines; `pr-body.md` +1/-1).
+All three depended-on sections intact; upstream tightened outside-review coverage honesty.
+Added cross-project local rules for fail-fast clean-tree release chains, rolling deploys,
+and local CI reproduction.

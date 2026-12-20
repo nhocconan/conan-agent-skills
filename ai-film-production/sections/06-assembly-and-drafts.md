@@ -1,7 +1,5 @@
 # 06 — Assembly drafts as data
 
-Apply the corresponding [story, action and release checks](review-chain.md) before advancing this stage.
-
 ## 6.1 The edit is a data file
 One JSON edit list is the single source of the cut:
 - `meta`: fps, sample rate, mix settings, beds, ducks, bed-floor target.

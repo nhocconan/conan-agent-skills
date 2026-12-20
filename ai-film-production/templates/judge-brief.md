@@ -11,4 +11,4 @@ Bar: <PASS >= n/10 or SHIP rule>. Measure, don't guess; sound on for audio items
 Write <VERDICT.md>: first line "VERDICT: PASS|FAIL n/10" (or "# Gate — PASS|FAIL"), usable range,
 numbered smallest fixes. Then <JUDGE-DONE.txt>.
 
-Record input SHA256, actual audio ranges, visual cadence, native frames checked and gaps. Use sections/review-chain.md. For release verify both cut and upload hashes and include them in the report. List all blockers together with timecodes, optional notes separately. End with PASS, FAIL or INCOMPLETE.
+Record input SHA256, actual audio ranges, visual cadence, native frames checked and gaps per `05-qc-and-review.md`. For release verify both cut and upload hashes and include them in the report. List all blockers together with timecodes, optional notes separately. End with PASS, FAIL or INCOMPLETE.

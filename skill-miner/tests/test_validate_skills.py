@@ -590,6 +590,16 @@ class FrontLoadAndKeyTests(unittest.TestCase):
             _, warns = validate_skills.check(skill)
             self.assertTrue(any("referenced file missing" in w for w in warns), warns)
 
+    def test_unvendored_sibling_link_inside_upstream_doc_is_ignored(self):
+        with tempfile.TemporaryDirectory() as raw:
+            skill = write_skill(Path(raw), "fx", self._desc("Use when testing partial vendoring."),
+                                "[u](upstream/UPSTREAM-SKILL.md)\n")
+            up = skill / "upstream"
+            up.mkdir()
+            (up / "UPSTREAM-SKILL.md").write_text("# Upstream\nSee [kit](references/kit.md).\n", encoding="utf-8")
+            _, warns = validate_skills.check(skill)
+            self.assertFalse(any("referenced file missing" in w for w in warns), warns)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -17,13 +17,14 @@ step 5 of `frontend-design`'s loop and the whole job when someone complains abou
 
 ## Procedure
 
-1. **Evidence first.** Screenshots at 1440×900 and 390×844, light and dark, plus each open state
-   (menu, panel, dialog) involved. Recipe: `frontend-design` `sections/screenshots.md`.
-2. **Probe.** Run [scripts/layout-probe.js](scripts/layout-probe.js) on each shot's page. It
-   counts mixed control heights and icon sizes per bar, uneven gaps, small glyphs, lone styled
-   controls, type and icon scale sprawl, overflow and cut text, heading wraps, broken/stretched
-   images, element collisions, prose walls, link farms and ungrouped panels. Each finding is a
-   lead; confirm it on the screenshot.
+1. **Evidence first.** Screenshots at 1440×900 and 390×844 (plus 1024 and 768 on UI reviews
+   / taste-gate runs), light and dark, plus interactive states (hover every tooltip/ⓘ trigger
+   and open each menu, drawer, or dialog). Recipe: `frontend-design` `sections/screenshots.md`.
+2. **Probe.** Run [scripts/layout-probe.js](scripts/layout-probe.js) on each page, plus DOM
+   `scrollWidth > clientWidth` table checks across viewports and hover checks confirming
+   tooltips/popovers are not clipped by `overflow-hidden` ancestors. Confirm overlay/text
+   collisions at 1:1 full resolution — never from downscaled thumbnails or contact sheets.
+   Each probe hit is a lead; confirm it on the screenshot.
 3. **Score** the 12-criterion rubric and the product-UI tells in
    [sections/rubric.md](sections/rubric.md). Measure neighbours before judging a new element.
    On a requested UI review, also score [taste rows T1-T9](../frontend-design/sections/taste-gate.md).

@@ -55,8 +55,9 @@ that checkout. Do not reset it or overwrite local work.
 
 ## 1. [CORE] Toolchain
 
-Reference versions re-checked 2026-11-11 against each project's release feed. Newer is fine; note any major
+Reference versions re-checked 2026-12-20 against local CLIs (Claude Code 2.1.353, Codex 0.179.0, agy 1.6.1) and release feeds. Newer is fine; note any major
 version you install that differs, and don't downgrade to match.
+Note: OpenAI ends official Codex CLI/IDE/app support on Intel Macs on 2027-01-15.
 
 | Tool | Source version | Tier | Notes |
 | --- | --- | --- | --- |
@@ -298,8 +299,9 @@ legacy Codex `speckit.*` prompts are deliberately not copied: reusable workflows
 skills (the documented mechanism, learn.chatgpt.com/docs/build-skills). Convert a prompt
 to a repo skill only when that production repository actually uses it.
 
-For agy, use `agy plugin list`, `agy plugin validate <path|zip|url>` (1.5.11+), and
-`agy plugin install <id>`; organization admins can gate plugins via `pluginsDisabled`.
+For agy, use `agy plugin list`, `agy plugin validate <path|zip|url>` (supports Agent
+Plugins 1.1.0 and portable `hooks.json` in `1.6.1+`), and `agy plugin install <id>`;
+organization admins can gate plugins via `pluginsDisabled`.
 
 **Verify**: `/plugin` (Claude), `codex plugin list`, or `agy plugin list` lists the enabled set; restart and confirm no load errors.
 

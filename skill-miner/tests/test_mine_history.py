@@ -67,6 +67,10 @@ class MiningTests(unittest.TestCase):
         self.assertEqual(miner.classify("Please update AGENTS.md for this project"),
                          ("prompt", "Please update AGENTS.md for this project"))
 
+    def test_orchestrator_injected_worker_brief_is_not_human_intent(self):
+        injected = "## Role\nYou are a judge.\n\n## Inputs (injected by the orchestrator)\n- item 1"
+        self.assertEqual(miner.classify(injected), ("noise", None))
+
     def test_selection_eval_is_not_counted_as_a_developer_request(self):
         prompt = ("This is a skill-selection evaluation. Read the instructions of any installed "
                   "skills that apply to the request below, then briefly name the applicable workflows. "

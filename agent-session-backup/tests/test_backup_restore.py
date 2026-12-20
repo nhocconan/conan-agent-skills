@@ -277,6 +277,39 @@ class ClaudeConfigDirTests(unittest.TestCase):
             self.assertTrue((dest / "Claude-Code" / "slug" / "s.jsonl").exists())
             self.assertFalse((dest / "Claude-Code" / "decoy").exists())
 
+    def test_backup_skips_symlinked_jsonl_and_metadata_without_exporting_targets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            work = root / "work"
+            work.mkdir()
+            secret = root / "outside-secret.jsonl"
+            secret.write_text(json.dumps({"cwd": str(work), "secret": "nope"}) + "\n", encoding="utf-8")
+            proj = root / "projects" / "slug"
+            proj.mkdir(parents=True)
+            (proj / "real.jsonl").write_text(json.dumps({"cwd": str(work)}) + "\n", encoding="utf-8")
+            (proj / "linked.jsonl").symlink_to(secret)
+            dest = root / "backup"
+            with patch.object(backup, "CODE_SRC", str(proj.parent)), \
+                 patch.object(backup, "COWORK_TREES", []), \
+                 patch.object(sys, "argv", ["backup.py", str(dest)]):
+                backup.main()
+            self.assertEqual([p.name for p in (dest / "Claude-Code" / "slug").iterdir()], ["real.jsonl"])
+
+    def test_backup_dry_run_writes_nothing_to_destination(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            work = root / "work"
+            work.mkdir()
+            proj = root / "projects" / "slug"
+            proj.mkdir(parents=True)
+            (proj / "s.jsonl").write_text(json.dumps({"cwd": str(work)}) + "\n", encoding="utf-8")
+            dest = root / "backup-dry"
+            with patch.object(backup, "CODE_SRC", str(proj.parent)), \
+                 patch.object(backup, "COWORK_TREES", []), \
+                 patch.object(sys, "argv", ["backup.py", "--dry-run", str(dest)]):
+                backup.main()
+            self.assertFalse(dest.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -74,31 +74,20 @@ granted so "Turn on notifications"-style banners stay out of marketing shots.
 
 ## Step 3 — Generate the screenshot frames
 
-Templates next to this SKILL.md: copy `store_frames.py` (shared renderer) plus
-`example_screenshots.py` (per-store config) into the project's scripts dir.
-Edit the `SLIDES` list (raw file, headline lines, subline, background
-gradient, alternating tilt) and call `render_slides(SLIDES, raw_dir, out_dir, W, H)`.
+Copy `store_frames.py` (shared renderer) and `example_screenshots.py` from this skill's
+directory into the project's scripts dir. Edit `SLIDES` (raw file, headline lines, subline,
+gradient, alternating ±2.5° tilt) and call `render_slides(SLIDES, raw_dir, out_dir, W, H)`.
+`store_frames.py` resolves macOS Arial Black/Bold with Linux fallbacks (`DejaVuSans-Bold` /
+`LiberationSans-Bold` / `NotoSans-Bold`); override via `STORE_FONT_DISPLAY` / `STORE_FONT_SUB`.
 
-The renderer's default font paths (`FONTS`, `F_BLACK`, `F_BOLD` in `store_frames.py`) are macOS; override them elsewhere.
+Canvas sizes (renderer scales to all):
+- **Google Play:** 1080×1920 (9:16 promo minimum); feature graphic 1024×500 (no alpha); icon 512×512.
+- **Apple App Store iPhone:** confirm required sets in [Apple screenshot specs](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/) (1179×2556 / 1206×2622 medium; 1260×2736 / 1290×2796 / 1320×2868 large; rotate for landscape).
+- **Apple iPad:** 2064×2752 or 2048×2732 portrait (13-inch set).
+- **Apple iPhone Duo:** 1398×2034 outer / 2007×2853 inner (required from April 2027 for iOS 27.1 SDK builds).
 
-Canvas sizes (the renderer scales its layout to any of these):
-- **Google Play:** 1080×1920 (9:16 — the recommended minimum for promotion placements)
-- **Apple App Store iPhone:** use Apple's [required device sizes and size table](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/), then confirm the required set in App Store Connect. The table lists **1179×2556 / 1206×2622** for Dynamic Island medium and **1260×2736 / 1290×2796 / 1320×2868** for large (portrait; rotate for landscape). Scaling depends on the source set and matching UI; do not assume one canvas fills every required slot.
-- **Apple App Store iPad:** for the current 13-inch set use **2064×2752** or
-  **2048×2732** portrait (and rotated landscape). Choose the target slot rather
-  than assuming one size is universally required.
-- **Apple iPhone Duo:** 1398×2034 outer / 2007×2853 inner (portrait; rotate for landscape), required from April 2027 for iOS 27.1 SDK builds; the product page shows an "optimized for iPhone Duo" badge when supplied.
-- **Google Play graphics:** feature graphic 1024×500 (JPEG/24-bit PNG, no alpha); icon 512×512.
-
-Per slide the renderer draws: vertical brand-gradient background + soft glow →
-rotated white "sticker" headline boxes (heavy font, ink text, drop shadow) →
-subline → device mockup (rounded corners, dark bezel, ±2.5° alternating tilt,
-drop shadow) bleeding off the bottom edge. Design rules — keep them:
-- Supersample ×2, LANCZOS downscale.
-- Use the app's own brand palette; alternate background colors between slides
-  so the row pops in search results, but stay in-brand.
-- Headline must survive thumbnail size: check legibility at ~25% zoom.
-- Device bleeds off the bottom — full phones look like a catalog.
+Design rules: supersample ×2 with LANCZOS downscale; alternate in-brand slide backgrounds;
+verify headline legibility at ~25% thumbnail zoom; bleed the device frame off the bottom edge.
 
 ## Step 4 — App Preview video (Apple) / promo video (Play)
 

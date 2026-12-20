@@ -2,27 +2,31 @@
 
 Check harness interfaces; historical commands are not portable APIs.
 
-1. Check the target CLI's help. Local flags on 2026-12-12:
-   - Claude Code 2.1.346 supports `--max-budget-usd` for API calls in print mode.
-   - Codex 0.177.3 supports `exec --sandbox read-only` and `--output-schema`.
+1. Check the target CLI's help. Local flags verified 2026-12-20:
+   - Claude Code `2.1.353` supports `--max-budget-usd` for API calls in print mode.
+   - Codex `0.179.0` supports `exec --sandbox read-only` and `--output-schema` (legacy
+     `codex cloud` and `codex apply` were removed in `0.175.0`; use `codex exec --cloud`).
      Validate the result against the job's acceptance check even when the schema passes.
-   - agy 1.5.29 supports `-p`, `--sandbox`, `--json-schema` and `--output-format json`.
+   - agy `1.6.1` supports `-p`, `--sandbox`, `--json-schema` and `--output-format json`.
      Set `--mode` and a positive `--print-timeout` explicitly. Zero waits indefinitely.
+     `agy server` and `/detach` (`1.6.0+`) keep active turns running across SSH drops.
 2. Check the execution host, identity, skill paths and persistence. Claude Code
    [session schedules](https://code.claude.com/docs/en/scheduled-tasks) run while
    active. Resume can restore eligible tasks. Recurring tasks expire after 30 days
    from 2.1.330, with older seven-day schedules retaining their limit.
    For independent execution choose a cloud task, Desktop task or CI with access
    to the required files.
-   In **agy** (`1.5.15`, checked 2026-11-24), the built-in `schedule` tool (and `/schedule`)
+   In **agy** (`1.6.1`, checked 2026-12-20), the built-in `schedule` tool (and `/schedule`)
    registers either a one-shot timer (`DurationSeconds`, optional `TimerCondition` for early
    cancellation on a matching message) or a 5-field `CronExpression` (`MaxIterations`,
    `ExactTiming` — jittered by default when false — and `IsDaemon` only for an independent
    standing cron that should keep firing after the current task finishes); cancel active
    schedules via `manage_task`, and never use shell `sleep` as a timer. Verify persistence
    across CLI restarts before relying on an in-harness daemon instead of system cron/CI.
-   For `agy` command hooks (`hooks.json`, validated by `agy plugin validate`), timeouts and
-   cancellations kill the hook's full process group on Linux/macOS (`1.5.14+`).
+   For `agy` command hooks (`1.6.1` supports Agent Plugins 1.1.0 and portable `hooks.json`
+   for `SessionStart`, `PreToolUse`, `PostToolUse`, `Stop`, `UserPromptSubmit`, validated
+   by `agy plugin validate`), timeouts and cancellations kill the hook's full process group
+   on Linux/macOS.
    Claude hooks: exit 2 blocks on PreToolUse, UserPromptSubmit, Stop, SubagentStop,
    PostToolBatch, PreCompact, TaskCreated/Completed (full table in the hooks docs); not
    on PostToolUse, Notification, PermissionRequest. Scheduler kill switch:

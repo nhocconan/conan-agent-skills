@@ -62,8 +62,9 @@ Before introducing a new constraint, check:
    - Tier 2: extend an existing linter, contract/regression test, DOM probe (`design-qa`),
      or existing audit script; write a new script in `scripts/audit/` only when needed,
      using AST/type-aware checks when text matching is ambiguous. Wire into the repo's
-     canonical gate (pre-push/CI, or a fail-open harness hook replayed over past
-     transcripts for agent-action classes).
+     canonical gate (pre-push/CI; for agent-action classes, validate a fail-open telemetry
+     hook over past transcripts first, then promote to a fail-closed `exit 2` blocking
+     hook only after false positives are proven zero).
    - Tier 3: write a one-line judgment rule in canonical `AGENTS.md` only when genuine
      judgment remains (no prose duplication of a Tier 1/2 check).
 4. **Prove detection sensitivity.** Test any new or updated check with a failing example

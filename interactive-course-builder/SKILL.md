@@ -52,69 +52,18 @@ Sibling skills: `anti-slop-review` fact-checks the prose; `a11y-audit`
 deep-checks accessibility. This skill owns the **house design system +
 pedagogy** those plug into.
 
-## Non-negotiables (the short version — full detail in `reference.md`)
+## Non-negotiables (full spec in `reference.md`)
 
-**System**
-- Copy `template.html`. No build step, **no external JS libraries** (no Tailwind
-  CDN, no Mermaid/chart runtimes). One HTML file that opens offline = "stands alone"
-  (Google Fonts is the one allowed external request; system fallbacks must hold).
-- All color via **semantic tokens**; raw hex only inside `:root`/theme blocks.
-  **Light is the default; dark is the persisted topbar toggle** — if you never
-  hardcode color, dark mode is free. Verify BOTH modes before shipping.
-- Navigation, progress, pagination, resume and completion all derive from the
-  single **`LESSONS`** array — never hand-maintain nav.
-- Keep the LMS `postMessage` contract intact (`lms:progress`, `lms:lesson-change`).
+- **System:** Copy `template.html`; single offline HTML file, no external JS/CDN frameworks (Google Fonts only, with system fallbacks). Semantic color tokens only (raw hex only inside `:root`/theme blocks); **light default + persisted dark toggle** (never `prefers-color-scheme`); derive nav/progress/resume solely from `LESSONS`; preserve LMS `postMessage` (`lms:progress`, `lms:lesson-change`).
+- **Pedagogy:** Monotonic Parts (L1→L5) → Modules → Lessons. Rhythm: **felt problem → name it → show it (visual) → apply it → Takeaway → Quiz**. Every lesson needs objectives, a Takeaway, and a scenario Quiz (`data-explain` reinforcing the takeaway; plausible misconceptions as distractors; coherence triangle in `reference.md §4` / `examples.md §4`). Max 3 new terms per L1–L2 lesson, explained at first use.
+- **Visual density:** ≥1 figure/comparison/steps/table per lesson; never >~2 screens of unbroken prose; inline `<svg>` with `dgm-*` classes, `role="img"`, `aria-label`, `<figcaption>` (or data-URI `<img>` ≤ ~200 KB, total ≤ ~3 MB); ≥2 cross-domain examples per concept.
+- **Accessibility (WCAG 2.2 AA):** skip-link, landmarks, visible focus, touch targets ([a11y-audit](../a11y-audit/SKILL.md#motor--touch)), keyboard quizzes/accordions, reduced-motion, no color-only cues (`reference.md §5`).
+- **Content & distribution:** Every fact traces to `digests/*.md` (`PLAYBOOK.md` Phase 1), never memory; verify/date versions and run `anti-slop-review`. Declare PUBLIC or INTERNAL before digesting; anonymize digests for public courses and run `--sensitive` (`reference.md §7`).
 
-**Pedagogy**
-- Structure: Parts (= level bands L1→L5) → Modules → Lessons. Difficulty monotonic.
-- Every lesson follows the rhythm: **felt problem → name it → show it (visual)
-  → apply it → Takeaway → Quiz.**
-- **Every lesson MUST** carry ≥1 objective set, a **Takeaway**,
-  and a **Quiz** (scenario-based, with a `data-explain` that reinforces the takeaway).
-- **Coherence triangle:** each lesson has ONE core idea; the felt problem,
-  takeaway and quiz all serve it (`reference.md §4`, `examples.md §4`).
-  Quiz distractors are plausible misconceptions, never filler.
-- **≤3 new terms per L1–L2 lesson**, each explained at first use.
+## Workflow (`PLAYBOOK.md` phases in order)
 
-**Visual density** ("diagrams, not walls of text")
-- ≥1 figure / comparison / steps / table **per lesson**; never >~2 screens of
-  unbroken prose. Diagrams are **inline `<svg>`** using `dgm-*` classes, with
-  `role="img"`, `aria-label`, and a `<figcaption>` that states the picture's point.
-- Real screenshots/photos: optimized data-URI `<img>` inside the same figure
-  component (≤ ~200 KB each, course file ≤ ~3 MB) — see `reference.md §3`.
-- ≥2 concrete cross-domain examples per concept — repetition across contexts
-  is what makes it transfer.
-
-**Accessibility (WCAG 2.2 AA)**
-- Skip-link, landmarks, visible focus, touch targets (sizes: [a11y-audit](../a11y-audit/SKILL.md#motor--touch)), keyboard-operable quizzes/
-  accordions, reduced-motion, never color-only signaling. Details in `reference.md §5`.
-
-**Content**
-- Concrete over generic; ban empty intensifiers. Verify all facts/versions/model
-  names and date them. Run `anti-slop-review` before shipping.
-- **Never author from memory:** every fact traces to a source digest file
-  (`PLAYBOOK.md` Phase 1). Beginner courses follow the "dễ hiểu" rules
-  (example before definition, first-use term explanations, one idea per
-  paragraph, formula ⇒ worked number ⇒ plain-words reading).
-- **Distribution gate:** declare PUBLIC or INTERNAL before digesting. Public
-  courses carry no client names, real figures, or internal identifiers —
-  anonymize the *digests*, not just the output, and run the validator's
-  `--sensitive` pass (`reference.md §7`, `PLAYBOOK.md` Phase 1).
-
-## Workflow (full detail: `PLAYBOOK.md` — follow its phases in order)
-
-1. **Digest the sources** into `digests/*.md` — a fact not in a digest does
-   not enter the course (this is the anti-hallucination gate).
-2. **Curriculum contract before prose** — parts/modules/lessons + per-lesson
-   briefs; this is what lets parallel builders (or a weaker model) produce
-   composable, on-tone work.
-3. Build lessons to the rhythm. Solo (≤ ~8 lessons): author in a copy of
-   `template.html`. Bigger: fan-out with the fragment protocol
-   (`PLAYBOOK.md` Phase 3 — svg ids prefixed `mNlK-`).
-4. Fan-out builds: `python3 scripts/assemble_course.py <contract.json>`
-   (theme/hero/LESSONS/chrome-localization handled deterministically).
-5. **Loop `python3 scripts/validate_course.py <course.html>` to 0 errors**,
-   then the human pass: keyboard, 375px, both color modes, fact-check vs
-   digests, anti-slop, and the 5-question self-test (`PLAYBOOK.md` Phase 5).
-
-The ship bar is `reference.md` §9.
+1. **Digest sources** into `digests/*.md` (anti-hallucination gate).
+2. **Write curriculum contract** before prose (parts/modules/lessons + per-lesson briefs).
+3. **Author lessons:** solo (≤ ~8 lessons) in a copy of `template.html`; larger courses fan out fragments with `mNlK-` SVG id prefixes (`PLAYBOOK.md` Phase 3).
+4. **Assemble fan-out builds:** `python3 ~/.conan-agent-skills/interactive-course-builder/scripts/assemble_course.py <contract.json>` (resolve symlink if installed elsewhere).
+5. **Validate & review:** loop `python3 ~/.conan-agent-skills/interactive-course-builder/scripts/validate_course.py <course.html>` to 0 errors, then run the manual pass (keyboard, 375px, light+dark, digest fact-check, anti-slop, 5-question self-test). Ship bar: `reference.md §9`.

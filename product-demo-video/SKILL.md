@@ -116,7 +116,7 @@ animated code/data scenes, or branded title/end cards at 60fps:
 
 - Install official agent rules per project (`npx remotion skills add`, from
   `remotion-dev/skills`) rather than globally so React video rules do not pollute non-video
-  sessions.
+  sessions; validate any installed skill directory with `skill-miner/validate_skills.py`.
 - The lockstep law and beat table still govern every `<Sequence>`: lock VO first, map each
   beat's measured start/end seconds to exact frame numbers (`Math.round(sec * fps)`), render
   midpoint proof stills (`npx remotion still`) for the QC protocol above before final MP4

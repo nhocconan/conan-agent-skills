@@ -37,10 +37,15 @@ using a temporary file; verify the resulting PR. Missing helpers never waive a g
    step. Run required phases separately, record their statuses, and inspect the saved
    log. A phase that never ran is skipped, never passed. Never hand-build a gate subset
    to skip a red check: a known-red check is the blocker, fixed or named in line 1.
-5. **A flag turns on by default only after its stated live comparison ran** on the shipped
-   build (both arms, same inputs); a per-stage benchmark is not that comparison.
-6. **Push only what was asked.** Uncommitted work from another agent's session is not
-   yours to sweep in — check `git status` and confirm anything unexpected.
+5. **Fail-fast release chains on a clean tree matching `HEAD`.** Never chain commit → gate →
+   build/deploy with `;` (a rejected pre-commit hook must halt the chain, never gate a dirty
+   tree while building `HEAD`). Replace running services with rolling/zero-downtime updates
+   when serving traffic; never stop a live service in place.
+6. **Reproduce CI locally instead of handing off waits.** When a local gate covers the same
+   CI jobs, run it directly rather than telling the operator to check GitHub Actions.
+7. **Flags and scope.** A flag turns on by default only after its stated live comparison ran
+   on the shipped build (both arms, same inputs). Push only what was asked — check `git status`
+   and leave unrelated uncommitted work from other sessions untouched.
 
 ## Procedure
 

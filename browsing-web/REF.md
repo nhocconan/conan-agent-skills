@@ -1,11 +1,11 @@
 ---
 mode: wrap
 upstream: gstack
-source: github:garrytan/gstack@6c9ffa552768cf8963dda3253400e7a617bd1455:browse/SKILL.md
+source: github:garrytan/gstack@ec10f54671f1d97c79c4933e3393202dd7867395:browse/SKILL.md
 tracking_source: github:garrytan/gstack@main:browse/SKILL.md
-version: 2.0.1
-fingerprint: sha256:c172d5f60202ffdcc25525cd21484fe14c472a41cc547d41cc063b726e7a248f
-reviewed: 2026-12-07
+version: 2.0.2
+fingerprint: sha256:df651e941b4cdf8cb467dd45e236b24a424c60edd2b5370416234865a1112a18
+reviewed: 2026-12-20
 ---
 
 # Provenance
@@ -62,3 +62,9 @@ evidence, authority and repository gates take precedence over upstream helpers.
 Repinned to `6c9ffa55` after diffing against `44170d67` (+53/-147 lines). All six
 depended-on sections remain intact; startup boilerplate trimmed upstream. Local
 rules and headless Playwright fallback unchanged.
+
+## Accepted source review — 2026-12-20
+
+Repinned to `ec10f546` after diffing against `6c9ffa55` (+27/-33 lines; `command-list.md`
++2/-1). All six depended-on sections intact; upstream tightened `$B console --clear`,
+`$B snapshot -i -D`, and viewport-resize translation. Local rules and headless fallback unchanged.

@@ -37,18 +37,12 @@ Default to `audit-only` unless the user explicitly selects another mode:
 
 ## Decision hierarchy
 
-Push every recurring engineering constraint as high up this hierarchy as maintenance cost,
-false-positive risk, performance, compatibility and authorized scope allow:
-
-1. **Architecture, APIs, types, shared components and safe defaults.** Make the right path
-   natural and recurring mistakes impossible or hard to express.
-2. **Mechanical detection.** Detect remaining precisely defined failures via existing tests,
-   linters, static analysis and CI before creating another custom script.
-3. **Concise written instructions.** Reserve prose rules (in canonical `AGENTS.md`, never
-   adapters — see `coding-env-bootstrap/PROJECT-RULES.md`) for genuine engineering or
-   business judgment.
-4. **Human review.** Surface previously unknown problems and decide tradeoffs requiring
-   human authority — never as the recurring defence for a checkable pattern.
+Apply the 4-tier constraint hierarchy owned by [bug-class-audits](../bug-class-audits/SKILL.md)
+(1. architecture/APIs/types/safe defaults → 2. existing tests/linters/CI before custom scripts →
+3. concise judgment prose in canonical `AGENTS.md`, never adapters — see
+`coding-env-bootstrap/PROJECT-RULES.md` → 4. human review for novel tradeoffs). Push each
+recurring constraint as high as maintenance cost, false-positive risk, performance,
+compatibility and authorized scope allow.
 
 ## Workflow
 

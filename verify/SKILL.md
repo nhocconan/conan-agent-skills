@@ -10,7 +10,9 @@ description: >-
 
 Pre-commit check of the working tree. It does not push, bump versions or write
 changelogs; that is [shipping-changes](../shipping-changes/SKILL.md). Docs- or
-tests-only changes need only the gates that touch them.
+tests-only changes need only the gates that touch them. Automatic pre-commit triggering
+applies only where the harness wires it (e.g. Claude Code ≥ 2.1.286); on Codex and agy,
+invoke `verify` explicitly before committing.
 
 1. **Run the repo's own gates.** Find them in `AGENTS.md`/`CLAUDE.md`, package scripts,
    `Makefile` or CI config; run every required one and `git diff --check`. Capture each exit

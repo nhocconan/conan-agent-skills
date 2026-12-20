@@ -86,5 +86,5 @@ it reports success that did not happen.
 ## Related
 
 `agent-orchestration` — the loop may itself fan out; the fleet rules still apply.
-`senior-operator/projects/<slug>.md` — the repo's real gates and its machine limits.
+`senior-operator/projects/<slug>.md` (or the repository's canonical `AGENTS.md` when no private map exists) — the repo's real gates and its machine limits.
 `shipping-changes` — what a loop's PR must still pass; nothing lands without the operator.

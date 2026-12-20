@@ -1,6 +1,6 @@
-taste-skill 2.5.1
+taste-skill 2.6.0
 source: https://github.com/Leonxlnx/taste-skill (MIT)
-commit: f6b76575f949707b4e3c37cd86cb44b0b98643e8
-fetched: 2026-11-18
-vendored: SKILL.md (stored as UPSTREAM-SKILL.md), references/{copy,system,icons,cards,layout-v4}.md
-not vendored: assets, scripts, photos/effects/scenes/moments (marketing-site parts)
+commit: 7de35f0ae302b709f3d3e402d637288bd0298632
+fetched: 2026-12-20
+vendored: skills/taste-skill/SKILL.md (stored as UPSTREAM-SKILL.md), skills/taste-skill/references/{copy,system,icons,cards,layout-v4}.md
+not vendored: assets, library, scripts, subskills, tools, photos/effects/scenes/moments (marketing-site parts)

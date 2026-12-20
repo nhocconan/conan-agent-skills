@@ -28,7 +28,9 @@ exemption: chrome tweaks (a toggle, an icon, a menu) are where unreviewed defect
 | WCAG, speed, admin baseline, charts | `a11y-audit`, `web-perf-audit`, `admin-crud-standards`, `dataviz` / project chart package |
 
 Precedence: operator's words > project design system and DESIGN.md > this skill > impeccable and
-upstream style rules. The Anthropic plugin `frontend-design:frontend-design` may also load: this loop wins on conflict; the plugin supplies marketing aesthetic only. Never add a font, colour, size or radius the system does not own. The taste gate runs only for a new design or redesign, a UI or design review, or when the operator asks for it; other UI changes skip it.
+upstream style rules. Sibling aesthetic skills (`frontend-design:frontend-design` plugin,
+`gemini-frontend-design`) may also load: this loop wins on conflict; they supply marketing
+aesthetic direction only. Never add a font, colour, size or radius the system does not own. The taste gate runs only for a new design or redesign, a UI or design review, or when the operator asks for it; other UI changes skip it.
 
 ## The loop - every step leaves an artifact
 

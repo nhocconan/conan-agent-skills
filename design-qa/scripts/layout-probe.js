@@ -80,7 +80,7 @@ function layoutProbe({
     const looks = row.map(({ c }) => look(c));
     const entry = { bar: name, controls: row.length, heights: tally(heights), glyphs: tally(glyphs.map((g) => g.size)), gaps };
     metrics.bars.push(entry);
-    if (Object.keys(entry.heights).length > 2)
+    if (Object.keys(entry.heights).length > 1)
       findings.push(`bar-heights ${name}: ${Object.keys(entry.heights).length} control heights ${JSON.stringify(entry.heights)}`);
     if (Object.keys(entry.glyphs).length > 1)
       findings.push(`bar-glyphs ${name}: icon sizes ${JSON.stringify(entry.glyphs)} — one size per bar`);

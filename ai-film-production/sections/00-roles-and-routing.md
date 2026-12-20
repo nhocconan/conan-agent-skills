@@ -1,8 +1,6 @@
 # 00 — Roles, job contract, judges, advisors, reporting
 
-Apply the corresponding [story, action and release checks](review-chain.md) before advancing this stage.
-
-## 0.1 Roles (the overlay maps each role to a concrete model or command; example: lead = Opus or Sonnet, hands = Sonnet, poller = Haiku)
+## 0.1 Roles (the overlay maps each role to a concrete model or command from `agent-orchestration/sections/routing.md`: lead = general/leadership tier, hands = bounded builder, poller = focused checked work)
 | Role | Does | Never does |
 |---|---|---|
 | **Lead** | Decides, routes, writes briefs, reads digests, integrates, logs DECISIONS, reports to the owner | Drive browsers, poll, read big files, grade its own builds |

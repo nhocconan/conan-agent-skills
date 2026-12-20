@@ -32,8 +32,8 @@ edits that tree until it ends; prefer building from a committed snapshot.
    what you did not. If a port is already bound, find out by whom before taking it.
    On Linux with systemd >= 257 and cgroup v2, root runs [`scripts/colocate.sh`](scripts/colocate.sh)
    `apply` once for production protection and agent limits. Heavy jobs use
-   `systemd-run --user --scope` with CPU/memory/time limits sized by effective-development's
-   `host_load.py`; weights, never `CPUQuota` (quotas throttle an idle host). Verify cgroup
+   `systemd-run --user --scope` with CPU/memory/time limits sized by
+   [host_load.py](../effective-development/scripts/host_load.py); weights, never `CPUQuota` (quotas throttle an idle host). Verify cgroup
    limits. Without that runtime, use available container/supervisor limits, bounded
    concurrency and timeouts; report unenforced limits.
 2. **One entrypoint each for up, down and status.** Use the repo's script, Compose or

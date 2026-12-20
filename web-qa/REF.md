@@ -1,14 +1,14 @@
 ---
 mode: wrap
 upstream: gstack
-source: github:garrytan/gstack@6c9ffa552768cf8963dda3253400e7a617bd1455:qa-only/SKILL.md
+source: github:garrytan/gstack@ec10f54671f1d97c79c4933e3393202dd7867395:qa-only/SKILL.md
 tracking_source: github:garrytan/gstack@main:qa-only/SKILL.md
-version: 1.0.1
-fingerprint: sha256:ac4949654c3a0b178d7bae0d1c8dc11860a56ab18eed682773ba623d695fe8b0
-reviewed: 2026-12-07
-secondary_source: github:garrytan/gstack@6c9ffa552768cf8963dda3253400e7a617bd1455:qa/SKILL.md
+version: 1.0.2
+fingerprint: sha256:f8fe188939bb42b54451a778cf8b4a24e8af53f6cadc67b0f8ac9428abe21f11
+reviewed: 2026-12-20
+secondary_source: github:garrytan/gstack@ec10f54671f1d97c79c4933e3393202dd7867395:qa/SKILL.md
 secondary_tracking_source: github:garrytan/gstack@main:qa/SKILL.md
-secondary_fingerprint: sha256:22864f33346c315c977a4cbaed7c46b0031f3227e28dbb02f5d355413f95a39b
+secondary_fingerprint: sha256:cded5dacb794cd7efca256f7368a9caa0b5ef11a306db8c0be2e9ddc3d1082ee
 ---
 
 # Provenance
@@ -61,7 +61,7 @@ report-only) but runs on `agent-browser` (homebrew) instead of gstack `browse`. 
 browser stacks is two things to debug, and the global rulebook already mandates browse.
 Revealed preference decided it: browse 56 invocations, dogfood 0 with a symlink broken
 for a month and never missed. Its only real edge was repro *video*; browse can capture
-that. Source remains at `~/.agents/skills/dogfood` if the decision is ever revisited.
+that. Source remains retired outside active skill roots (see `MANUAL.md`) if the decision is ever revisited.
 
 **2026-07-25 — `design-review` activated unwrapped.** Different lens (visual, not
 functional), and its 152-char description already states what and when. A wrapper would
@@ -81,3 +81,8 @@ evidence, authority and repository gates take precedence over upstream helpers.
 Repinned `qa-only` (+18/-82) and `qa` (+61/-423) to `6c9ffa55`. All depended-on
 sections remain intact; upstream carved worst-case and fix-loop details into
 `sections/`. Local report-only default, evidence rules and LEAN-SUITE override hold.
+
+## Accepted source review — 2026-12-20
+
+Repinned `qa-only` (+9/-6) and `qa` (+4/-4) to `ec10f546`. All depended-on sections
+remain intact. Added cross-project live/prod verification and test-account/residue hygiene rules.

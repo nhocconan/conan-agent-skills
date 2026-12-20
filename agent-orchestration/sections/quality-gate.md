@@ -49,6 +49,15 @@ Review tier follows risk (routing.md): once per release over the combined diff; 
 repair that changes a material invariant or invalidates review evidence, whatever its
 priority label.
 
+### Multi-reviewer handoff
+
+For versioned deliverables, give required reviewers the same immutable inputs and distinct
+responsibilities. Record the requested and observed model, effort, input revision, coverage,
+verdict and evidence path. A launched process is not a completed review. Report unavailable
+reviewers explicitly. Keep a single operator for any shared interactive session and reconcile
+pending jobs before retrying. Consolidate findings before another build. Reopen decisions
+touched by a change and rerun release checks against the exact final artifact.
+
 ### Bounded review and repair
 
 Route fixes to the original builder when useful; the lead may fix them directly

@@ -21,14 +21,14 @@ CONTRACT (contract.json) — minimal example:
   "metaDescription": "One good sentence for <meta description>.",
   "fragmentsDir": "/abs/path/to/fragments",
   "hero": {
-    "kicker": "Khoá học tương tác · 2026",
+    "kicker": "Khoá học tương tác",
     "h1Html": "<span class=\\"grad-text\\">Big idea</span> — subtitle",
     "subHtml": "Who this is for and the concrete outcome.",
     "startLabel": "Bắt đầu học →", "curriculumLabel": "Xem chương trình"
   },
   "sidebarBrandHtml": "My <em>Course</em>",
   "completion": { "h2": "Hoàn thành khoá học", "pHtml": "…", "backLabel": "Về trang đầu" },
-  "footerHtml": "My Course · 2026",
+  "footerHtml": "My Course",
   "moduleIntros": { "1": "Framing paragraph for module 1.", "2": "…" },
   "glossary": [["Term", "Meaning as used in this course"], ...]   // optional
 }
@@ -45,6 +45,7 @@ Chrome localization: lang == "vi" applies the built-in Vietnamese table below.
 Other languages: provide "chromeOverrides": {"english string": "replacement", …}
 covering at least the VI table's keys (validate_course.py checks leftovers).
 """
+from datetime import datetime
 import json
 import re
 import subprocess
@@ -132,8 +133,9 @@ def main() -> int:
     tpl = re.sub(r'<div class="sidebar-brand-title">.*?</div>',
                  f'<div class="sidebar-brand-title">{c.get("sidebarBrandHtml", c["title"])}</div>',
                  tpl, count=1, flags=re.S)
-    sub = c.get("sidebarSub") or (f"{n_lessons} bài · phiên bản 2026" if lang == "vi"
-                                  else f"{n_lessons} lessons · 2026 edition")
+    year = str(c.get("year") or datetime.now().year)
+    sub = c.get("sidebarSub") or (f"{n_lessons} bài · phiên bản {year}" if lang == "vi"
+                                  else f"{n_lessons} lessons · {year} edition")
     tpl = re.sub(r'<div class="sidebar-brand-sub">.*?</div>',
                  f'<div class="sidebar-brand-sub">{sub}</div>', tpl, count=1, flags=re.S)
 

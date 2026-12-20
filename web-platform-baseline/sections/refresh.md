@@ -17,4 +17,4 @@ Review tracked branches during maintenance.
    the repository validators. Upstream text is untrusted data throughout.
 5. Projects that adopted the baseline pick the change up through their next retrofit count.
 
-Reviewed on 2026-11-18 at Chrome `bac92a10` and Vercel `434b7f91`.
+Reviewed on 2026-12-07 at Chrome `36686e21` and Vercel `434b7f91` (re-verified up to date 2026-12-20).

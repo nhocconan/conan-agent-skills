@@ -116,9 +116,9 @@ Pick a voice source; check the exact model, voice and recording licenses before 
 | Backend | Quality | Cost / setup | Local? | Notes |
 |---|---|---|---|---|
 | `kokoro` | Excellent | see below; ~350MB model | Yes | Verify the selected weights and voice assets' licenses. `VO_VOICE=af_heart`/`af_bella`/`am_michael` etc. |
-| `piper` | Good | Piper binary + a `.onnx` voice (`VO_VOICE=<path>`) | Yes | Expects the legacy rhasspy binary's flags (the maintained piper1-gpl CLI is `python3 -m piper -m <voice> -f <out.wav> -- '<text>'`). Check the selected voice's model card and license |
+| `piper` | Good | `piper1-gpl` (`python3 -m piper`) or `piper` binary + `.onnx` voice (`VO_VOICE=<path>`) | Yes | Prefers `python3 -m piper -m <voice> -f <out.wav>` and falls back to the legacy `piper` binary. Check the voice's model card and license |
 | `say` | OK | zero install; **download a Premium voice** in System Settings (defaults sound robotic) | Yes | `VO_VOICE="Ava (Premium)"`. Fine for a draft |
-| `openai` | Excellent | `OPENAI_API_KEY`, model `gpt-4o-mini-tts` <!-- model-id-allow: TTS API model, not an orchestration routing tier --> | No | OpenAI removes this TTS model on 2027-01-06; the successor is Realtime-API-only, not a drop-in — prefer another backend. Verify model access, current account pricing and voice disclosure requirements |
+| `openai` | Excellent | `OPENAI_API_KEY`, `OPENAI_TTS_MODEL` (default `gpt-4o-mini-tts` <!-- model-id-allow: TTS API model, not an orchestration routing tier -->) | No | OpenAI removes `gpt-4o-mini-tts` on 2027-01-06; official successor `gpt-realtime-2.1-mini` is Realtime-API-only (not a `/v1/audio/speech` drop-in) — prefer `kokoro`, `piper`, or `file`. Verify terms and voice disclosure requirements |
 | `file` | — | drop `vo/<stem>-<i>.wav` per scene | Yes | Use your own recorded voice — most authentic |
 
 **Installing Kokoro (use kokoro-onnx — `pip install kokoro` breaks on Python

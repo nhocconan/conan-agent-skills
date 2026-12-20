@@ -53,9 +53,10 @@ to launch the system, reach the changed behavior and observe real outputs.
 
 ## 4. Agent rules and skills audit
 
-- **Inventory instruction files:** inspect `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`,
-  `.claude/rules/`, `.cursor/rules/`, repository skills and prompt docs. Measure byte/line
-  footprints and check adapter parity (`coding-env-bootstrap/PROJECT-RULES.md`).
+- **Inventory instruction files:** inspect `AGENTS.md`, `AGENTS.override.md`, `CLAUDE.md`,
+  `GEMINI.md`, `.claude/rules/`, `.codex/`, `.agents/agents/`, `.agents/hooks.json`,
+  `.cursor/rules/`, repository skills and prompt docs. Measure byte/line footprints and
+  check adapter parity (`coding-env-bootstrap/PROJECT-RULES.md`).
 - **Classify defects:** flag stale rules, contradictions, references to deleted paths or
   commands, and prose duplicating what types, linters or CI already enforce.
 - **Separate by hierarchy:** list rules to promote into APIs/types or mechanical checks vs

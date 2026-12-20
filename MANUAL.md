@@ -88,7 +88,7 @@ python3 ~/.conan-agent-skills/coding-env-bootstrap/harness.py \
 
 Codex jobs use the installed bounded profile with `codex --profile production`.
 
-`refsync.py loadout` and `refsync.py upgrade` use `auto` when one target is selected. On Claude, auto requires a detected real browser runtime and a complete workstation dependency tree; otherwise it selects the headless `core` profile and reports what it skipped. `CONAN_AGENT_HEADLESS=1` or `CONAN_AGENT_BROWSER=0` forces `core`; `CONAN_AGENT_BROWSER=1` is an explicit opt-in for a supported remote browser session. An explicit `--profile claude-dev` or `codex-dev` remains strict and fails on missing entries.
+`refsync.py loadout` and `refsync.py upgrade` default to `auto` on all targets. On Claude, auto requires a detected real browser runtime and a complete workstation dependency tree; otherwise it selects the headless `core` profile and reports what it skipped. `CONAN_AGENT_HEADLESS=1` or `CONAN_AGENT_BROWSER=0` forces `core`; `CONAN_AGENT_BROWSER=1` is an explicit opt-in for a supported remote browser session. An explicit `--profile claude-dev` or `codex-dev` remains strict and fails on missing entries.
 
 **Why bother:** every active skill's description competes for attention when the model
 picks which one to fire. Đo 2026-09-05: gstack's installer đã ghi đè load-out và đẩy
@@ -144,7 +144,7 @@ dung lượng đĩa — và trên Codex nó còn là bài toán bị cắt cụt
 | `admin-crud-standards` | Admin / list / CRUD / upload screens |
 | `demo-data-craft` | Demo and seed data |
 | `docs-sync` | Bringing docs back in line with what shipped |
-| `ai-film-production` | Làm phim AI có thoại, sửa khớp miệng (`lay back the locked voice`), review bản dựng cuối với Seedance, Flow và Omni (để `name-only` trên Claude) |
+| `ai-film-production` | Làm phim AI theo 10 chặng: Flow/Veo takes, ElevenLabs voice, sửa khớp miệng (`lay back the locked voice`), 0-credit fix, full-cut QC, dub EN, thumbnail, YouTube pack (`name-only` trên Claude; xem 11 skill `name-only` trong `claude-settings.core.json`) |
 | `product-demo-video` | Quay/dựng video demo sản phẩm, walkthrough, hackathon/launch video (FFmpeg hoặc Remotion) khớp từng beat theo voiceover + QC từng frame (để `name-only` trên Claude) |
 
 ### Yours — infrastructure
@@ -165,14 +165,13 @@ dung lượng đĩa — và trên Codex nó còn là bài toán bị cắt cụt
 16 tên third-party cũ đã gỡ khỏi `loadout.txt` (lý do ghi ở cuối file đó). Máy mới:
 copy lại theo `SOURCE.txt`, rồi `refsync.py loadout --apply`.
 
-**Design stack** (2026-12-07): mọi thay đổi UI người dùng nhìn thấy đi qua một cửa là
+**Design stack** (2026-12-20): mọi thay đổi UI người dùng nhìn thấy đi qua một cửa là
 `frontend-design` (conan): grounding vào DESIGN.md và token → plan → build → screenshot
 1440/390 light+dark → một reader khác chấm theo rubric + DOM probe của `design-qa` → sửa → báo cáo
 before/after. `impeccable` (upstream 4.13.x, trong `keep.txt`) được gọi theo tên lệnh từ vòng đó
-(`critique`, `polish`, `layout`, `typeset`, `clarify`, `adapt`, `harden`, `live`, `generate`, `document`);
-hook detector của nó chỉ quét source. Taste gate T1-T9 (taste-skill 2.5.1, vendored trong
-`frontend-design/upstream/`) chỉ chạy khi thiết kế mới/redesign, review UI, hoặc khi được yêu cầu. Với dự án greenfield chưa có `DESIGN.md`, có thể tra palette/font/style một lần qua `nextlevelbuilder/ui-ux-pro-max-skill` rồi khoá vào `DESIGN.md` (không bật song song với `frontend-design`). Plugin `frontend-design` của
-Anthropic chỉ cho gu trang marketing. Bản `~/.shared-ai-skills/frontend-design` đã gỡ từ 2026-09-05.
+(`shape`, `critique`, `polish`, `layout`, `typeset`, `clarify`, `adapt`, `harden`, `distill`, `detect <url>`, `document`);
+hook detector của nó chỉ quét source. Taste gate T1-T9 (taste-skill 2.6.0, vendored trong
+`frontend-design/upstream/`) chỉ chạy khi thiết kế mới/redesign, review UI, hoặc khi được yêu cầu. Với dự án greenfield chưa có `DESIGN.md`, có thể tra palette/font/style một lần qua `nextlevelbuilder/ui-ux-pro-max-skill` rồi khoá vào `DESIGN.md` (không bật song song với `frontend-design`). Các skill thẩm mỹ đi kèm (`frontend-design` plugin của Anthropic, `gemini-frontend-design`) chỉ bổ sung gu trang marketing; vòng lặp của `frontend-design` thắng khi xung đột. Bản `~/.shared-ai-skills/frontend-design` đã gỡ từ 2026-09-05.
 
 ---
 
@@ -192,7 +191,7 @@ việc đã có tiêu chí và không bao giờ tự accept. Không thay lead gi
 báo final review là pending thay vì tự duyệt. Việc nhỏ hoặc tuần tự lead làm trực tiếp.
 Bảng model ID, giá, ngày retirement và harness mechanics chỉ nằm ở một chỗ:
 [routing](agent-orchestration/sections/routing.md).
-Kết quả rà soát mới nhất (2026-11-24, 35 skills): [SKILL-AUDIT.md](SKILL-AUDIT.md).
+Kết quả rà soát mới nhất (2026-12-20, 39 skills): [SKILL-AUDIT.md](SKILL-AUDIT.md).
 
 ---
 
@@ -280,26 +279,12 @@ skill **tàng hình trong im lặng** — không báo lỗi khi chạy session.
 | Problem | Fix |
 | --- | --- |
 | Load-out wrong / a skill vanished | `python3 ~/.conan-agent-skills/ref-skills/refsync.py loadout --apply` |
-| Undo the whole load-out change | `mv ~/.claude/skills ~/.claude/skills.pre-rollback && mv ~/.claude/skills.symlink-backup-2026-07-25 ~/.claude/skills` — reverts to the 2026-07-25 gstack-owned layout and drops everything since; prefer `loadout --apply` |
 | A wrapper's upstream file is missing | `python3 ~/.conan-agent-skills/ref-skills/refsync.py ensure` — fetches into `.vendor/` |
-| Claude Code settings broken | newest `~/.claude/settings.json.bak-<stamp>` written by `harness.py apply` (the 2026-07-25 backup still holds plaintext tokens, see §8) |
-| Codex broken | `~/.codex/config.toml.bak-20260725` |
-| A skill won't fire | Run `validate_skills.py` first |
+| Claude Code settings broken | restore newest `~/.claude/settings.json.bak-<stamp>` written by `harness.py apply` |
+| Codex config broken | restore `~/.codex/config.toml` backup or remove `--profile production` |
+| A skill won't fire | Run `skill-miner/validate_skills.py` first |
 
----
+## 8. Standing reminders
 
-## 8. Still open
-
-- **Rotate the provider API tokens.** They sat in plaintext in `settings.json`; they are
-  now in `~/.config/agent-keys.env` (chmod 600), but the old value may have been copied
-  elsewhere. `~/.claude/settings.json.bak-20260725` still contains them — delete it once
-  you are happy.
-- **`~/.shared-ai-skills` has no git remote.** 16 skills exist only there — 428 KB of real
-  content once vendored dependencies are excluded, including local fixes made on
-  2026-07-25 to `interview-spec`, `spec-task-breakdown`, `frontend-responsive-ui` and
-  `excalidraw-diagram-skill`. Run `refsync.py rescue --out <somewhere off this machine>`.
-  Vendoring them into this repo instead would make them git-backed automatically, but
-  this repo is public — that is a licensing call, not a technical one.
-- **Orphan third-party skills in `~/.shared-ai-skills` still have no installer.** A fresh
-  machine skips them instead of aborting; they come back only if you copy them or add
-  an upstream entry in `ref-skills/upstreams.ini`.
+- Keep API keys out of `settings.json` and repositories (use `~/.config/agent-keys.env`, `chmod 600`); delete old `.bak-*` backups once confirmed unused.
+- Before wiping or migrating a workstation, run `refsync.py rescue --out <dir off this machine>` to preserve any machine-local skills outside git.

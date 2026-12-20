@@ -7,7 +7,7 @@ version: 1.0.0
 fingerprint: sha256:0c0ad9323121c0cc4f52b637f64a3a446016f065ae9ebf012dab210559f03d5f
 secondary_source: github:elayadesign/ai-design-skills@5e578402da175cdc539c900e4b09ceecfadcb37c:skills/design-to-motion/SKILL.md
 secondary_fingerprint: sha256:7c34ee4ca4c9a0e535217431a5547cc2e2a9bb692de4c81243a302843d3d68b6
-reviewed: 2026-11-18
+reviewed: 2026-12-20
 ---
 
 # Provenance
@@ -40,7 +40,7 @@ tokens above every style rule, and ends in the repo's review gates.
 7. The loop is mandatory and evidence-bearing: before/after screenshots at 1440 and 390 in both
    themes, critiqued by a reader other than the builder against `design-qa`'s rubric.
 8. impeccable is routed to by command, never copied; this skill owns the loop.
-9. `sections/taste-gate.md` (T1-T9, taste-skill 2.5.1) runs on demand (new design or redesign, UI/design review, operator request) and blocks acceptance when it runs; "advisory" in item 2 applies to the elaya Part B only.
+9. `sections/taste-gate.md` (T1-T9, taste-skill 2.6.0) runs on demand (new design or redesign, UI/design review, operator request) and blocks acceptance when it runs; "advisory" in item 2 applies to the elaya Part B only.
 
 ## Upstream sections this depends on
 
@@ -84,3 +84,4 @@ fork because the upstream is two large prose files whose visual half we reject.
 
 - 2026-11-05: taste-skill 2.5.0 vendored under `upstream/taste-skill/` and made a mandatory gate (`sections/taste-gate.md`) at steps 1, 2 and 5 for every UI change, in-app screens included (operator ruling after dashboards shipped with caption/metadata clutter). Only SKILL.md and the copy/system/icons/cards/layout references are vendored; marketing-only assets and scripts are not. Refresh with `ref-skills`.
 - 2026-11-05 (later): gate made on demand at operator request (new design or redesign, UI/design review, or when asked); its step-1 reads cost about 30k tokens per change.
+- 2026-12-20: refreshed vendored taste-skill from 2.5.1 to 2.6.0 (`7de35f0a`; net -9 KB after upstream carved `SKILL.md` down to 5.8 KB) and updated `sections/taste-gate.md` references from 2.5.1 numbered house rules to 2.6.0 Dashboard/Finish/reference anchors. Verified `elayadesign/ai-design-skills@main` unchanged.

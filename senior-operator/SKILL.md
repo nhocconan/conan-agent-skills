@@ -29,7 +29,7 @@ helps repeated work; its absence is not a blocker.
 
 ## Order of operations (any project)
 
-1. **Bootstrap:** the repo's own `CLAUDE.md`/`AGENTS.md` (always authoritative — this skill NEVER overrides them) + its session-memory index if one exists + the matching `projects/<slug>.md` bootstrap section.
+1. **Bootstrap:** the repo's canonical `AGENTS.md` (and any local adapter; always authoritative — this skill NEVER overrides them) + its session-memory index if one exists + the matching `projects/<slug>.md` bootstrap section.
 2. **Before acting:** OPERATING-MANUAL section 1 — what is actually being asked? Especially when the request presumes something is "wrong": verify the presupposition first.
 3. **While working:**
    - Delegate via `agent-orchestration`.
