@@ -37,7 +37,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 DENY = ["Bash", "Edit", "Write", "Agent", "WebFetch", "WebSearch", "NotebookEdit", "Workflow"]
-DEFAULT_MODEL = "claude-opus-5-5"  # model-id-allow
+DEFAULT_MODEL = "claude-opus-5-6"  # model-id-allow
 
 
 def parse_stream(text):

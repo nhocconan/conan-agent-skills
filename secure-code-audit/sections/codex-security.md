@@ -1,10 +1,9 @@
 # Optional model-assisted layer: OpenAI Codex Security
 
-`cs` (npm `@openai/codex-security`, `0.10.0` checked `2026-11-15`; requires Node 22.13+/24/26
-and Python 3.10+, re-checked `2026-12-20`) sends source to a model
-provider. Run it only after the user approves, for this run, the target paths, the
-auth source and a budget. Existing credentials are not consent. If any check below
-fails, report `AI scan: not run (<reason>)` and finish layers 1–4 anyway.
+`cs` (npm `@openai/codex-security`, `0.15.1` checked `2026-12-22`; requires Node 22.22.2+,
+24.15+ or 26) sends source to a model provider. Run it only after the user approves, for this
+run, the target paths, the auth source and a budget. Existing credentials are not consent.
+If any check below fails, report `AI scan: not run (<reason>)` and finish layers 1–4 anyway.
 
 1. **Preflight.** `cs --version` equals the pin, and `cs login status --json` with
    `OPENAI_API_KEY`/`CODEX_API_KEY` unset reports `"authenticated": true` (an env key alone
@@ -24,9 +23,11 @@ fails, report `AI scan: not run (<reason>)` and finish layers 1–4 anyway.
    - local edits: `--working-tree`.
 
    `--path` excludes `--diff`/`--working-tree`. Add
-   `--max-cost <USD> --fail-on-severity high --json --output-dir <private dir outside the repo> --codex analytics.enabled=false`,
-   plus `--knowledge-base <file>` for the project's security policy or threat model.
-   `--mode deep` only when the user names it.
+   `--max-cost <USD> --fail-on-severity high --json --output-dir <private dir outside the repo> --codex analytics.enabled=false`.
+   Set `--model` (builder tier in `agent-orchestration/sections/routing.md`) and `--effort`
+   explicitly; the defaults are an older Sol and `xhigh`. Keep output and state outside `/tmp`. Add
+   `--knowledge-base <file>` for the project's security policy or threat model.
+   `--include-dependencies`, `--patch`, `--create-pr` and `--mode deep` only when the user names them.
 4. **Limits are estimates.** In-flight requests can overshoot `--max-cost`.
    `--validate`, `cs validate`, `cs patch` and post-scan prompts are not cost-tracked,
    so each needs its own approval, and none runs unattended.

@@ -25,7 +25,7 @@ an unavailable optional specialist alone does not block acceptance.
 
 | Harness | General session / technical work | Hardest scoped judgment | Bounded builder | Focused checked work |
 | --- | --- | --- | --- | --- |
-| Claude (Claude Code, Agent SDK) | `claude-opus-5-5` | `claude-fable-5-2` when exposed | `claude-sonnet-5-5` | `claude-haiku-5-5` |
+| Claude (Claude Code, Agent SDK) | `claude-opus-5-6` | `claude-fable-5-2` when exposed | `claude-sonnet-5-6` | `claude-haiku-5-5` |
 | Codex (OpenAI) | `gpt-6.2-sol` | `gpt-6.3-astra` | `gpt-6.2-sol` | `gpt-6.1-terra` (or `gpt-6-luna` where exposed) |
 | agy (Antigravity CLI) | `gemini-4-neon` or an entitled Orchestrator. Use `gemini-helium` (or `gemini-4-hydrogen`) on Free/Plus and standard Pro trials | `gemini-4-carbon` (`high`), then Neon (`high`/`xhigh`) or Helium (`xhigh`) where capable | `gemini-helium` (`medium`/`high`) or `gemini-4-hydrogen`; Neon for complex multi-file work | Helium (`low`) or Hydrogen (`low`) |
 
@@ -71,8 +71,10 @@ unless explicitly pinned.
 | Model | Claude API ID | Context | Max output | USD/MTok in → out | Released | Earliest retirement |
 | --- | --- | --- | --- | --- | --- | --- |
 | Fable 5.2 | `claude-fable-5-2` | 1M | 128K | 8 → 40 | 2026-11-09 | 2027-11-09 |
-| Opus 5.5 | `claude-opus-5-5` | 1M | 128K | 4 → 20 | 2026-09-22 | 2027-09-22 |
-| Sonnet 5.5 | `claude-sonnet-5-5` | 1M | 128K | 2 → 10 | 2026-09-28 | 2027-09-28 |
+| Opus 5.6 | `claude-opus-5-6` | 1M | 128K | 4 → 20 | 2026-12-21 | 2027-12-21 |
+| Sonnet 5.6 | `claude-sonnet-5-6` | 1M | 128K | 2 → 10 | 2026-12-21 | 2027-12-21 |
+| Opus 5.5 (rollback) | `claude-opus-5-5` | 1M | 128K | 4 → 20 | 2026-09-22 | 2027-09-22 |
+| Sonnet 5.5 (rollback) | `claude-sonnet-5-5` | 1M | 128K | 2 → 10 | 2026-09-28 | 2027-09-28 |
 | Haiku 5.5 | `claude-haiku-5-5` | 1M | 128K | 0.10 → 0.50 up to 100K prompt tokens, 0.50 → 2.50 above | 2026-10-07 | 2027-10-07 |
 
 The table shows uncached Claude API rates. Verify model IDs, prices and availability for the
@@ -81,19 +83,33 @@ the corresponding cache rates. [Claude models overview](https://platform.claude.
 · [Claude API pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 · [Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview)
 
-All four support `low`, `medium`, `high`, `xhigh` and `max`. Claude API defaults
-are `high` for Fable and Sonnet and `medium` for Opus and Haiku. Claude Code defaults all four
+All support `low`, `medium`, `high`, `xhigh` and `max`. Claude API defaults are `high` for
+Fable 5.2 and Sonnet 5.5 and `medium` for the others. Claude Code defaults all of them
 to `medium` unless an organization or session setting overrides it. Start Opus and Sonnet
-at `medium` for scoped engineering and Haiku at `low` for short tool tasks. Start Fable at
-`high` for the hardest scoped work after higher-effort Opus falls short, then raise effort
-when representative evaluations show gains.
+at `medium` for scoped engineering, and Haiku at `medium` for agentic work or `low` for short
+tool tasks. Start Fable at `high` for the hardest scoped work after higher-effort Opus falls
+short, then raise effort when representative evaluations show gains. Levels are calibrated
+per model, so retest a setting carried over from 5.5. Anthropic measured Sonnet 5.6 at about
+10% more cost than 5.5 at Claude Code defaults; try `low` when cost matters most.
 [Claude API effort](https://platform.claude.com/docs/en/build-with-claude/effort)
 · [Claude Code model configuration](https://code.claude.com/docs/en/model-config#adjust-effort-level)
 
-Opus 5.5 and Fable 5.2 keep adaptive thinking on. For tool use on those models and Sonnet
-5.5, use `tool_choice: auto` with strict tool schemas where needed.
+Opus 5.6, Sonnet 5.6, Opus 5.5 and Fable 5.2 keep adaptive thinking on. For tool use on those
+models and Sonnet 5.5, use `tool_choice: auto` with strict tool schemas where needed.
+
+Moving API code from 5.5 to 5.6: both 5.6 models reject edits to the system prompt, tools or
+earlier messages once thinking blocks are replayed. With structured outputs or strict tools they
+reject most non-JSON-Schema keywords such as `nullable`. Handle the `schema_enforcement_failed` stop reason before parsing
+structured output. Sonnet 5.6 also rejects `thinking` types `disabled` and `between_tools`.
+[Opus 5.6 changes](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6)
+· [Sonnet 5.6 changes](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6)
+
+Stay on 5.5 when the organization cannot accept Opus 5.6's 30-day data retention and is not
+eligible for zero data retention, when an Enterprise admin has not enabled 5.6, when the
+platform or region lacks it, or when a replay regresses.
+
 Sonnet 4.5 retired on Anthropic-operated platforms on 2026-11-30. Opus 4.5 is scheduled
-to retire there on 2027-01-22. Migrate to Sonnet 5.5 and Opus 5.5, respectively.
+to retire there on 2027-01-22. Migrate to Sonnet 5.6 and Opus 5.6, respectively.
 [Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview)
 · [Claude model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)
 
@@ -126,6 +142,11 @@ The 2026-10-01 API notice deprecates `gpt-5.3-codex`, `gpt-5.1` and
 and o3 API lineup on 2026-12-11. Codex CLI `0.179.0` (2026-12-17) defaults eligible
 unconfigured accounts to `gpt-6.3-astra`; `0.175.0` removed legacy `codex cloud` and
 `codex apply` in favor of `codex exec --cloud`; Intel Mac Codex support ends 2027-01-15.
+From 2026-12-23, Codex threads on GPT-5.6 Sol and Terra switch to Sol 6.2 and Terra 6.1.
+The API shuts down `gpt-4o` and `gpt-4.1` (and their minis) on 2027-01-14.
+
+`gpt-6.2-cyber` needs OpenAI's Daybreak Red access plus approval, and GPT-Ada is limited to
+Voyager partners. Neither is a routing tier; never assign one without confirmed access.
 
 ### Gemini models
 
@@ -204,6 +225,9 @@ for a specific version and omit the invocation alias. A matching family alias ca
 the parent's version, a mod's `agent.spawn` hook can override the invocation, and
 allowlists can substitute another model. `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` overrides
 invocation and frontmatter, with exceptions for forks and inherited skill subagents.
+`opus` and `sonnet` resolve to 5.6 from `2.1.354` on most plans and providers; pin the full ID
+for 5.5. A safety-classifier flag re-runs the request on an older model, and a main session
+stays there until `/model`, so recheck the model after security or cryptography work.
 Explore and Plan have documented model rules. For a non-fork worker, set `effort` in
 frontmatter or on the invocation, subject to `CLAUDE_CODE_EFFORT_LEVEL`. Confirm the
 effective model and any reported effort in `/tasks`. Inspect the Agent SDK's own tool
@@ -246,15 +270,16 @@ when multi-model routing is authorized. Use Swarm only when the user explicitly 
 Re-verify on a release, a deprecation, a rejected model ID, a retirement date coming within
 90 days, or a maintenance audit. Check the vendor model pages and the session catalog before
 changing a default, and preserve the user's explicit model choice. Keep historical benchmarks
-dated. Checked provider guides and local Claude Code `2.1.353`, Codex `0.179.0`, and agy
-`1.6.1` (including live `invoke_subagent` schema and `agy models`) on 2026-12-20. The agy
-`1.6.1` catalog listed 25 slugs: Neon (`low`–`xhigh`), Carbon (`low`–`high`), Helium
+dated. Checked provider guides, local Claude Code `2.1.354`, Codex `0.179.0` and its catalog, and
+`agy 1.6.1 models` on 2026-12-22; the live `invoke_subagent` schema on 2026-12-20. The agy
+`1.6.1` catalog listed 23 slugs: Neon (`low`–`xhigh`), Carbon (`low`–`high`), Helium
 (`low`–`xhigh`), Hydrogen (`low`–`xhigh`), `Orchestrator (Neon)`, `Orchestrator (Carbon)`,
 and Claude Opus 5.5 / Sonnet 5.5 (`low`–`high`), with no Argon or 3.8 Flash. Upcoming
-near-term transitions: 3.8/3.6 Flash pricing rise (2027-01-01), Gemini 4 implicit cache-write
-billing (2027-01-12), Codex Intel Mac EOL (2027-01-15), and Claude Opus 4.5 retirement
+near-term transitions: Codex GPT-5.6 Sol/Terra switch (2026-12-23), 3.8/3.6 Flash pricing
+rise (2027-01-01), Gemini 4 implicit cache-write billing (2027-01-12), Codex Intel Mac EOL (2027-01-15), and Claude Opus 4.5 retirement
 (2027-01-22). Catalog presence alone cannot establish entitlement.
 
+The 5.6 rows follow vendor defaults; no 5.5-versus-5.6 replay has been run here.
 Before adopting a release for unattended production work, replay representative
 tasks with the incumbent and candidate using the same tools, permissions and acceptance
 checks. Compare task pass rate, tool errors, latency, cost and rework. Retain the previous

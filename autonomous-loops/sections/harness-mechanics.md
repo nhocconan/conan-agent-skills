@@ -2,8 +2,8 @@
 
 Check harness interfaces; historical commands are not portable APIs.
 
-1. Check the target CLI's help. Local flags verified 2026-12-20:
-   - Claude Code `2.1.353` supports `--max-budget-usd` for API calls in print mode.
+1. Check the target CLI's help. Local flags verified 2026-12-22:
+   - Claude Code `2.1.354` supports `--max-budget-usd` for API calls in print mode.
    - Codex `0.179.0` supports `exec --sandbox read-only` and `--output-schema` (legacy
      `codex cloud` and `codex apply` were removed in `0.175.0`; use `codex exec --cloud`).
      Validate the result against the job's acceptance check even when the schema passes.

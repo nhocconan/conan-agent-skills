@@ -28,7 +28,7 @@ not substituted across harnesses. Per-harness tables, model IDs, pricing, retire
 and harness mechanics, with their verification dates, live in
 [model routing](agent-orchestration/sections/routing.md).
 See [the audit](SKILL-AUDIT.md) for findings and validation limits, including the
-2026-12-20 SOTA, upstream-wrap and history-mining pass across all 39 skills.
+2026-12-20 pass across all 39 skills and the 2026-12-22 model-release update.
 
 Workstation profiles for Codex and agy include all 39 repository skills plus the
 optional React skill. `verify` works in each harness; automatic pre-commit invocation

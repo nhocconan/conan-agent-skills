@@ -55,7 +55,7 @@ that checkout. Do not reset it or overwrite local work.
 
 ## 1. [CORE] Toolchain
 
-Reference versions re-checked 2026-12-20 against local CLIs (Claude Code 2.1.353, Codex 0.179.0, agy 1.6.1) and release feeds. Newer is fine; note any major
+Agent CLI versions checked 2026-12-22 (Claude Code 2.1.354, Codex 0.179.0, agy 1.6.1); the toolchain table was checked 2026-12-20 against release feeds. Newer is fine; note any major
 version you install that differs, and don't downgrade to match.
 Note: OpenAI ends official Codex CLI/IDE/app support on Intel Macs on 2027-01-15.
 
@@ -99,14 +99,14 @@ for c in node npm pnpm python3 uv git gh rg jq; do printf "%-8s " "$c"; command 
 ### Security scanners [DEV]
 
 Used by `secure-code-audit`. Install pinned releases and compare the checksum before running.
-A scanner is part of the supply chain. Versions and hashes were checked 2026-11-15.
+A scanner is part of the supply chain. Versions and hashes were checked 2026-11-15 (`cs`: 2026-12-22).
 
 | Tool | Version | Verify | Notes |
 | --- | --- | --- | --- |
 | gitleaks | 8.30.1 | `gitleaks_8.30.1_checksums.txt`; linux_x64 tarball `551f6fc8…2470eb` | secrets, working tree and history |
 | osv-scanner | 2.7.1 | `osv-scanner_SHA256SUMS`; linux_amd64 `fb7dab19…6ee8` | lockfile CVEs, multi-ecosystem |
 | semgrep / opengrep | current | pinned release or `uv tool install semgrep==<ver>` | local rules only (`--metrics=off`) |
-| `@openai/codex-security` (`cs`) | 0.10.0 | `npm audit signatures` in a scratch install (signatures + SLSA provenance) | optional and consent-gated; sends source to OpenAI; global install only |
+| `@openai/codex-security` (`cs`) | 0.15.1 | `npm audit signatures` in a scratch install (signatures + SLSA provenance) | optional and consent-gated; sends source to OpenAI; global install only |
 
 Install: download the release asset and its checksum file, `sha256sum -c`, `install -m 755` into `~/.local/bin`.
 

@@ -1,4 +1,4 @@
-# Skill audit log (latest 2026-12-20)
+# Skill audit log (latest 2026-12-22)
 
 The 2026-10-02 audit follows; later sections are dated below.
 
@@ -489,3 +489,28 @@ unchanged), so `trigger_eval.py` was not re-run. Global user directories (`~/.cl
 `~/.codex`, `~/.gemini`) and global `npx impeccable` (`4.13.2` → `4.13.16`) were not
 mutated; run `refsync.py upgrade` or `harness.py apply` separately when ready to update
 machine-level installations. No commit or push ran.
+
+## 2026-12-22 — Claude Opus 5.6 and Sonnet 5.6 routing update
+
+Trigger: Claude Opus 5.6 and Sonnet 5.6 (released 2026-12-21). Scope: vendor-dependent
+content that changed since the 2026-12-20 pass. The other skills were searched for stale model
+names, versions and prompt rules that conflict with the 5.6 guides, and were not re-reviewed.
+
+| Area | Finding | Change |
+| --- | --- | --- |
+| Claude routing | Lead and builder rows named 5.5 | 5.6 rows with 5.5 kept for rollback; Sonnet 5.6 API default `medium`; 5.6 breaking changes; when to stay on 5.5; classifier fallback; Opus 4.5 replacement |
+| OpenAI routing | Prices and featured models unchanged | Added the 2026-12-23 Codex switch off GPT-5.6 Sol and Terra, the 2027-01-14 shutdown of older GPT-4-series API models, and the access limits on OpenAI's cyber and Voyager models |
+| Gemini routing | No Gemini API release after Helium (2026-12-18) | Corrected the agy slug count from 25 to 23 |
+| Codex Security | Pinned at `0.10.0`; `0.15.1` defaults to an older Sol at `xhigh` | Pin and Node floor updated; model and effort now set explicitly; new dependency, patch and PR options need a user request |
+| Trigger evaluator | Default model was Opus 5.5 | Default is Opus 5.6; earlier recorded results are not directly comparable |
+
+Budget ceilings raised on `on_demand`: `agent-orchestration` 80,500→82,500 for the 5.6
+migration notes, `secure-code-audit` 10,300→10,600, and `appstore-review-guard` 28,500→31,000
+for the 2026-12-20 checklist additions, which had already exceeded it.
+
+Limits: Codex Security `0.15.1` passed registry signature checks and an offline dry run on a
+synthetic repository; no paid scan ran. No 5.5-versus-5.6 replay or trigger evaluation ran.
+No frontmatter `description` changed. Open item: Claude Code now ignores the top-level
+`effortLevel` in user settings for 5.5 and later models, so the value in
+`claude-settings.core.json` has no effect there; `medium` is already their default. Machine-level installs were not touched; the local `cs`
+is still `0.10.0`, so its preflight fails until the operator upgrades it.
