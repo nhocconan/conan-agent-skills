@@ -30,7 +30,7 @@ pass/fail check with a count. "Looks clean" is not a result; "3 control heights 
 | 3 | **Hierarchy** | the squint test lands on chrome, decoration or a secondary action, or shows more than 3 masses; the figure that answers the page title is not the largest (≥1.3× its siblings); a title and its subtitle at one weight |
 | 4 | **Grouping** | a list of 9+ items with no group label or separator; related controls split across the screen; unrelated controls touching |
 | 5 | **Control consistency** | more than one control height in one row or bar (desktop range 28-40px); more than one icon size per bar; nav icons outside 16-20px or inline icons outside 12-14px; an icon-only glyph under ~40% of its hit box; icon-to-label gap outside ~8-10px; mixed icon sets or stroke weights; hit boxes under 24px or the touch-first size (row 12) |
-| 6 | **Odd one out** | a single element in a row styled unlike its siblings (a boxed flag, a filled pill, a red dot) that is not the primary action or a real alert. Users read a lone emphasized element as a status or an error |
+| 6 | **Odd one out** | a single element in a row styled unlike its siblings (a boxed flag, a filled pill, a red dot) that is not the primary action or a real alert. Users read a lone emphasized element as a status or an error. **Or everything boxed:** more than 5 shapes that look pressable in page head and filter row, more than one filled, or filters, categories, states and tools drawn alike (equal boxes pass row 5, fail here) |
 | 7 | **States** | empty, loading, error, long text, one item, many, no-permission not designed; a zero shown as a dash or a missing value shown as 0; an empty block that loses its frame or says nothing about the next step; loading that shifts the layout or flashes for under ~300ms; an error that replaces the page instead of staying in its block with a retry; a delta coloured by direction rather than good/bad, or coloured at zero |
 | 8 | **Density** | the first viewport at 1440 shows less than one task unit (a table needs rows, a report its first numbers); a blank band over ~40px inside a card; a short list or narrow table stretched across the full canvas instead of paired with a neighbour; or the opposite, groups with no air between them |
 | 9 | **Copy** | a label that is not the user's word; mixed languages in chrome; a subtitle restating the title; a button without a verb; truncation that hides the distinguishing part of a label |
@@ -55,6 +55,9 @@ The look a generated app screen converges on. Each is a default to remove or a c
   every row the same weight.
 - Help or docs pages that are paragraphs and links: no screenshot, no steps, no "what you see".
 - Identical cards in a grid each holding one sentence; a card per field.
+- [Everything is a button](../../frontend-design/sections/anti-slop.md#everything-looks-like-a-button):
+  one row of outlined pills; several controls for one question; every option lit when all are chosen.
+- An empty chart with legend and axis; a dash as the largest figure; one caveat in every tile.
 - A badge, chip or dot on everything, so nothing reads as a status.
 - Gray text on a colored surface; low-contrast placeholder used as the label.
 - A section header for one line of content; a subtitle that restates the title.

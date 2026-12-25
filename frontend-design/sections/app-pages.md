@@ -7,6 +7,9 @@ do a job repeatedly; the design serves scanning and acting.
   the page is; the first screen is the work.
 - **Hierarchy by job**: the primary answer or action first, filters in one predictable
   place (consistent across pages), secondary detail below or on demand.
+- **Few things look pressable**: at most 5 in page head and filter row together, one filled. Filters
+  are quiet text with a chevron, one control per question; states and categories are text, not pills
+  ([role and look table](anti-slop.md#everything-looks-like-a-button)).
 - **Density**: tables and KPI rows are compact but breathing; one spacing scale; numbers
   right-aligned, tabular figures, units and period always shown.
 - **KPI cards**: few, each answers a question; no card without a number or a state; do not

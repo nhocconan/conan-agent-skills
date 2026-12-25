@@ -35,8 +35,8 @@ or read other files (including upstream hooks and `gate.mjs`).
 ## Work-screen additions (same spirit, project-agnostic)
 
 - Put qualifications shared by a whole page beside its heading. Keep source details and methodology available on demand when the numbers can be interpreted without them.
-- **Controls take the least space that works:** a dropdown beats a segmented control beats tabs;
-  one toolbar row; active-filter chips only when something is active; tabs are one line.
+- **Controls take the least space that works:** a dropdown beats a segmented control beats tabs, and
+  a dropdown at rest is text with a chevron, not a box; one toolbar row; active-filter chips only when something is active; tabs are one line.
 - **Long text is shortened with an ellipsis and the full text on hover/title.**
 - **A saved view (chip) is not a filter:** name it as a view, keep it out of the filter row.
 

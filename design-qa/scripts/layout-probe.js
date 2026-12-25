@@ -12,6 +12,8 @@
 //             heights, icon glyphs of mixed sizes, uneven gaps, icon-only controls whose glyph is small for the box,
 //             one control styled unlike all its siblings (reads as a badge or an error)
 //             (a filled avatar circle is an expected hit: confirm it is the same height as its row)
+//   boxed-row a visual row outside tables and forms with more than `boxedPerRow` outlined or filled controls:
+//             filters, categories, states and tools all drawn as buttons
 //   scale-*   in main: how many distinct control heights / font sizes / small-icon sizes are used
 //   ragged-row card-like siblings on one row whose bottom edges differ
 //   overflow  horizontal page scroll; text cut by overflow (ellipsis or clip)
@@ -29,6 +31,7 @@ function layoutProbe({
   gapSpread = 2,
   maxHeadingLines = 3,
   maxAspectSkew = 1.35,
+  boxedPerRow = 5,
 } = {}) {
   const findings = [];
   const exempt = (el) => !!el.closest('[data-probe-ok]');
@@ -114,6 +117,22 @@ function layoutProbe({
   if (sig(ctlH) > 4) findings.push(`scale-controls: ${sig(ctlH)} control heights in use ${JSON.stringify(ctlH)} — snap to the kit's sizes`);
   if (sig(fonts) > 6) findings.push(`scale-type: ${sig(fonts)} font sizes in use ${JSON.stringify(fonts)} — collapse to the type scale`);
   if (sig(icons) > 3) findings.push(`scale-icons: ${sig(icons)} icon sizes in use ${JSON.stringify(icons)}`);
+
+  // ── Boxed rows: too many controls that look pressable side by side ──────
+  const boxed = controls
+    .filter((c) => !c.closest('table, form, [role="grid"], [role="dialog"]') && !c.parentElement.closest(CONTROL) && look(c) !== '-/-')
+    .map((c) => { const r = c.getBoundingClientRect(); return { c, y: r.top + r.height / 2 }; })
+    .sort((a, b) => a.y - b.y);
+  metrics.boxedRows = [];
+  for (let i = 0; i < boxed.length; ) {
+    let j = i + 1;
+    while (j < boxed.length && boxed[j].y - boxed[i].y <= 12) j++;
+    if (j - i > boxedPerRow) {
+      metrics.boxedRows.push(j - i);
+      findings.push(`boxed-row: ${j - i} outlined or filled controls side by side (${boxed.slice(i, i + 4).map(({ c }) => `"${label(c)}"`).join(', ')}, ...) — make filters quiet text, one control per question`);
+    }
+    i = j;
+  }
 
   // ── Ragged rows: card-like siblings on one row with different bottom edges ──
   let ragged = 0;

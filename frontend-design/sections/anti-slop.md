@@ -3,6 +3,7 @@
 ## Contents
 - Clusters
 - Concrete tells
+- Everything looks like a button
 - Content
 - Rule of use
 
@@ -43,6 +44,45 @@ review. A hit is a default, not a crime: it must be a choice the brief or brand 
 - Copy that sells instead of saying what it is; "seamless", "unlock", "supercharge",
   "revolutionize"; headings in Title Case Everywhere.
 
+## Everything looks like a button
+The commonest tell on work screens: period, filters, categories, states and page tools are all drawn
+as the same outlined or tinted rounded box. Each one passes a consistency check, and together
+nothing says where to click. **Shape states the role; equal boxes for unequal roles is a FAIL.**
+
+| It is | It looks like | Not like |
+|---|---|---|
+| The one main action of the page | the only filled button | one of several filled or tinted buttons |
+| A filter or period choice | its current value as text with a small chevron; a box only on hover, focus or open | an outlined box per choice |
+| A field to type in | a bordered input | a pill |
+| A category (channel, brand, source) | text; its colour only in the chart and legend | a row of coloured pills |
+| A state (draft, not final) | small plain text beside what it qualifies, once | a tinted pill that looks pressable, repeated per row |
+| A page tool (share, export, refresh) | a bare icon with a tooltip, or one "more" menu | a boxed or tinted button |
+| A link, a tab | link style; a text label with an underline | a button |
+| A figure | large number and label, separated by space | a bordered tile per figure |
+
+- **One question, one control.** Granularity + from + to + quick pick is one question ("which
+  period?"): one control that shows the answer and opens a panel. The same holds for sort + direction.
+- **All selected is the resting state**: write "All channels" in one control, not every option lit.
+  Show a chip only for what the user changed, with a way to clear it.
+- **Rare choices are hidden** behind "More filters"; a choice most users never change does not sit in
+  the first row.
+- **Budget:** at most 5 shapes that look pressable in page head and filter row together, at most one
+  of them filled. Count them on the screenshot.
+- **Remove boxes first.** Before adding a border, tint, radius or divider, try space and weight. One
+  frame per part: no box inside a box, no grid of tiles around figures that belong together.
+- Keep it operable: a quiet control still has hover, visible focus, an accessible name, the open
+  state and the touch size of `a11y-audit`. Quiet does not mean hidden: the value stays readable.
+
+## More work-screen tells
+- An empty chart that keeps its legend, axis and full height. Say in one line why it is empty and what
+  to do, or show the figures that exist; first check that the data is really missing.
+- The same caveat in every tile ("not compared because ..."): one note beside the heading.
+- A dash as the largest thing on the page; tiles for values that do not exist.
+- Two legends for one chart, or a legend far from its lines; label the lines when there are few.
+- A chart type switch, a metric switch and an export button on every chart; keep what is used.
+- Codes and long ranges as labels ("W49 (30/11-06/12) (1 day)" three times on an axis).
+- Seven equal figures in two rows of tiles: pick the one that answers the title, make it largest.
+
 ## Content
 Product facts must trace to docs or code. Do not claim capabilities the product lacks (for
 example autonomous execution or causal impact). No real-customer names, numbers or logos
@@ -58,6 +98,6 @@ hit, either change it or record the one-line reason it is a deliberate choice.
 The builder's own pass is not the gate: builders mark their own page PASS on every line while
 eight tracked-caps eyebrows and middot strings are still on screen (observed 2026-10-27). The
 gate is a second reader on full-page screenshots (both themes, narrow width) who COUNTS:
-uppercase-tracked labels, middot/arrow meta strings, numbered lists that are not sequences,
+shapes that look pressable in head and filter row, uppercase-tracked labels, middot/arrow meta strings, numbered lists that are not sequences,
 foreign-language labels, decorative-only visuals. Report the counts, not adjectives. Spend
 boldness in one place; remove one accessory before leaving the house.
