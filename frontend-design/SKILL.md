@@ -48,7 +48,10 @@ aesthetic direction only. Never add a font, colour, size or radius the system do
    [sections/landing-page.md](sections/landing-page.md) +
    [sections/motion.md](sections/motion.md) for marketing pages.
 4. **Shoot** per [sections/screenshots.md](sections/screenshots.md): 1440×900 and 390×844, light
-   and dark, every open state touched, one edge state; run `layout-probe.js` on each.
+   and dark, every open state touched, one edge state; run `layout-probe.js` and
+   `narrow-wrap-probe.js` on each; a finding left means not done. **Gate first:** if the repo's
+   browser tests do not run both on every route, [add that](../design-qa/sections/text-width.md#3-make-it-a-repo-check)
+   before the UI work.
 5. **Critique by a second reader.** A fresh subagent (or `impeccable critique`) gets the shots,
    probe output and siblings, not the builder's verdict, and scores `design-qa`'s 12-criterion
    rubric (plus taste rows T1-T9 when the gate applies) with counts. The builder's own PASS does not count: builders pass their own pages.

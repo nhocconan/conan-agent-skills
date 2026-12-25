@@ -74,6 +74,8 @@ nothing says where to click. **Shape states the role; equal boxes for unequal ro
   state and the touch size of `a11y-audit`. Quiet does not mean hidden: the value stays readable.
 
 ## More work-screen tells
+- Text that wraps with empty space beside it, or drops one or two words on a last line: a width cap on
+  the paragraph. Remove the cap; `text-wrap: pretty` for body, `balance` for headings.
 - An empty chart that keeps its legend, axis and full height. Say in one line why it is empty and what
   to do, or show the figures that exist; first check that the data is really missing.
 - The same caveat in every tile ("not compared because ..."): one note beside the heading.
